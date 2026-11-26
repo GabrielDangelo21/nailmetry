@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nailmetry — Etapa 1: três propostas de identidade</title>
+<link rel="icon" href="../logo/concepts/a/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(../fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(../fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(../fonts/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(../fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(../fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(../fonts/manrope-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --brand-navy:#151F2B;--brand-champagne:#C9AA83;--brand-ivory:#F4F1EB;--brand-slate:#9BA6B2;--brand-white:#FFFFFF;
+  --text-primary:var(--brand-navy);--text-secondary:#52606B;--accent-text:#80613F;--border-subtle:#DED9D0;
+  --focus-ring:#345D82;--font-display:'Montserrat',sans-serif;--font-body:'Manrope',sans-serif;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:16px;--content-max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--brand-ivory);color:var(--text-primary);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--content-max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,58px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:clamp(20px,2vw,24px);font-weight:600}
+p{margin:0 0 1em;max-width:64ch}
+.muted{color:var(--text-secondary)}
+.small{font-size:14px;line-height:1.5}
+
+/* navegação */
+.top{position:sticky;top:0;z-index:5;background:rgb(244 241 235 / .94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border-subtle)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.top img{height:26px;width:auto}
+.top nav{display:flex;gap:4px}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:var(--radius-sm)}
+.top nav a:hover{background:#ebe6dc}
+@media (max-width:560px){.top nav a span{display:none}}
+
+/* abertura */
+.intro{padding-top:72px;padding-bottom:56px}
+.intro h1{max-width:15ch}
+.intro .lede{font-size:19px;margin-top:20px}
+.shared{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border-subtle)}
+@media (max-width:820px){.shared{grid-template-columns:1fr}}
+.ratio{display:flex;height:56px;border-radius:var(--radius-md);overflow:hidden;margin:12px 0 10px}
+.ratio div{display:flex;align-items:flex-end;padding:6px 8px;font-size:12px;font-weight:600}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;font-size:13px;line-height:1.35}
+.swatches i{display:block;height:40px;border-radius:var(--radius-sm);margin-bottom:6px;border:1px solid rgb(21 31 43 / .08)}
+@media (max-width:560px){.swatches{grid-template-columns:repeat(3,1fr)}}
+.typepair p{margin:0}
+.typepair .d{font-family:var(--font-display);font-weight:600;font-size:30px;line-height:1.2}
+.typepair .b{font-size:17px;margin-top:6px}
+
+/* conceito */
+.concept{padding:88px 0;border-top:1px solid var(--border-subtle)}
+.concept.dark{background:var(--brand-navy);color:var(--brand-ivory);border-top:0}
+.concept.dark .muted{color:var(--brand-slate)}
+.concept.white{background:var(--brand-white)}
+.chead{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+.letter{font-family:var(--font-display);font-weight:500;font-size:20px;width:52px;height:52px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center}
+.tagrec{display:inline-block;margin-left:12px;font:600 14px var(--font-body);background:var(--brand-champagne);color:var(--brand-navy);padding:4px 10px;border-radius:999px;vertical-align:middle}
+.hero-logo{margin:48px 0 0;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+@media (max-width:820px){.hero-logo{grid-template-columns:1fr}}
+.stage{border-radius:var(--radius-lg);display:grid;place-items:center;padding:56px 32px;min-height:300px}
+.stage img{width:min(440px,100%);height:auto}
+.stage.sym img{width:min(190px,60%)}
+.on-ivory{background:var(--brand-ivory)}.on-white{background:#fff}.on-navy{background:var(--brand-navy)}.on-black{background:#000}
+.concept.dark .on-navy{background:#1d2a39}
+.concept:not(.dark):not(.white) .on-ivory{background:#fff}
+.body2{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+@media (max-width:820px){.body2{grid-template-columns:1fr;gap:24px}}
+dl.facts{margin:0;align-content:start;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px}
+dl.facts dt{font-weight:700}
+dl.facts dd{margin:0}
+
+.sub{margin-top:64px}
+.sub>h3{margin-bottom:6px}
+.sub>p{font-size:15px}
+
+/* construção */
+.construct{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:40px;align-items:center;margin-top:20px}
+@media (max-width:720px){.construct{grid-template-columns:1fr}}
+.construct svg{width:100%;height:auto;background:#fff;border-radius:var(--radius-lg)}
+.concept.dark .construct svg{background:#1d2a39}
+.construct ol{margin:0;padding-left:1.2em;font-size:15px}
+.construct li{margin-bottom:8px}
+
+/* versões */
+.grid-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:20px}
+.tile{border-radius:var(--radius-md);overflow:hidden;border:1px solid rgb(21 31 43 / .08);display:flex;flex-direction:column}
+.concept.dark .tile{border-color:rgb(244 241 235 / .1)}
+.tile .s{flex:1;display:grid;place-items:center;padding:36px 24px;min-height:170px}
+.tile .s img{max-height:84px;width:auto;max-width:100%}
+.tile .s img.tall{max-height:116px}
+.tile .cap{font-size:13px;padding:10px 14px;background:rgb(255 255 255 / .6);color:var(--text-primary)}
+.concept.dark .tile .cap{background:#1d2a39;color:var(--brand-ivory)}
+
+/* legibilidade */
+.legib{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+@media (max-width:720px){.legib{grid-template-columns:1fr}}
+.legib .row{display:flex;align-items:flex-end;gap:22px;padding:24px;border-radius:var(--radius-md);flex-wrap:wrap}
+.legib figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px}
+.legib .on-navy figure{color:var(--brand-slate)}
+.legib .on-white figure,.legib .on-ivory figure{color:var(--text-secondary)}
+.tab{display:flex;align-items:center;gap:8px;background:#dfe3e8;border-radius:8px 8px 0 0;padding:8px 12px;font:500 13px var(--font-body);color:#1e2833;width:max-content;max-width:100%}
+
+/* aplicações */
+.apps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px}
+.apps>*{border-radius:var(--radius-md);overflow:hidden}
+.app-web{grid-column:span 6}
+.app-card,.app-label{grid-column:span 3}
+.app-ig,.app-engrave{grid-column:span 3}
+@media (max-width:820px){.app-card,.app-label,.app-ig,.app-engrave{grid-column:span 6}}
+.app-cap{font-size:13px;margin-top:8px;color:inherit;opacity:.8}
+
+.web{background:var(--brand-ivory);color:var(--brand-navy);border:1px solid var(--border-subtle);border-radius:var(--radius-md)}
+.concept:not(.dark):not(.white) .web{background:#fff}
+.web header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid var(--border-subtle);gap:16px}
+.web header img{height:30px;width:auto}
+.web header ul{list-style:none;display:flex;gap:24px;margin:0;padding:0;font-size:14px;font-weight:600}
+@media (max-width:640px){.web header ul li:not(:last-child){display:none}}
+.web .h{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:44px 28px 36px;align-items:center}
+@media (max-width:640px){.web .h{grid-template-columns:1fr}}
+.web .k{font-size:13px;font-weight:600;color:var(--accent-text);margin:0 0 10px}
+.web .h h4{font:600 clamp(26px,3vw,38px)/1.12 var(--font-display);margin:0 0 14px;letter-spacing:-.01em}
+.web .h p{font-size:15px;color:var(--text-secondary)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:600 15px var(--font-body);min-height:48px;padding:0 20px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;border:1.5px solid var(--brand-navy)}
+.btn.p{background:var(--brand-navy);color:#fff}
+.ph{border:1.5px dashed #c3bdb2;border-radius:var(--radius-md);aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:var(--text-secondary);background:rgb(255 255 255 / .5)}
+
+.biz{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:24px;background:#e7e2d8}
+.concept.dark .biz{background:#0f1720}
+.biz>div{aspect-ratio:85/55;border-radius:6px;display:grid;place-items:center;box-shadow:0 6px 18px rgb(21 31 43 / .12);padding:14px;position:relative}
+.biz .f{background:var(--brand-navy)}
+.biz .f img{width:34%}
+.biz .b{background:var(--brand-ivory);color:var(--brand-navy);align-content:center;justify-items:start;gap:5px;font-size:10px;line-height:1.35}
+.biz .b img{width:62%;margin-bottom:6px}
+
+.label-wrap{padding:24px;background:#d9d3c7;display:grid;place-items:center}
+.concept.dark .label-wrap{background:#0f1720}
+.box{width:100%;max-width:420px;aspect-ratio:3/2;background:var(--brand-navy);border-radius:6px;display:grid;place-items:center;position:relative;box-shadow:0 10px 30px rgb(0 0 0 / .18)}
+.box .lab{background:#fff;color:var(--brand-navy);width:72%;padding:16px 18px;border-radius:3px}
+.box .lab img{height:28px;width:auto}
+.box .lab b{display:block;font:600 15px var(--font-display);margin-top:12px}
+.box .lab span{display:block;font-size:11px;color:var(--text-secondary);margin-top:4px}
+.box .lines{position:absolute;inset:0;pointer-events:none}
+
+.ig{background:#fff;color:#111;padding:20px;display:flex;gap:18px;align-items:center;border:1px solid var(--border-subtle)}
+.ig .av{width:86px;height:86px;border-radius:50%;flex:none;display:grid;place-items:center;outline:2px solid #e3dfd7;outline-offset:3px}
+.ig .av img{width:58%}
+.ig b{display:block;font-size:15px}
+.ig p{font-size:13px;line-height:1.45;margin:6px 0 0;color:#333}
+
+.engrave{background:linear-gradient(145deg,#e9e5de,#d8d2c8);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:28px;gap:12px;min-height:220px}
+.engrave .relief{filter:drop-shadow(1px 1px 0 rgb(255 255 255 / .8)) drop-shadow(-1px -1px 0 rgb(0 0 0 / .22)) drop-shadow(2px 3px 3px rgb(0 0 0 / .18))}
+.engrave .sunk{filter:drop-shadow(-1px -1px 0 rgb(255 255 255 / .75)) drop-shadow(1px 1px 0 rgb(0 0 0 / .3))}
+.engrave .m{width:120px;height:120px;background:#ddd7cd;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.engrave .sunk .m{background:#cbc4b8}
+.engrave small{grid-column:span 2;font-size:12px;color:#4b555f;text-align:center}
+
+/* moodboard */
+.mood{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:12px;margin-top:20px}
+@media (max-width:720px){.mood{grid-template-columns:repeat(2,1fr)}}
+.mood>div{border-radius:var(--radius-md);overflow:hidden;position:relative;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;line-height:1.35}
+.mood .w2{grid-column:span 2}.mood .h2{grid-row:span 2}
+.mood svg.bgfill{position:absolute;inset:0;width:100%;height:100%}
+.mood .t{position:relative}
+.spec{font-family:var(--font-display);font-size:64px;line-height:1;font-weight:500}
+.paper{background:#F4F1EB}
+.grain::before{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* comparação */
+.compare{padding:88px 0;border-top:1px solid var(--border-subtle)}
+.tbl-wrap{overflow-x:auto;margin-top:28px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+thead th{font-family:var(--font-display);font-weight:600;background:#faf8f4}
+tbody th{font-weight:600;width:22%}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.lvl{display:inline-block;font-weight:700;font-size:13px;margin-right:6px}
+.lvl.f{color:#286347}.lvl.m{color:#8A5314}
+.rec{margin-top:48px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start;background:var(--brand-navy);color:var(--brand-ivory);border-radius:var(--radius-lg);padding:40px}
+.rec img{width:120px}
+@media (max-width:640px){.rec{grid-template-columns:1fr;padding:28px}}
+.rec h3{margin-bottom:12px}
+.rec p{color:#e7e3db}
+.pend{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media (max-width:720px){.pend{grid-template-columns:1fr}}
+.pend ul{margin:8px 0 0;padding-left:1.1em;font-size:15px}
+.pend li{margin-bottom:6px}
+footer{padding:40px 0 64px;font-size:14px;color:var(--text-secondary);border-top:1px solid var(--border-subtle)}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <img src="../logo/concepts/a/horizontal-color.svg" alt="Nailmetry">
+  <nav aria-label="Propostas">
+    <a href="#a">A<span>&nbsp;Unha geométrica</span></a>
+    <a href="#b">B<span>&nbsp;Monograma</span></a>
+    <a href="#c">C<span>&nbsp;Wordmark</span></a>
+    <a href="#escolha">Escolha</a>
+  </nav>
+</div></div>
+
+<main>
+<section class="intro wrap">
+  <h1>Três caminhos para a mesma marca</h1>
+  <p class="lede muted">Etapa 1 do projeto Nailmetry. As três propostas partem da paleta e das fontes do Brand Master e mudam só o desenho do símbolo e a voz de cada uma. Todos os logotipos abaixo são vetores desenhados para este projeto, com o texto já convertido em curvas.</p>
+
+  <div class="shared">
+    <div>
+      <h3>Paleta comum</h3>
+      <div class="ratio" role="img" aria-label="Proporção orientativa: 55% marfim, 25% branco, 15% azul profundo, 5% champagne">
+        <div style="flex:55;background:#F4F1EB;color:#151F2B">55% marfim</div>
+        <div style="flex:25;background:#fff;color:#151F2B">25% branco</div>
+        <div style="flex:15;background:#151F2B;color:#F4F1EB">15%</div>
+        <div style="flex:5;background:#C9AA83"></div>
+      </div>
+      <div class="swatches">
+        <div><i style="background:#151F2B"></i>Midnight Navy<br>#151F2B</div>
+        <div><i style="background:#C9AA83"></i>Champagne<br>#C9AA83</div>
+        <div><i style="background:#F4F1EB"></i>Ivory<br>#F4F1EB</div>
+        <div><i style="background:#9BA6B2"></i>Slate Mist<br>#9BA6B2</div>
+        <div><i style="background:#fff"></i>Pure White<br>#FFFFFF</div>
+      </div>
+    </div>
+    <div class="typepair">
+      <h3 style="margin-bottom:14px">Tipografia comum</h3>
+      <p class="d">Montserrat para a marca e os títulos</p>
+      <p class="b">Manrope para o texto, os botões e os formulários. As duas cobrem ñ, á, é, í, ó, ú, ü, ¿ e ¡, e são servidas pelo próprio site (licença SIL OFL).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ A ============ -->
+<section class="concept" id="a" aria-labelledby="ta">
+<div class="wrap">
+  <div class="chead">
+    <div class="letter" aria-hidden="true">A</div>
+    <div>
+      <h2 id="ta">Unha geométrica <span class="tagrec">Recomendada</span></h2>
+      <p class="muted" style="margin-top:10px">A unha vista de cima, construída como num desenho técnico: um círculo, duas retas e um eixo.</p>
+    </div>
+  </div>
+
+  <div class="hero-logo">
+    <div class="stage on-ivory"><img src="../logo/concepts/a/horizontal-color.svg" alt="Logotipo horizontal da proposta A"></div>
+    <div class="stage sym on-navy"><img src="../logo/concepts/a/isotipo-inverse.svg" alt="Isotipo da proposta A sobre azul"></div>
+  </div>
+
+  <div class="body2">
+    <div>
+      <h3 style="margin-bottom:12px">Conceito</h3>
+      <p>O borde libre é meio círculo, as laterais são duas retas paralelas e a zona da cutícula é um arco, com a lúnula logo acima. Duas linhas finas em champagne mostram como a forma foi construída: o eixo de simetria e a linha do centro do arco, com o ponto onde se apoia o compasso.</p>
+      <p>A ideia é a mesma que uma formadora usa em aula: decompor a forma para que ela possa ser explicada. A marca mostra o próprio método.</p>
+    </div>
+    <dl class="facts">
+      <dt>Wordmark</dt><dd>Montserrat 600, espaçamento +18%</dd>
+      <dt>Superfície</dt><dd>Marfim dominante, azul em blocos de contraste</dd>
+      <dt>Champagne</dt><dd>Só nas linhas de construção, nunca no texto</dd>
+      <dt>Ponto fraco</dt><dd>As linhas finas somem abaixo de 32 px; por isso existe a versão de fabricação, com traços mais grossos e só o eixo</dd>
+    </dl>
+  </div>
+
+  <div class="sub">
+    <h3>Construção</h3>
+    <div class="construct">
+      <svg viewBox="-8 -8 80 80" role="img" aria-label="Diagrama de construção do símbolo A">
+        <circle cx="32" cy="22" r="12" fill="none" stroke="#9BA6B2" stroke-width=".5" stroke-dasharray="1.5 1.5"/>
+        <rect x="20" y="22" width="24" height="24" fill="none" stroke="#9BA6B2" stroke-width=".5" stroke-dasharray="1.5 1.5"/>
+        <path d="M32 3v58M11 22h42" stroke="#C9AA83" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="32" cy="22" r="1.9" fill="#C9AA83"/>
+        <path d="M20 46V22a12 12 0 0 1 24 0v24q-12 9-24 0z" fill="none" stroke="#151F2B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M25 49Q32 38.5 39 49" fill="none" stroke="#151F2B" stroke-width="2" stroke-linecap="round"/>
+        <g font-family="Manrope" font-size="3.4" fill="#52606B"><text x="47" y="11">r</text><text x="47" y="36">2r</text><text x="2" y="68">eixo de simetria</text></g>
+      </svg>
+      <ol>
+        <li>Um círculo de raio r define o borde libre.</li>
+        <li>Duas retas, separadas por 2r, formam as laterais.</li>
+        <li>Um arco fecha a base na zona da cutícula; um arco menor, apoiado nele, desenha a lúnula.</li>
+        <li>O eixo vertical e a linha do centro ficam visíveis em champagne.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sub"><h3>Versões</h3><p class="muted">Azul sobre claro, marfim e champagne sobre azul, preto, negativo e a versão simplificada para gravação.</p><div class="grid-v" data-versions="a"></div></div>
+  <div class="sub"><h3>Legibilidade em tamanho pequeno</h3><p class="muted">Tamanhos reais de tela. Abaixo de 32 px entra a versão de fabricação.</p><div class="legib" data-legib="a"></div></div>
+  <div class="sub"><h3>Aplicações</h3><p class="muted">Simulações para avaliar o desenho, não peças finais. Os textos entre colchetes ainda não existem.</p><div class="apps" data-apps="a"></div></div>
+
+  <div class="sub">
+    <h3>Moodboard</h3>
+    <p class="muted">Sem fotos de banco: a fotografia virá do produto real. O moodboard fixa superfície, linha, tipo e luz.</p>
+    <div class="mood">
+      <div class="w2 h2 paper grain"><svg class="bgfill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#C9AA83" stroke-width="1"><circle cx="250" cy="130" r="90"/><circle cx="250" cy="130" r="60" stroke-dasharray="3 4"/><path d="M250 10v280M90 130h300"/><path d="M160 130v150M340 130v150"/></g><circle cx="250" cy="130" r="3" fill="#C9AA83"/></svg><span class="t" style="color:#52606B">Papel marfim mate, construção a compasso</span></div>
+      <div style="background:#151F2B;color:#F4F1EB"><span class="spec">Ññ</span><span class="t" style="margin-top:8px">Montserrat 600</span></div>
+      <div style="background:#fff;border:1px solid #DED9D0"><span class="t" style="font-size:15px;color:#151F2B;font-weight:500;line-height:1.4">La precisión también se enseña.</span></div>
+      <div class="w2" style="background:linear-gradient(100deg,#fff 0%,#F4F1EB 55%,#d9d2c6 100%);color:#52606B"><span class="t">Luz lateral difusa, sombra curta e macia, sem reflexos metálicos</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="concept dark" id="b" aria-labelledby="tb">
+<div class="wrap">
+  <div class="chead">
+    <div class="letter" aria-hidden="true">B</div>
+    <div>
+      <h2 id="tb">Monograma NM</h2>
+      <p class="muted" style="margin-top:10px">As duas iniciais num único traço, protegidas pelo arco do borde libre.</p>
+    </div>
+  </div>
+
+  <div class="hero-logo">
+    <div class="stage on-navy"><img src="../logo/concepts/b/horizontal-inverse.svg" alt="Logotipo horizontal da proposta B sobre azul"></div>
+    <div class="stage sym on-ivory"><img src="../logo/concepts/b/isotipo-color.svg" alt="Isotipo da proposta B sobre marfim"></div>
+  </div>
+
+  <div class="body2">
+    <div>
+      <h3 style="margin-bottom:12px">Conceito</h3>
+      <p>N e M dividem a mesma haste: o N sobe, desce e vira o começo do M sem levantar a caneta. Acima das letras, um arco champagne desenha a curva do borde libre.</p>
+      <p>É a proposta mais gráfica e a que melhor funciona como selo: em caixas, etiquetas e no perfil das redes ela parece uma assinatura de ateliê.</p>
+    </div>
+    <dl class="facts">
+      <dt>Wordmark</dt><dd>Montserrat 500, espaçamento +26%</dd>
+      <dt>Superfície</dt><dd>Azul dominante, marfim como respiro</dd>
+      <dt>Champagne</dt><dd>Só no arco</dd>
+      <dt>Ponto fraco</dt><dd>A unha aparece só no arco; sem ele, o NM poderia ser de qualquer setor. Monogramas de duas letras também são mais comuns, o que pede atenção na busca de marcas</dd>
+    </dl>
+  </div>
+
+  <div class="sub"><h3>Versões</h3><div class="grid-v" data-versions="b"></div></div>
+  <div class="sub"><h3>Legibilidade em tamanho pequeno</h3><div class="legib" data-legib="b"></div></div>
+  <div class="sub"><h3>Aplicações</h3><div class="apps" data-apps="b"></div></div>
+
+  <div class="sub">
+    <h3>Moodboard</h3>
+    <div class="mood">
+      <div class="w2 h2" style="background:#1d2a39;color:#9BA6B2"><svg class="bgfill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M40 250V80l90 170V80l80 130 80-130v170" fill="none" stroke="#F4F1EB" stroke-width="2" stroke-linejoin="round" opacity=".5"/><path d="M30 60A190 190 0 0 1 370 60" fill="none" stroke="#C9AA83" stroke-width="2"/></svg><span class="t">Um traço contínuo, como o pincel que não sai da unha</span></div>
+      <div style="background:#C9AA83;color:#151F2B"><span class="spec" style="font-size:54px">NM</span><span class="t" style="margin-top:8px">Selo e gravação</span></div>
+      <div style="background:#F4F1EB;color:#151F2B"><span class="t" style="font-size:15px;font-weight:500;line-height:1.4">Lleva la técnica a una demostración tangible.</span></div>
+      <div class="w2" style="background:radial-gradient(120% 140% at 20% 0%,#2a3a4d 0%,#151F2B 60%);color:#9BA6B2"><span class="t">Fundo azul profundo, produto iluminado de lado, sem brilho</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="concept white" id="c" aria-labelledby="tc">
+<div class="wrap">
+  <div class="chead">
+    <div class="letter" aria-hidden="true">C</div>
+    <div>
+      <h2 id="tc">Wordmark técnico</h2>
+      <p class="muted" style="margin-top:10px">O nome é o logotipo. O I vira uma régua de medida.</p>
+    </div>
+  </div>
+
+  <div class="hero-logo">
+    <div class="stage on-ivory"><img src="../logo/concepts/c/wordmark-color.svg" alt="Wordmark da proposta C" style="width:min(460px,100%)"></div>
+    <div class="stage sym on-navy"><img src="../logo/concepts/c/isotipo-inverse.svg" alt="Isotipo da proposta C sobre azul"></div>
+  </div>
+
+  <div class="body2">
+    <div>
+      <h3 style="margin-bottom:12px">Conceito</h3>
+      <p>Em NAILMETRY, o I é substituído por uma cota de desenho técnico: uma linha vertical com dois traços que marcam a altura das maiúsculas. É o "metry" do nome, a medição, dentro da própria palavra.</p>
+      <p>O isotipo repete o gesto: um N com a mesma régua ao lado. É a proposta mais sóbria e a mais rápida de ler.</p>
+    </div>
+    <dl class="facts">
+      <dt>Wordmark</dt><dd>Montserrat 500, espaçamento +20%</dd>
+      <dt>Superfície</dt><dd>Branco dominante, como uma ficha técnica</dd>
+      <dt>Champagne</dt><dd>Só na régua</dd>
+      <dt>Ponto fraco</dt><dd>Não há símbolo de unha; a ligação com o setor depende do contexto. A régua no lugar do I pode ser lida como "NA LMETRY" por quem vê de longe</dd>
+    </dl>
+  </div>
+
+  <div class="sub"><h3>Versões</h3><div class="grid-v" data-versions="c"></div></div>
+  <div class="sub"><h3>Legibilidade em tamanho pequeno</h3><div class="legib" data-legib="c"></div></div>
+  <div class="sub"><h3>Aplicações</h3><div class="apps" data-apps="c"></div></div>
+
+  <div class="sub">
+    <h3>Moodboard</h3>
+    <div class="mood">
+      <div class="w2 h2" style="background:#fff;border:1px solid #DED9D0;color:#52606B"><svg class="bgfill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#C9AA83" stroke-width="1"><path d="M20 150h360"/><g id="tk"><path d="M20 150v-30M60 150v-14M100 150v-14M140 150v-14M180 150v-30M220 150v-14M260 150v-14M300 150v-14M340 150v-30"/></g></g><g stroke="#DED9D0"><path d="M0 60h400M0 240h400"/></g></svg><span class="t">Escala, cota e grade de ficha técnica</span></div>
+      <div style="background:#F4F1EB;color:#151F2B"><span class="spec" style="font-size:44px;letter-spacing:.2em">N|</span><span class="t" style="margin-top:8px">Montserrat 500</span></div>
+      <div style="background:#151F2B;color:#F4F1EB"><span class="t" style="font-size:15px;font-weight:500;line-height:1.4">Cada detalle cuenta.</span></div>
+      <div class="w2" style="background:linear-gradient(180deg,#fff 0%,#eef0f2 100%);color:#52606B"><span class="t">Fundo branco, luz de cima, sombras curtas, enquadramento frontal</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ escolha ============ -->
+<section class="compare" id="escolha" aria-labelledby="tx">
+<div class="wrap">
+  <h2 id="tx">Comparação pelos critérios do Brand Master</h2>
+  <p class="muted" style="margin-top:12px">Avaliação minha, para orientar a decisão. Forte, bom ou atenção.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th scope="col">Critério</th><th scope="col">A, unha geométrica</th><th scope="col">B, monograma NM</th><th scope="col">C, wordmark técnico</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Originalidade</th><td><span class="lvl f">Forte</span>A construção visível é rara no setor.</td><td><span class="lvl m">Atenção</span>Monogramas NM existem em muitos ramos.</td><td><span class="lvl f">Bom</span>A régua no I é própria.</td></tr>
+      <tr><th scope="row">Leitura em 24 px</th><td><span class="lvl f">Bom</span>Contorno lê bem; linhas finas somem (usar versão de fabricação).</td><td><span class="lvl f">Forte</span>Traço grosso, lê bem.</td><td><span class="lvl f">Forte</span>N simples e firme.</td></tr>
+      <tr><th scope="row">Monocromia</th><td><span class="lvl f">Forte</span>Funciona em uma cor.</td><td><span class="lvl f">Forte</span>Funciona em uma cor.</td><td><span class="lvl f">Forte</span>Funciona em uma cor.</td></tr>
+      <tr><th scope="row">Adequação ao nicho</th><td><span class="lvl f">Forte</span>Unha e precisão no mesmo desenho.</td><td><span class="lvl m">Atenção</span>Unha só no arco.</td><td><span class="lvl m">Atenção</span>Precisão sim, unha não.</td></tr>
+      <tr><th scope="row">Distintividade</th><td><span class="lvl f">Forte</span>Reconhecível sem o nome.</td><td><span class="lvl f">Bom</span>Depende do arco.</td><td><span class="lvl m">Atenção</span>Depende do nome inteiro.</td></tr>
+      <tr><th scope="row">Impressão</th><td><span class="lvl f">Bom</span>Linhas de 0,25 mm pedem prova em tamanhos pequenos.</td><td><span class="lvl f">Forte</span>Sem detalhes finos.</td><td><span class="lvl f">Forte</span>Sem detalhes finos.</td></tr>
+      <tr><th scope="row">Gravação em peça 3D</th><td><span class="lvl f">Bom</span>Versão de fabricação com eixo único; testar em relevo.</td><td><span class="lvl f">Forte</span>Traço único, ideal para relevo.</td><td><span class="lvl f">Bom</span>Isotipo grava bem; o wordmark exige área larga.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="rec">
+    <img src="../logo/concepts/a/isotipo-inverse.svg" alt="">
+    <div>
+      <h3>Recomendo a proposta A</h3>
+      <p>É a única em que o símbolo diz as duas coisas da marca ao mesmo tempo: unha e precisão. Funciona sem o nome ao lado, o que importa para gravação nas peças, avatar e favicon. E a ideia por trás dela, decompor a forma para explicar, é exatamente o que a formadora faz em aula, o que dá à marca uma história verdadeira para contar no site.</p>
+      <p>O custo é a delicadeza das linhas de construção. Por isso a A já nasce com duas versões: a completa, para tamanhos médios e grandes, e a de fabricação, para gravação e tamanhos pequenos.</p>
+      <p style="margin:0">Se preferir uma marca mais de selo, a régua da C pode entrar na A como grafismo secundário, sem mudar o símbolo.</p>
+    </div>
+  </div>
+
+  <div class="pend">
+    <div>
+      <h3>Antes de aprovar, vale saber</h3>
+      <ul>
+        <li>Nenhum nome, logotipo ou slogan foi verificado juridicamente. A busca no EUIPO/TMview, BOIP e OEPM é o próximo passo antes de gastar com impressão.</li>
+        <li>A gravação foi simulada na tela; a aprovação da versão de fabricação depende de teste físico.</li>
+        <li>Os textos das aplicações entre colchetes (contato, preço, conteúdo do kit) são lacunas, não dados.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Depois da aprovação (Etapa 2)</h3>
+      <ul>
+        <li>Ajuste fino do desenho escolhido e do espaçamento do wordmark.</li>
+        <li>Arquivos finais: SVG, PNG 512/1024/2048, PDF vetorial, favicon ICO, guia de uso.</li>
+        <li>Tokens de design em CSS e JSON, embalagem, etiquetas, cartões e modelos de redes.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Nailmetry, Etapa 1. Documento interno de trabalho, 26 de novembro de 2026. Fontes Montserrat e Manrope sob SIL Open Font License 1.1.</div></footer>
+
+<script>
+const P = l => `../logo/concepts/${l}/`;
+const L = { a: 'A', b: 'B', c: 'C' };
+
+document.querySelectorAll('[data-versions]').forEach(el => {
+  const l = el.dataset.versions, p = P(l);
+  const items = [
+    ['horizontal-color', 'Horizontal, azul sobre marfim', 'on-ivory'],
+    ['vertical-color', 'Vertical', 'on-white', 'tall'],
+    ['horizontal-inverse', 'Horizontal sobre azul', 'on-navy'],
+    ['firma-es-color', 'Assinatura comercial (es-ES)', 'on-white'],
+    ['firma-en-inverse', 'Assinatura internacional (en)', 'on-navy'],
+    ['wordmark-color', 'Wordmark isolado', 'on-ivory'],
+    ['isotipo-color', 'Isotipo', 'on-white', 'tall'],
+    ['horizontal-black', 'Preto', 'on-white'],
+    ['horizontal-white', 'Negativo', 'on-black'],
+    ['isotipo-fabricacion-black', 'Versão de fabricação', 'on-ivory', 'tall'],
+  ];
+  el.innerHTML = items.map(([f, cap, bg, cls]) =>
+    `<figure class="tile" style="margin:0"><div class="s ${bg}"><img class="${cls || ''}" src="${p}${f}.svg" alt="${cap}, proposta ${L[l]}"></div><figcaption class="cap">${cap}</figcaption></figure>`).join('');
+});
+
+document.querySelectorAll('[data-legib]').forEach(el => {
+  const p = P(el.dataset.legib);
+  const row = (bg, v) => `<div class="row ${bg}">` +
+    [[16, 'isotipo-fabricacion'], [24, 'isotipo-fabricacion'], [32, 'isotipo'], [48, 'isotipo']].map(([s, f]) =>
+      `<figure><img src="${p}${f}-${v}.svg" width="${s}" height="${s}" alt=""><figcaption>${s} px</figcaption></figure>`).join('') +
+    `<figure><img src="${p}horizontal-${v}.svg" style="width:120px;height:auto" alt=""><figcaption>120 px</figcaption></figure></div>`;
+  el.innerHTML = row('on-white', 'color') + row('on-navy', 'inverse') +
+    `<div class="row on-ivory" style="grid-column:1/-1;align-items:center"><div class="tab"><img src="${p}favicon.svg" width="16" height="16" alt="">Nailmetry · Herramientas didácticas</div><span class="small muted">Favicon numa aba do navegador</span></div>`;
+});
+
+document.querySelectorAll('[data-apps]').forEach(el => {
+  const p = P(el.dataset.apps);
+  el.innerHTML = `
+  <div class="app-web"><div class="web" lang="es-ES">
+    <header><img src="${p}horizontal-color.svg" alt="Nailmetry"><ul><li>Tienda</li><li>Sobre Nailmetry</li><li>Carrito</li></ul></header>
+    <div class="h"><div><p class="k">Herramientas didácticas para profesionales</p><h4>La precisión también se enseña.</h4><p>Descubre recursos visuales diseñados para explicar las formas, la estructura y la técnica de uñas con claridad.</p><div class="btns"><span class="btn p">Descubre la colección</span><span class="btn">Conoce Nailmetry</span></div></div>
+    <div class="ph">[Fotografía real del kit, pendiente]</div></div>
+  </div><p class="app-cap">Cabeçalho e topo da loja, em 1280 px e no celular</p></div>
+  <div class="app-card"><div class="biz"><div class="f"><img src="${p}isotipo-inverse.svg" alt=""></div><div class="b" lang="es-ES"><img src="${p}horizontal-color.svg" alt=""><span>Precisión en la formación.</span><span style="color:#52606B">[nombre y contacto pendientes]</span></div></div><p class="app-cap">Cartão de visita, frente e verso (85 × 55 mm)</p></div>
+  <div class="app-label"><div class="label-wrap"><div class="box"><svg class="lines" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v200M0 100h300" stroke="#C9AA83" stroke-width=".6" opacity=".55"/></svg><div class="lab" lang="es-ES"><img src="${p}horizontal-color.svg" alt=""><b>Kit didáctico de uñas</b><span>[Contenido y medidas pendientes de validación]</span></div></div></div><p class="app-cap">Etiqueta na caixa azul com filetes champagne</p></div>
+  <div class="app-ig"><div class="ig" lang="es-ES"><div class="av on-ivory"><img src="${p}isotipo-fabricacion-color.svg" alt=""></div><div><b>nailmetry</b><p>Nailmetry | Herramientas didácticas<br>Herramientas didácticas para uñas.<br>Diseño, técnica y precisión.<br>Para formadoras y academias.</p></div></div><p class="app-cap">Perfil no Instagram (o @ ainda não foi verificado)</p></div>
+  <div class="app-engrave"><div class="engrave"><div class="relief"><div class="m" style="--m:url(${p}isotipo-fabricacion-black.svg)"></div></div><div class="sunk"><div class="m" style="--m:url(${p}isotipo-fabricacion-black.svg)"></div></div><small>Relevo e baixo-relevo numa peça impressa em 3D, simulação de tela</small></div><p class="app-cap">Gravação no produto</p></div>`;
+});
+addEventListener("load", () => { if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* Base das peças impressas. Cada página inclui 3 mm de sangria em volta do corte;
+   o conteúdo fica a pelo menos 4 mm do corte (7 mm da borda da página). */
+@import url('../tokens/tokens.css');
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--font-body); color: var(--brand-navy); }
+.page { position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.navy { background: var(--brand-navy); color: var(--brand-ivory); }
+.ivory { background: var(--brand-ivory); }
+.white { background: #fff; }
+.abs { position: absolute; }
+.bgsvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pend { color: #8A5314; }
+@media screen {
+  html { background: #888; }
+  body { display: flex; flex-wrap: wrap; gap: 10mm; padding: 10mm; }
+  .page { box-shadow: 0 2mm 6mm rgb(0 0 0 / .3); }
+  /* linha de corte, só na tela */
+  .page::after { content: ""; position: absolute; inset: 3mm; outline: .2mm dashed rgb(255 0 128 / .7); pointer-events: none; }
+}

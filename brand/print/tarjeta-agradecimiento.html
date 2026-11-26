@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<title>Nailmetry, tarjeta de agradecimiento A6</title>
+<link rel="stylesheet" href="print.css">
+<style>
+@page { size: 111mm 154mm; margin: 0; }
+.page { width: 111mm; height: 154mm; }
+.front .txt { left: 13mm; right: 13mm; bottom: 16mm; }
+.front h1 { font: 600 19pt/1.12 var(--font-display); letter-spacing: -.01em; }
+.front p { font-size: 9.5pt; line-height: 1.5; margin-top: 4mm; color: var(--text-secondary); }
+.front .sig { font: 600 9pt var(--font-body); color: var(--accent-text); margin-top: 7mm; }
+.back .iso { left: 50%; top: 42mm; height: 34mm; transform: translateX(-50%); }
+.back .wm { left: 50%; bottom: 26mm; height: 5mm; transform: translateX(-50%); }
+.back .web { left: 0; right: 0; bottom: 17mm; text-align: center; font-size: 8pt; color: var(--brand-slate); }
+.back .web.pend { color: var(--brand-champagne); }
+</style>
+</head>
+<body>
+  <section class="page ivory front">
+    <svg class="bgsvg" viewBox="0 0 111 154" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#C9AA83" stroke-width=".25"><circle cx="72" cy="46" r="30"/><path d="M72 0V154M0 46H111"/></g><circle cx="72" cy="46" r=".9" fill="#C9AA83"/>
+    </svg>
+    <div class="abs txt">
+      <h1 data-k="agradecimiento.titulo"></h1>
+      <p data-k="agradecimiento.texto"></p>
+      <p class="sig" data-k="agradecimiento.firma"></p>
+    </div>
+  </section>
+  <section class="page navy back">
+    <img class="abs iso" src="../logo/approved/svg/nailmetry-isotipo-inverse.svg" alt="">
+    <img class="abs wm" src="../logo/approved/svg/nailmetry-wordmark-inverse.svg" alt="Nailmetry">
+    <p class="abs web" data-k="agradecimiento.web"></p>
+  </section>
+<script src="fill.js"></script>
+</body>
+</html>

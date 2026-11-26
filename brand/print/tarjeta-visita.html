@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<title>Nailmetry, tarjeta de visita 85 × 55 mm</title>
+<link rel="stylesheet" href="print.css">
+<style>
+@page { size: 91mm 61mm; margin: 0; }
+.page { width: 91mm; height: 61mm; }
+.front .iso { left: 50%; top: 50%; height: 26mm; transform: translate(-50%, -50%); }
+.back .logo { left: 10mm; top: 10mm; height: 7.4mm; }
+.front .sig { left: 0; right: 0; bottom: 9mm; text-align: center; font: 500 6.5pt var(--font-body); color: var(--brand-champagne); letter-spacing: .02em; }
+.back .info { left: 10mm; bottom: 10mm; font-size: 7pt; line-height: 1.5; }
+.back .name { font: 600 9pt/1.2 var(--font-display); }
+.back .role { color: var(--text-secondary); margin-bottom: 2.2mm; }
+</style>
+</head>
+<body>
+  <section class="page navy front">
+    <svg class="bgsvg" viewBox="0 0 91 61" preserveAspectRatio="none" aria-hidden="true"><path d="M45.5 0V47M0 26.6H91" stroke="#C9AA83" stroke-width=".15" opacity=".45"/></svg>
+    <img class="abs iso" src="../logo/approved/svg/nailmetry-isotipo-inverse.svg" alt="Nailmetry">
+    <p class="abs sig">Precisión en la formación.</p>
+  </section>
+  <section class="page ivory back">
+    <svg class="bgsvg" viewBox="0 0 91 61" preserveAspectRatio="none" aria-hidden="true"><path d="M78 0V61" stroke="#C9AA83" stroke-width=".25"/></svg>
+    <img class="abs logo" src="../logo/approved/svg/nailmetry-horizontal-color.svg" alt="Nailmetry">
+    <div class="abs info">
+      <p class="name" data-k="tarjeta.nombre"></p>
+      <p class="role" data-k="tarjeta.cargo"></p>
+      <p data-k="tarjeta.email"></p>
+      <p data-k="tarjeta.telefono"></p>
+      <p data-k="tarjeta.web"></p>
+    </div>
+  </section>
+<script src="fill.js"></script>
+</body>
+</html>

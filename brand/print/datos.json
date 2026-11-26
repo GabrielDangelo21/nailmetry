@@ -1,0 +1,21 @@
+{
+  "$description": "Dados das peças impressas. Troque os textos entre colchetes pelos dados reais e rode npm run brand:print. Enquanto houver colchetes, a peça não vai para a gráfica.",
+  "tarjeta": {
+    "nombre": "[Nombre pendiente]",
+    "cargo": "[Cargo pendiente]",
+    "email": "[correo pendiente]",
+    "telefono": "[teléfono pendiente]",
+    "web": "[web pendiente]",
+    "instagram": "[@ pendiente]"
+  },
+  "etiqueta": {
+    "producto": "Kit didáctico de uñas",
+    "detalle": "[Contenido y medidas pendientes de validación]"
+  },
+  "agradecimiento": {
+    "titulo": "Gracias por elegir Nailmetry.",
+    "texto": "Cada detalle cuenta, también cuando enseñas.",
+    "firma": "Precisión en la formación.",
+    "web": "[web pendiente]"
+  }
+}

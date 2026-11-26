@@ -1,0 +1,23 @@
+{
+  "$description": "Nailmetry: cores. Contrastes WCAG 2.2 medidos sobre branco (#FFFFFF), marfim (#F4F1EB) e azul (#151F2B).",
+  "brand": {
+    "navy":      { "hex": "#151F2B", "rgb": [21, 31, 43],    "name": "Midnight Navy", "contrast": { "white": 16.63, "ivory": 14.75 } },
+    "champagne": { "hex": "#C9AA83", "rgb": [201, 170, 131], "name": "Champagne",     "contrast": { "white": 2.20, "ivory": 1.95, "navy": 7.57 }, "note": "Nunca como texto sobre claro. Sobre azul, pode ser texto." },
+    "ivory":     { "hex": "#F4F1EB", "rgb": [244, 241, 235], "name": "Ivory",         "contrast": { "navy": 14.75 } },
+    "slate":     { "hex": "#9BA6B2", "rgb": [155, 166, 178], "name": "Slate Mist",    "contrast": { "white": 2.47, "ivory": 2.19, "navy": 6.72 }, "note": "Texto só sobre azul." },
+    "white":     { "hex": "#FFFFFF", "rgb": [255, 255, 255], "name": "Pure White",    "contrast": { "navy": 16.63 } }
+  },
+  "functional": {
+    "textSecondary":   { "hex": "#52606B", "contrast": { "white": 6.47, "ivory": 5.74 } },
+    "accentText":      { "hex": "#80613F", "contrast": { "white": 5.68, "ivory": 5.04 } },
+    "border":          { "hex": "#DED9D0", "note": "Só decorativa (1,25:1)." },
+    "navyHover":       { "hex": "#263546" },
+    "success":         { "hex": "#286347", "contrast": { "white": 7.08, "ivory": 6.28 } },
+    "warning":         { "hex": "#8A5314", "contrast": { "white": 6.31, "ivory": 5.60 } },
+    "error":           { "hex": "#A43131", "contrast": { "white": 6.86, "ivory": 6.08 } },
+    "focus":           { "hex": "#345D82", "contrast": { "white": 6.92, "ivory": 6.14 } },
+    "focusOnDark":     { "hex": "#C9AA83", "contrast": { "navy": 7.57 } }
+  },
+  "proportion": { "ivory": 55, "white": 25, "navy": 15, "champagne": 5 },
+  "print": { "note": "Conversão para CMYK pendente: pedir o perfil de cor da gráfica e uma prova impressa." }
+}

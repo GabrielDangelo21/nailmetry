@@ -1,0 +1,65 @@
+{
+  "$description": "Posts da Nailmetry. Para criar um post novo, copie um bloco, troque id e textos e rode npm run brand:social. Layouts: portada, educativo, carrusel (1080×1350), cuadrado (1080×1080), story e reel (1080×1920). Campo opcional foto: caminho a partir de brand/ (ex.: photography/kit-01.jpg). Textos de exemplo tirados do Brand Master; publicar só depois de aprovar.",
+  "posts": [
+    {
+      "id": "01-portada-presentacion",
+      "layout": "portada",
+      "titulo": "La precisión también se enseña.",
+      "texto": "Te presentamos Nailmetry: herramientas didácticas para profesionales de las uñas."
+    },
+    {
+      "id": "02-educativo-la-tecnica-a-la-vista",
+      "layout": "educativo",
+      "tema": "Sobre Nailmetry",
+      "titulo": "La técnica, a la vista",
+      "texto": "Nailmetry nace de una idea sencilla: los conceptos técnicos pueden explicarse de una forma más visual."
+    },
+    {
+      "id": "03-carrusel-1",
+      "layout": "carrusel",
+      "pagina": 1,
+      "total": 3,
+      "titulo": "Diseñado para enseñar",
+      "texto": "Pensado para acompañar tus explicaciones durante las clases, los talleres y las demostraciones."
+    },
+    {
+      "id": "03-carrusel-2",
+      "layout": "carrusel",
+      "pagina": 2,
+      "total": 3,
+      "titulo": "Cada detalle cuenta",
+      "texto": "Un enfoque en la forma, la estructura y la presentación de los conceptos técnicos."
+    },
+    {
+      "id": "03-carrusel-3",
+      "layout": "carrusel",
+      "pagina": 3,
+      "total": 3,
+      "titulo": "Precisión en la formación.",
+      "texto": "Herramientas didácticas para enseñar la técnica de uñas con claridad.",
+      "accion": "Descubre Nailmetry"
+    },
+    {
+      "id": "04-cuadrado-teoria-practica",
+      "layout": "cuadrado",
+      "titulo": "De la teoría a la práctica."
+    },
+    {
+      "id": "05-story-bienvenida",
+      "layout": "story",
+      "titulo": "Te damos la bienvenida a Nailmetry.",
+      "texto": "Herramientas didácticas para profesionales de las uñas."
+    },
+    {
+      "id": "06-reel-del-diseno-a-la-pieza",
+      "layout": "reel",
+      "titulo": "Del diseño a la pieza"
+    },
+    {
+      "id": "og-web",
+      "layout": "og",
+      "titulo": "La precisión también se enseña.",
+      "texto": "Herramientas didácticas para profesionales de las uñas."
+    }
+  ]
+}

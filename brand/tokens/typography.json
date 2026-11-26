@@ -1,0 +1,22 @@
+{
+  "$description": "Nailmetry: tipografia. Fontes sob SIL Open Font License 1.1, servidas pelo próprio site (brand/fonts).",
+  "families": {
+    "display": { "family": "Montserrat", "weights": [500, 600, 700], "files": "brand/fonts/montserrat-latin-*-normal.woff2" },
+    "body":    { "family": "Manrope",    "weights": [400, 500, 600, 700], "files": "brand/fonts/manrope-latin-*-normal.woff2" }
+  },
+  "roles": {
+    "wordmark": { "family": "Montserrat", "weight": 600, "tracking": "0.18em", "note": "Usar sempre o arquivo em curvas, nunca digitar o nome." },
+    "h1":       { "family": "Montserrat", "weight": 600, "size": { "mobile": 34, "desktop": 64 }, "lineHeight": 1.1 },
+    "h2":       { "family": "Montserrat", "weight": 600, "size": { "mobile": 26, "desktop": 42 }, "lineHeight": 1.15 },
+    "h3":       { "family": "Montserrat", "weight": 600, "size": { "mobile": 21, "desktop": 28 }, "lineHeight": 1.2 },
+    "body":     { "family": "Manrope", "weight": 400, "size": { "mobile": 16, "desktop": 18 }, "lineHeight": 1.6 },
+    "small":    { "family": "Manrope", "weight": 500, "size": 14, "lineHeight": 1.5 },
+    "button":   { "family": "Manrope", "weight": 600, "size": 16, "lineHeight": 1 },
+    "label":    { "family": "Manrope", "weight": 600, "size": 14, "lineHeight": 1.4 }
+  },
+  "rules": [
+    "Sem blocos longos em caixa alta; caixa alta só no wordmark.",
+    "Títulos com espaçamento normal ou levemente negativo (-0.01em).",
+    "Corpo com no máximo 70 caracteres por linha."
+  ]
+}

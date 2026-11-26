@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<title>Nailmetry, etiqueta de caja 90 × 50 mm (medida provisional)</title>
+<link rel="stylesheet" href="print.css">
+<style>
+/* Medida provisional: 90 × 50 mm de corte. Ajustar à caixa real antes de imprimir. */
+@page { size: 96mm 56mm; margin: 0; }
+.page { width: 96mm; height: 56mm; }
+.logo { left: 9mm; top: 9mm; height: 7mm; }
+.txt { left: 9mm; right: 9mm; bottom: 9mm; }
+.prod { font: 600 11pt/1.2 var(--font-display); }
+.det { font-size: 7pt; color: var(--text-secondary); margin-top: 1.5mm; }
+</style>
+</head>
+<body>
+  <section class="page white">
+    <svg class="bgsvg" viewBox="0 0 96 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27.5H96" stroke="#C9AA83" stroke-width=".25"/><path d="M84 0V56" stroke="#C9AA83" stroke-width=".25"/><circle cx="84" cy="27.5" r=".7" fill="#C9AA83"/></svg>
+    <img class="abs logo" src="../logo/approved/svg/nailmetry-horizontal-color.svg" alt="Nailmetry">
+    <div class="abs txt">
+      <p class="prod" data-k="etiqueta.producto"></p>
+      <p class="det" data-k="etiqueta.detalle"></p>
+    </div>
+  </section>
+<script src="fill.js"></script>
+</body>
+</html>

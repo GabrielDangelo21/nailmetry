@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "brand",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/serve.mjs",
+        "brand",
+        "4173"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/serve.mjs",
+        "website",
+        "4174"
+      ],
+      "port": 4174
+    }
+  ]
+}

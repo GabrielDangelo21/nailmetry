@@ -1,0 +1,94 @@
+/* Nailmetry: design tokens. Fonte única de cores, tipos e espaços.
+   Fonte: NAILMETRY_BRAND_MASTER.md §5. Contrastes medidos (WCAG 2.2) em brand/guia. */
+
+@font-face { font-family: 'Montserrat'; font-weight: 500; font-style: normal; font-display: swap; src: url('../fonts/montserrat-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/montserrat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/montserrat-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 400; font-style: normal; font-display: swap; src: url('../fonts/manrope-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 500; font-style: normal; font-display: swap; src: url('../fonts/manrope-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; font-style: normal; font-display: swap; src: url('../fonts/manrope-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-style: normal; font-display: swap; src: url('../fonts/manrope-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light;
+
+  /* marca */
+  --brand-navy: #151F2B;
+  --brand-champagne: #C9AA83;
+  --brand-ivory: #F4F1EB;
+  --brand-slate: #9BA6B2;
+  --brand-white: #FFFFFF;
+
+  /* superfícies */
+  --surface-page: var(--brand-ivory);
+  --surface-card: var(--brand-white);
+  --surface-dark: var(--brand-navy);
+
+  /* texto */
+  --text-primary: var(--brand-navy);       /* 14,75:1 sobre marfim */
+  --text-secondary: #52606B;               /* 5,74:1 sobre marfim */
+  --text-on-dark: var(--brand-ivory);      /* 14,75:1 sobre azul */
+  --text-on-dark-secondary: var(--brand-slate); /* 6,72:1 sobre azul */
+  --accent-text: #80613F;                  /* 5,04:1 sobre marfim; links e legendas */
+  --accent-on-dark: var(--brand-champagne);/* 7,57:1 sobre azul */
+
+  /* linhas */
+  --border-subtle: #DED9D0;                /* decorativa, não serve de limite de campo */
+  --border-control: #52606B;               /* limite de campos: 5,74:1 */
+  --line-accent: var(--brand-champagne);   /* filetes e grafismos */
+
+  /* ações */
+  --button-primary: var(--brand-navy);
+  --button-primary-hover: #263546;
+  --button-primary-text: var(--brand-white);
+  --button-secondary-border: var(--brand-navy);
+
+  /* estados */
+  --state-success: #286347;
+  --state-warning: #8A5314;
+  --state-error: #A43131;
+  --focus-ring: #345D82;                   /* sobre claro: 6,14:1 */
+  --focus-ring-on-dark: var(--brand-champagne); /* sobre azul: 7,57:1 */
+
+  /* tipografia */
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --text-h1: clamp(2.125rem, 1.4rem + 3.2vw, 4rem);     /* 34 → 64 px */
+  --text-h2: clamp(1.625rem, 1.2rem + 1.8vw, 2.625rem); /* 26 → 42 px */
+  --text-h3: clamp(1.3125rem, 1.15rem + .6vw, 1.75rem); /* 21 → 28 px */
+  --text-body: clamp(1rem, .96rem + .2vw, 1.125rem);    /* 16 → 18 px */
+  --text-small: .875rem;                                 /* 14 px */
+  --text-button: 1rem;                                   /* 16 px */
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+  --tracking-wordmark: .18em;
+
+  /* espaço (base 4/8) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* forma */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --shadow-card: 0 4px 20px rgb(21 31 43 / 0.06);
+  --content-max: 1280px;
+  --target-min: 44px;
+  --button-height: 48px;
+
+  /* movimento */
+  --duration-fast: 150ms;
+  --duration-normal: 240ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; }
+}

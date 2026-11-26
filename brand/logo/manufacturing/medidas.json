@@ -1,0 +1,13 @@
+{
+  "simbolo": {
+    "caixa_unidades": 61,
+    "contorno": 4.5,
+    "lunula": 3,
+    "eje": 3,
+    "mm_por_unidad_a_20mm": 0.3279
+  },
+  "wordmark": {
+    "asta_sobre_altura_mayusculas": 0.186,
+    "ancho_sobre_altura_mayusculas": 10.77
+  }
+}
