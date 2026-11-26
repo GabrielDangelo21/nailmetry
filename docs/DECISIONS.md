@@ -69,3 +69,8 @@ Histórias aprovadas pelo dono: arquivos do logotipo, versão de fabricação co
 - Mesma paleta; proporção invertida em relação ao Brand Master §4.2 (que é orientativa): azul em topo, uso em aula, sobre, contato e rodapé; marfim só na seção do kit (fotos com cor real) e nas páginas legais (leitura longa).
 - Temas em `site.css` (`.theme-dark` padrão, `.theme-light`). No escuro, botão principal marfim com texto azul (o Brand Master prevê botão azul, que some sobre fundo azul); foco em champagne (7,6:1).
 - Contrastes no escuro: marfim 14,8:1, Slate Mist 6,7:1 (só legendas), champagne 7,6:1. Auditoria: 0 falhas de contraste; total de falhas igual ao da versão clara (73), todas das regras de landing page já justificadas.
+
+## 2026-11-26 — Primeiro envio ao GitHub
+
+- Commit 86285dd na branch main de github.com/GabrielDangelo21/nailmetry, a pedido do dono, antes das fotos. O Netlify ainda não está ligado, então nada foi publicado.
+- Atenção: ao ligar o Netlify agora, o site vai ao ar com o marco tracejado no lugar da foto do kit.
