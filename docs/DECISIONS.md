@@ -74,3 +74,9 @@ Histórias aprovadas pelo dono: arquivos do logotipo, versão de fabricação co
 
 - Commit 86285dd na branch main de github.com/GabrielDangelo21/nailmetry, a pedido do dono, antes das fotos. O Netlify ainda não está ligado, então nada foi publicado.
 - Atenção: ao ligar o Netlify agora, o site vai ao ar com o marco tracejado no lugar da foto do kit.
+
+## 2026-11-26 — No ar em https://nailmetry.netlify.app/
+
+- Conferido no endereço real: index, aviso-legal, privacidad, CSS, fontes, logotipos, og.png, favicon, robots e sitemap respondem 200; página inexistente dá 404 com a página própria. Arquivos idênticos ao commit, salvo o que o Netlify injeta (ver abaixo). Cabeçalhos de segurança e CSP ativos. Sem cookies nem localStorage.
+- O Netlify injeta no HTML um comentário e o script `/.netlify/scripts/hud` (barra de ferramentas da conta). A CSP do site bloqueia as partes inline dele, o que gera 2 erros no console, sem efeito para o visitante. Recomendado desligar essa barra nas configurações do projeto no Netlify.
+- Publicado com o marco tracejado no lugar da foto do kit (o dono ligou o Netlify antes das fotos).
