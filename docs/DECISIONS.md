@@ -135,3 +135,10 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Fluxo: a cliente monta o kit e envia pelo WhatsApp; o dono responde com envio e prazo e manda uma fatura/enlace de pago do PayPal (compra de bens, com Protección del Comprador); o kit é preparado depois do pagamento.
 - Textos: bloco «Cómo se paga» no passo 4, linha no contato, «Pagaré con PayPal» na mensagem, Aviso legal (pedidos por WhatsApp/correo, pagos com PayPal, o site não cobra) e Privacidad (seção «Pagos»; o configurador não envia dados).
 - Publicar só depois de a conta PayPal Business estar verificada.
+
+## Publicado em 28/11/2026 (commit a77c36f)
+
+- Push em main a pedido do dono («Publicar já»), antes da conta PayPal estar verificada e antes da validação dos nomes das fresas.
+- Conferido em https://nailmetry.netlify.app/: páginas, kit.js, CSS, precios.json, configurador.json e imagens respondem 200; kit.js, CSS e preços idênticos ao commit; o HTML só ganha o comentário que o Netlify injeta. A barra (HUD) do Netlify não é mais injetada.
+- Configurador testado no ar, com a CSP de produção: 6 fresas + a da lija (janela de ampliar), uñas de color, Stiletto extra e personalização = 85 € (50 + 10 + 15 + 5 + 5), mensagem do WhatsApp com o total e «Pagaré con PayPal»; nenhum erro no console.
+- Pendentes: conta PayPal Business verificada; nomes em espanhol das fresas (consulta à manicure) e «cuadrada afilada»; custos de pintura, personalização e embalagem; envio para a Espanha; registro da atividade (BCE) antes do Stripe.
