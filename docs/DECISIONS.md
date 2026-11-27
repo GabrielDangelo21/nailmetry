@@ -80,3 +80,58 @@ Histórias aprovadas pelo dono: arquivos do logotipo, versão de fabricação co
 - Conferido no endereço real: index, aviso-legal, privacidad, CSS, fontes, logotipos, og.png, favicon, robots e sitemap respondem 200; página inexistente dá 404 com a página própria. Arquivos idênticos ao commit, salvo o que o Netlify injeta (ver abaixo). Cabeçalhos de segurança e CSP ativos. Sem cookies nem localStorage.
 - O Netlify injeta no HTML um comentário e o script `/.netlify/scripts/hud` (barra de ferramentas da conta). A CSP do site bloqueia as partes inline dele, o que gera 2 erros no console, sem efeito para o visitante. Recomendado desligar essa barra nas configurações do projeto no Netlify.
 - Publicado com o marco tracejado no lugar da foto do kit (o dono ligou o Netlify antes das fotos).
+
+## Galeria de fresas e foto do suporte (27/11/2026, prévia local, sem publicar)
+
+- O kit passa a ter 6 fresas escolhidas pela cliente entre os modelos fotografados. Fotografados: 8 modelos (faltam 2 dos 10 previstos).
+- Fotos do dono num estúdio-caixa com LED, iPhone 15 Pro Max, fundo preto. Tratamento reproduzível em `brand/scripts/build-photos.mjs` com a lista em `brand/photos/fotos.json`.
+- Nomes em espanhol (validar com uma formadora): Llama, Llama fina, Bola, Mazorca, Pino, Llama puntiaguda, Llama diamantada, Llama de carburo, corte cruzado.
+- A galeria usa o detalhe da cabeça: a fresa inteira fica fina demais num cartão de celular. As fotos inteiras, na mesma escala, ficam prontas para uso futuro.
+- Na seção do kit, a foto do suporte vazio ocupa o lugar do marco tracejado até existir a foto do kit completo. A lista fica à esquerda e a foto à direita, como no resto do site.
+- Ordem: primeiro as cinco llamas, depois Mazorca, Pino e Bola (pedido do dono). Galeria em 3 colunas no desktop: com a 9ª fresa (mandril com lija, ainda por imprimir) fecha 3 fileiras de 3. Lista reescrita por `brand/scripts/sync-fresas.mjs`.
+- Imagem para consultar os nomes com uma manicure espanhola: `brand/consulta/nombres-fresas.png` (`brand/scripts/build-consulta-fresas.mjs`).
+- Auditoria Taste Skill: layout 73 → 68 FAIL (no-visual 16 → 11, one-heading 3 → 2; row-lines 0 → 1 só enquanto a última fileira tiver 2 fresas); texto 0 FAIL nas três páginas.
+- Regras ignoradas e por quê: «caption» (WARN) pede tirar o nome sob a foto, mas o nome é o que a cliente usa para pedir a fresa; «nav-current» (WARN) pede marcar a seção atual no menu, o que exigiria JavaScript de rolagem para 3 links.
+
+## Configurador «Monta tu kit» (27/11/2026, prévia local, sem publicar)
+
+Histórias do dono: ao tocar numa fresa, ela aparece no suporte; com seis no suporte, tocar noutra oferece substituir uma das colocadas ou aumentar o suporte (aumentando o preço), até 9 fresas. Cores das unhas iguais às do DM Atelier (estoque do dono). Sem preço até haver valores; resposta de preço pelo WhatsApp. Sem guardar nada no navegador. Nome/logo da academia fica para uma segunda etapa.
+
+- Substitui a galeria «Elige tus seis fresas». Passos: 1. Las fresas (grade + suporte ao vivo), 2. El color de cada uña, 3. Envía tu elección (resumo + WhatsApp com a mensagem pronta, uma fresa por linha).
+- Tocar de novo numa fresa a tira. O suporte tem max(6, fresas) furos; o máximo é o menor entre `max_fresas` (9) e as fresas fotografadas (hoje 8).
+- O suporte é montado com recortes das fotos em escala real. Base: início (furos 1–6 e logo), trecho de um furo (entre o 5º e o 6º, sem logo) repetido, fim. Fresas: contorno tirado do STL de cada uma (raio por altura), alinhado à foto pela haste; 15 mm da haste ficam dentro do furo. Script: `brand/scripts/build-configurador.mjs`, geometria em `website/assets/data/configurador.json`.
+- Escalas: fotos das fresas 19,1 px/mm (zoom 121 mm eq.), foto da base 13,64 px/mm (73 mm eq.); haste 12 mm no STL.
+- Vista orientativa: nas bases de 7 a 9 furos aparecem leves emendas de luz entre os trechos.
+- Preços em `website/assets/data/precios.json` (`kit`, `fresa_extra`, `colores_unas`); com `null` nada de preço aparece. Total = kit + fresas além de 6 × fresa_extra + colores_unas se alguma unha tiver cor. Testado com valores fictícios e revertido.
+- Unhas: imagens brancas das 4 formas copiadas do DM Atelier com autorização do dono (são dele), em `website/assets/img/unas/`. A cor entra por máscara e o sombreado volta com `mix-blend-mode: multiply`. No celular, grade 2×2.
+- A CSP do site bloqueia `style=""` no HTML: cores das bolinhas aplicadas pelo JavaScript.
+- Unhas como as fresas (pedido do dono): o kit traz 4 (Almendra, Cuadrada afilada, Natural, Squoval), e a cliente pode trocar ou acrescentar até 6 com suplemento. Formas novas copiadas do DM Atelier: Cuadrada corta (carré court) e Stiletto; a Natural foi atualizada. Tocar numa unha do kit escolhe a cor; tocar numa que não está a acrescenta (com 4, a mesma janela de ampliar ou trocar); «Quitar» tira. Preço por unha extra em `una_extra` (precios.json). Testado com valores fictícios (100 + 2 × 3 + 5 = 111 €) e revertido.
+- A imagem `cuadrada-corta.webp` tem uma faixa transparente atravessando a unha perto da ponta; no site aparece como uma linha escura. Corrigir no original se não for de propósito.
+
+## Fotos novas: broca da lixa, kit montado, dedo, limas e unhas (27/11/2026, prévia local)
+
+- Pasta `Photo/` (dentro do projeto, ignorada pelo Git): HEIC originais das fresas e JPEG baixados do iCloud em 1536 × 2048 (reduzidos). Os scripts procuram as fotos em `origens` (fotos.json) e usam a largura real de cada uma.
+- 9ª fresa: «Mandril con banda de lija» (nome a validar), fotos IMG_6113 (inteira) e IMG_6112 (detalhe). Contorno = mandril (05_mandril_reto, 127 mm) + banda (05_lixa_luva_43mm_original) no topo. Com ela o suporte chega a 9 e a grade do configurador fecha 3 × 3.
+- A escala de cada fresa no suporte passou a ser comprimento na foto ÷ altura do STL: a foto da lixa foi tirada mais perto (≈ 10,4 px/mm na resolução reduzida, contra ≈ 9,7 esperados).
+- Medição da peça: maior trecho contínuo de linhas claras, tolerando lacunas de até 60 linhas (anel vermelho, base escura do Pino), para ignorar poeira no fundo.
+- Seção «El kit»: foto do kit montado (IMG_6106) no lugar da base vazia; miniatura de cada peça na lista (suporte com fresas, dedo, unha almendra rosa, detalhe do Pino, limas).
+- As fotos das unhas coloridas (IMG_6115 a 6121) ficam guardadas; o configurador continua com as imagens brancas tingidas. A emenda da Cuadrada corta existe na peça real (IMG_6120/6121).
+
+- Fotos e arquivos de impressão movidos pelo dono para `Arquivos e fotos/` (Photos/ e Arquivos para imprimir/), ignorada pelo Git. `fotos.json` aponta para lá (origens e modelos STL).
+
+## Preços e personalização (27/11/2026, prévia local)
+
+Preços definidos pelo dono, em `website/assets/data/precios.json`:
+- Kit básico 50 € (soporte de 6, 6 fresas, dedo, 4 uñas en blanco, 2 limas).
+- Fresa extra 5 € (inclui o suporte maior), uña extra 5 €, uñas de color 10 € por kit, personalización 15 € por kit.
+- Combinações confirmadas no configurador: 50 / 60 (cores) / 65 (personalizado) / 75 (cores + personalizado); cada extra +5 €. O máximo (9 fresas, 6 uñas, cor e personalização) dá 100 €.
+- Personalização = nome nas hastes das fresas e nome ou logotipo no suporte, «siempre que el logotipo se pueda grabar con nitidez». Novo passo 3 no configurador: caixa «Quiero el kit personalizado» e campo do nome (até 16 caracteres, a confirmar com o dono); o logotipo segue pelo WhatsApp.
+- O resumo mostra o total e o detalhe (kit + cada suplemento); a mensagem do WhatsApp leva o total e o detalhe e pede o envio e o plazo. O preço não diz nada sobre o envio (ainda não definido).
+- Margens (planilha interna): kit 72,9% sobre o custo médio (13,53 €, sem embalagem); fresa extra 89,8%; uña extra 72,1%. Custos de pintura, personalização e embalagem ainda em branco.
+
+## Pagamento com PayPal (28/11/2026, prévia local)
+
+- O dono escolheu começar com PayPal (sem empresa registrada ainda; Stripe fica para depois do número BCE).
+- Fluxo: a cliente monta o kit e envia pelo WhatsApp; o dono responde com envio e prazo e manda uma fatura/enlace de pago do PayPal (compra de bens, com Protección del Comprador); o kit é preparado depois do pagamento.
+- Textos: bloco «Cómo se paga» no passo 4, linha no contato, «Pagaré con PayPal» na mensagem, Aviso legal (pedidos por WhatsApp/correo, pagos com PayPal, o site não cobra) e Privacidad (seção «Pagos»; o configurador não envia dados).
+- Publicar só depois de a conta PayPal Business estar verificada.

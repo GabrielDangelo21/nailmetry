@@ -168,6 +168,20 @@ async function main() {
   fs.writeFileSync(path.join(MFG, 'nailmetry-isotipo-fabricacion-color.svg'), fabSvg(20, '#151F2B', '#C9AA83'));
   const fab0 = doc(bw, bh, `<g transform="translate(${-bx} ${-by})"><path d="${FAB.ring}" fill="#000"/><path d="${FAB.lunula}" fill="#000"/><path d="${FAB.axis}" fill="#000"/></g>`);
   await pdf(fab0, path.join(MFG, 'nailmetry-isotipo-fabricacion-20mm.pdf'), (bw / bh) * 20);
+  // horizontal de fabricação: símbolo reduzido preenchido + wordmark em curvas,
+  // nas mesmas proporções do horizontal aprovado (wordmark em x=84, maiúsculas de 21 unidades).
+  // A altura em mm corresponde à caixa do símbolo (bh); o wordmark fica centrado nela.
+  const wmH = wordmark(PALETTES.black, CAP, H + GAP, 32 + CAP / 2);
+  const hzW = H + GAP + wmH.width - bx;
+  const fabHorizontal = (heightMm, color = '#000000', accent = color, text = color) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bx} ${by} ${+hzW.toFixed(3)} ${bh}" width="${+((hzW / bh) * heightMm).toFixed(3)}mm" height="${heightMm}mm"><title>Nailmetry, horizontal de fabricación ${heightMm} mm</title>` +
+    `<path id="contorno" d="${FAB.ring}" fill="${color}"/><path id="lunula" d="${FAB.lunula}" fill="${color}"/><path id="eje" d="${FAB.axis}" fill="${accent}"/>` +
+    wmH.svg.replace('<path ', '<path id="nailmetry" ').replace(/fill="[^"]+"/, `fill="${text}"`) + `</svg>\n`;
+  fs.writeFileSync(path.join(MFG, 'nailmetry-horizontal-fabricacion-18mm.svg'), fabHorizontal(18));
+  fs.writeFileSync(path.join(MFG, 'nailmetry-horizontal-fabricacion-color.svg'), fabHorizontal(18, '#151F2B', '#C9AA83', '#151F2B'));
+  const hz0 = doc(hzW, bh, `<g transform="translate(${-bx} ${-by})"><path d="${FAB.ring}" fill="#000"/><path d="${FAB.lunula}" fill="#000"/><path d="${FAB.axis}" fill="#000"/>${wmH.svg}</g>`);
+  await pdf(hz0, path.join(MFG, 'nailmetry-horizontal-fabricacion-18mm.pdf'), (hzW / bh) * 18);
+
   // wordmark em curvas para gravação
   const wm = PIECES.wordmark(PALETTES.black);
   fs.writeFileSync(path.join(MFG, 'nailmetry-wordmark-fabricacion.svg'), wm);
@@ -178,6 +192,11 @@ async function main() {
   const info = {
     simbolo: { caixa_unidades: bh, contorno: 4.5, lunula: 3, eje: 3, mm_por_unidad_a_20mm: +(20 / bh).toFixed(4) },
     wordmark: { asta_sobre_altura_mayusculas: +stemRatio.toFixed(3), ancho_sobre_altura_mayusculas: +wmRatio.toFixed(2) },
+    horizontal_18mm: {
+      ancho_mm: +((hzW / bh) * 18).toFixed(1), alto_mm: 18,
+      altura_mayusculas_mm: +((CAP / bh) * 18).toFixed(2), asta_letras_mm: +((CAP / bh) * 18 * stemRatio).toFixed(2),
+      contorno_mm: +((4.5 / bh) * 18).toFixed(2), eje_y_lunula_mm: +((3 / bh) * 18).toFixed(2),
+    },
   };
   fs.writeFileSync(path.join(MFG, 'medidas.json'), JSON.stringify(info, null, 2) + '\n');
   console.log(`${n} versões × (SVG + 3 PNG + PDF), favicon, avatares e fabricação gerados.`, info);

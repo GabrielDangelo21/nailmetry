@@ -9,5 +9,13 @@
   "wordmark": {
     "asta_sobre_altura_mayusculas": 0.186,
     "ancho_sobre_altura_mayusculas": 10.77
+  },
+  "horizontal_18mm": {
+    "ancho_mm": 86.6,
+    "alto_mm": 18,
+    "altura_mayusculas_mm": 6.2,
+    "asta_letras_mm": 1.15,
+    "contorno_mm": 1.33,
+    "eje_y_lunula_mm": 0.89
   }
 }

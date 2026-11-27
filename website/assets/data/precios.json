@@ -1,0 +1,9 @@
+{
+  "_nota": "Precios en euros, definidos por el dueño el 27/11/2026. Mientras un valor sea null, la web no muestra ese precio. kit = kit básico (soporte de 6, 6 fresas, dedo, 4 uñas en blanco, 2 limas); fresa_extra = cada fresa de más (incluye el soporte más largo); una_extra = cada uña de más (el kit trae 4, hasta 6); colores_unas = suplemento por pintar las uñas (una vez por kit); personalizacion = nombre en las fresas y nombre o logo en el soporte (una vez por kit).",
+  "kit": 50,
+  "fresa_extra": 5,
+  "una_extra": 5,
+  "colores_unas": 10,
+  "personalizacion": 15,
+  "max_fresas": 9
+}

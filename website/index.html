@@ -37,6 +37,7 @@
     <a href="/" class="brand" aria-label="Nailmetry, inicio"><img src="/assets/logo/nailmetry-horizontal-inverse.svg" alt="Nailmetry" width="230" height="40"></a>
     <nav aria-label="Principal">
       <a class="navlink" href="#kit">El kit</a>
+      <a class="navlink" href="#fresas">Monta tu kit</a>
       <a class="navlink" href="#nailmetry">Sobre Nailmetry</a>
       <a class="btn btn-sm btn-outline" href="https://wa.me/32493733912?text=Hola%2C%20me%20interesa%20el%20kit%20did%C3%A1ctico%20de%20Nailmetry.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" data-wa>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 19z"/></svg>
@@ -92,23 +93,183 @@
     </div>
 
     <div class="split">
-    <!-- FOTO: assets/img/kit-contenido.jpg (4:5). Mientras no exista, se ve este marco solo en la vista previa. -->
-    <figure class="kit-photo photo-slot" data-photo="kit-contenido">
-      <span>Fotografía del contenido del kit</span>
-    </figure>
-
     <div class="kit-list">
       <dl class="parts">
-        <div><dt><span class="qty">1</span><span class="name">Soporte de exposición</span></dt><dd>Para presentar las piezas en el aula o en el mostrador.</dd></div>
-        <div><dt><span class="qty">1</span><span class="name">Dedo</span></dt><dd>La base para mostrar cada uña en su posición.</dd></div>
-        <div><dt><span class="qty">4</span><span class="name">Uñas</span></dt><dd>Almendra, cuadrada afilada, natural y squoval.</dd></div>
-        <div><dt><span class="qty">6</span><span class="name">Fresas</span></dt><dd>Modelos para explicar las fresas del torno de uñas.</dd></div>
-        <div><dt><span class="qty">2</span><span class="name">Limas</span></dt><dd>Modelos para explicar el limado.</dd></div>
+        <div><dt><span class="qty">1</span><span class="name">Soporte de exposición</span></dt><dd>Para presentar las piezas en el aula o en el mostrador.</dd><img class="mini" src="/assets/img/kit/mini-soporte.webp" width="480" height="480" loading="lazy" decoding="async" alt=""></div>
+        <div><dt><span class="qty">1</span><span class="name">Dedo</span></dt><dd>La base para mostrar cada uña en su posición.</dd><img class="mini" src="/assets/img/kit/mini-dedo.webp" width="480" height="480" loading="lazy" decoding="async" alt=""></div>
+        <div><dt><span class="qty">4</span><span class="name">Uñas</span></dt><dd>Cuatro formas a elegir; hasta seis con suplemento.</dd><img class="mini" src="/assets/img/kit/mini-unas.webp" width="480" height="480" loading="lazy" decoding="async" alt=""></div>
+        <div><dt><span class="qty">6</span><span class="name">Fresas</span></dt><dd>Modelos para explicar las fresas del torno de uñas.</dd><img class="mini" src="/assets/img/kit/mini-fresas.webp" width="480" height="480" loading="lazy" decoding="async" alt=""></div>
+        <div><dt><span class="qty">2</span><span class="name">Limas</span></dt><dd>Modelos para explicar el limado.</dd><img class="mini" src="/assets/img/kit/mini-limas.webp" width="480" height="480" loading="lazy" decoding="async" alt=""></div>
       </dl>
       <p class="made">Cada kit se fabrica pieza a pieza en impresión 3D, en PLA.</p>
     </div>
+
+    <figure class="kit-photo">
+      <img src="/assets/img/kit-montado-1200.webp" srcset="/assets/img/kit-montado-600.webp 600w, /assets/img/kit-montado-1200.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Soporte de exposición Nailmetry con el logotipo en la cara frontal y ocho fresas plateadas de anillo rojo, seis en el soporte y una a cada lado">
+    </figure>
     </div>
   </div>
+</section>
+
+<section class="montaje" id="fresas" aria-labelledby="montaje-t">
+  <div class="wrap">
+    <div class="montaje-head">
+      <h2 id="montaje-t">Monta tu kit</h2>
+      <p>Elige las fresas, las uñas y su color, y si lo quieres con el nombre de tu academia. Al final nos envías tu elección por WhatsApp y te confirmamos el envío y el plazo.</p>
+      <p class="precio-base" data-precio-txt="kit" data-plantilla="Kit básico: {p}. Incluye el soporte con seis fresas, el dedo, cuatro uñas en blanco y dos limas." hidden></p>
+    </div>
+
+    <div class="paso split config">
+      <div class="config-opciones">
+        <h3 id="paso-fresas">1. Las fresas</h3>
+        <p class="ayuda">Toca una fresa para ponerla en el soporte y vuelve a tocarla para quitarla. El kit lleva seis; si quieres más, el soporte crece hasta <span data-max-fresas>nueve</span><span data-precio-txt="fresa_extra" data-plantilla=", {p} por cada fresa de más" hidden></span>.</p>
+        <!-- Generado desde brand/photos/fotos.json por brand/scripts/sync-fresas.mjs -->
+        <ul class="fresas-grid" aria-labelledby="paso-fresas">
+          <li><button type="button" class="fresa" data-id="01-llama" data-nombre="Llama" aria-pressed="false">
+            <img src="/assets/img/fresas/01-llama-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Llama</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="02-llama-fina" data-nombre="Llama fina" aria-pressed="false">
+            <img src="/assets/img/fresas/02-llama-fina-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Llama fina</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="07-llama-puntiaguda" data-nombre="Llama puntiaguda" aria-pressed="false">
+            <img src="/assets/img/fresas/07-llama-puntiaguda-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Llama puntiaguda</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="08-llama-diamantada" data-nombre="Llama diamantada" aria-pressed="false">
+            <img src="/assets/img/fresas/08-llama-diamantada-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Llama diamantada</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="09-llama-carburo-corte-cruzado" data-nombre="Llama de carburo, corte cruzado" aria-pressed="false">
+            <img src="/assets/img/fresas/09-llama-carburo-corte-cruzado-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Llama de carburo, corte cruzado</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="04-mazorca" data-nombre="Mazorca" aria-pressed="false">
+            <img src="/assets/img/fresas/04-mazorca-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Mazorca</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="06-pino" data-nombre="Pino" aria-pressed="false">
+            <img src="/assets/img/fresas/06-pino-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Pino</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="03-bola" data-nombre="Bola" aria-pressed="false">
+            <img src="/assets/img/fresas/03-bola-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Bola</span>
+          </button></li>
+          <li><button type="button" class="fresa" data-id="05-mandril-lija" data-nombre="Mandril con banda de lija" aria-pressed="false">
+            <img src="/assets/img/fresas/05-mandril-lija-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
+            <span class="fresa-name">Mandril con banda de lija</span>
+          </button></li>
+        </ul>
+      </div>
+      <figure class="config-vista">
+        <svg class="vista" id="vista" viewBox="0 0 1012 1260" role="img" aria-labelledby="vista-t vista-estado">
+          <title id="vista-t">Vista orientativa del soporte con las fresas elegidas</title>
+          <g data-base></g>
+          <g data-fresas></g>
+        </svg>
+        <figcaption id="vista-estado" class="vista-estado" aria-live="polite">Soporte de 6 huecos, sin fresas todavía.</figcaption>
+      </figure>
+    </div>
+
+    <div class="paso split unas">
+      <div>
+        <h3 id="paso-unas">2. El color de cada uña</h3>
+        <p class="ayuda">El kit trae cuatro uñas en blanco. Toca una de tus uñas para elegir su color, o toca una forma que no está para añadirla: puedes llevar hasta seis<span data-precio-txt="una_extra" data-plantilla=", {p} por cada uña de más" hidden></span>.</p>
+        <p class="ayuda" data-precio-txt="colores_unas" data-plantilla="Las uñas de color suman {p} al kit, sean una o todas." hidden></p>
+        <p class="unas-paso" id="unas-activa" aria-live="polite">Color de la uña Almendra</p>
+        <div class="nuancier" role="radiogroup" aria-labelledby="unas-activa">
+          <label title="Blanco"><input type="radio" name="color-una" value="" data-hex="#F4F1EB" checked><span></span><span class="sr-only">Blanco</span></label>
+          <label title="Burdeos"><input type="radio" name="color-una" value="Burdeos" data-hex="#A51C26"><span></span><span class="sr-only">Burdeos</span></label>
+          <label title="Naranja"><input type="radio" name="color-una" value="Naranja" data-hex="#F57C34"><span></span><span class="sr-only">Naranja</span></label>
+          <label title="Amarillo"><input type="radio" name="color-una" value="Amarillo" data-hex="#FDC62C"><span></span><span class="sr-only">Amarillo</span></label>
+          <label title="Verde"><input type="radio" name="color-una" value="Verde" data-hex="#55623D"><span></span><span class="sr-only">Verde</span></label>
+          <label title="Azul"><input type="radio" name="color-una" value="Azul" data-hex="#1F47B0"><span></span><span class="sr-only">Azul</span></label>
+          <label title="Violeta"><input type="radio" name="color-una" value="Violeta" data-hex="#7656B8"><span></span><span class="sr-only">Violeta</span></label>
+          <label title="Fucsia"><input type="radio" name="color-una" value="Fucsia" data-hex="#D42FA3"><span></span><span class="sr-only">Fucsia</span></label>
+          <label title="Rosa pálido"><input type="radio" name="color-una" value="Rosa pálido" data-hex="#F6D3D3"><span></span><span class="sr-only">Rosa pálido</span></label>
+          <label title="Blanco nacarado"><input type="radio" name="color-una" value="Blanco nacarado" data-hex="#EDE8DC"><span></span><span class="sr-only">Blanco nacarado</span></label>
+          <label title="Marrón"><input type="radio" name="color-una" value="Marrón" data-hex="#6B4A3A"><span></span><span class="sr-only">Marrón</span></label>
+        </div>
+      </div>
+      <!-- Uñas: imagen blanca con fondo transparente, teñida con el color elegido (assets/img/unas) -->
+      <ul class="unas-formas" aria-labelledby="paso-unas">
+        <li class="una" data-id="almendra" data-nombre="Almendra">
+          <button type="button" class="una-sel"><span class="una-img una-almendra" aria-hidden="true"></span><span class="una-nombre">Almendra</span><span class="una-color">Blanco</span></button>
+          <button type="button" class="una-quitar">Quitar<span class="sr-only"> Almendra</span></button>
+        </li>
+        <li class="una" data-id="cuadrada-afilada" data-nombre="Cuadrada afilada">
+          <button type="button" class="una-sel"><span class="una-img una-cuadrada-afilada" aria-hidden="true"></span><span class="una-nombre">Cuadrada afilada</span><span class="una-color">Blanco</span></button>
+          <button type="button" class="una-quitar">Quitar<span class="sr-only"> Cuadrada afilada</span></button>
+        </li>
+        <li class="una" data-id="natural" data-nombre="Natural">
+          <button type="button" class="una-sel"><span class="una-img una-natural" aria-hidden="true"></span><span class="una-nombre">Natural</span><span class="una-color">Blanco</span></button>
+          <button type="button" class="una-quitar">Quitar<span class="sr-only"> Natural</span></button>
+        </li>
+        <li class="una" data-id="squoval" data-nombre="Squoval">
+          <button type="button" class="una-sel"><span class="una-img una-squoval" aria-hidden="true"></span><span class="una-nombre">Squoval</span><span class="una-color">Blanco</span></button>
+          <button type="button" class="una-quitar">Quitar<span class="sr-only"> Squoval</span></button>
+        </li>
+        <li class="una" data-id="cuadrada-corta" data-nombre="Cuadrada corta">
+          <button type="button" class="una-sel"><span class="una-img una-cuadrada-corta" aria-hidden="true"></span><span class="una-nombre">Cuadrada corta</span><span class="una-color">Blanco</span></button>
+          <button type="button" class="una-quitar">Quitar<span class="sr-only"> Cuadrada corta</span></button>
+        </li>
+        <li class="una" data-id="stiletto" data-nombre="Stiletto">
+          <button type="button" class="una-sel"><span class="una-img una-stiletto" aria-hidden="true"></span><span class="una-nombre">Stiletto</span><span class="una-color">Blanco</span></button>
+          <button type="button" class="una-quitar">Quitar<span class="sr-only"> Stiletto</span></button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="paso perso split">
+      <div>
+        <h3 id="paso-perso">3. Con el nombre de tu academia</h3>
+        <p class="ayuda">Grabamos el nombre en las fresas, y el nombre o el logotipo en el soporte, siempre que el logotipo se pueda grabar con nitidez. Es opcional<span data-precio-txt="personalizacion" data-plantilla=" y suma {p} al kit" hidden></span>.</p>
+      </div>
+      <div class="perso-form">
+        <label class="check"><input type="checkbox" id="perso"><span>Quiero el kit personalizado</span></label>
+        <div class="perso-campos" hidden>
+          <label class="campo-label" for="perso-nombre">Nombre para grabar</label>
+          <input class="campo" id="perso-nombre" type="text" maxlength="16" autocomplete="organization" placeholder="Tu academia" aria-describedby="perso-nota">
+          <p class="nota-campo" id="perso-nota">Hasta 16 caracteres. Si quieres el logotipo en el soporte, envíanoslo por WhatsApp junto con tu elección y te confirmamos si se puede grabar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="paso envio">
+      <h3>4. Envía tu elección</h3>
+      <dl class="resumen" id="resumen">
+        <div><dt>Fresas</dt><dd data-resumen="fresas">Ninguna todavía</dd></div>
+        <div><dt>Soporte</dt><dd data-resumen="soporte">6 huecos</dd></div>
+        <div><dt>Uñas</dt><dd data-resumen="unas">Las cuatro en blanco</dd></div>
+        <div><dt>Personalización</dt><dd data-resumen="perso">No</dd></div>
+        <div data-precio hidden><dt>Total</dt><dd><strong data-resumen="total"></strong><span class="desglose" data-resumen="desglose"></span></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn btn-primary" id="enviar" href="https://wa.me/32493733912" data-wa>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 19z"/></svg>
+          Enviar mi elección por WhatsApp
+        </a>
+      </div>
+      <p class="note">El mensaje se abre en WhatsApp ya escrito, con tu elección y el total. Nada se envía hasta que tú lo mandes.</p>
+      <div class="pago">
+        <h4>Cómo se paga</h4>
+        <p>Te respondemos con el envío y el plazo, y te mandamos un enlace de pago de PayPal. Puedes pagar con tarjeta o con tu cuenta PayPal, con la Protección del Comprador de PayPal. Preparamos tu kit cuando recibimos el pago.</p>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="lleno" id="lleno" aria-labelledby="lleno-t">
+    <form method="dialog">
+      <h3 id="lleno-t">El soporte está completo</h3>
+      <p id="lleno-texto"></p>
+      <button class="btn btn-primary" type="button" data-ampliar></button>
+      <p class="lleno-o" data-sustituir-t>O sustituye una de estas fresas:</p>
+      <ul class="lleno-lista" data-sustituir></ul>
+      <button class="btn btn-outline" value="cancelar">Cancelar</button>
+    </form>
+  </dialog>
 </section>
 
 <section class="uses" aria-labelledby="uses-t">
@@ -146,7 +307,7 @@
 <section class="contact" aria-labelledby="contact-t">
   <div class="wrap contact-inner">
     <h2 id="contact-t">¿Quieres el kit para tus clases?</h2>
-    <p>La tienda online abrirá pronto. Escríbenos y te contamos los detalles del kit y de la personalización.</p>
+    <p>Escríbenos y te contamos los detalles del kit y de la personalización. El pago se hace con PayPal, con tarjeta o con tu cuenta.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://wa.me/32493733912?text=Hola%2C%20me%20interesa%20el%20kit%20did%C3%A1ctico%20de%20Nailmetry.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" data-wa>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 19z"/></svg>
@@ -177,5 +338,6 @@
   </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/kit.js" defer></script>
 </body>
 </html>

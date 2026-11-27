@@ -1,0 +1,56 @@
+{
+  "escala_px_mm": 5.376,
+  "base": {
+    "inicio": 788.1,
+    "tramo": 135.9,
+    "fin": 111.9,
+    "alto": 192.2,
+    "furos_x": [
+      109.5,
+      245.8,
+      381.7,
+      514.8,
+      652.3,
+      788.1
+    ],
+    "furo_y": 28
+  },
+  "fresas": {
+    "01-llama": {
+      "ancho": 96.3,
+      "alto": 667.7
+    },
+    "02-llama-fina": {
+      "ancho": 75.7,
+      "alto": 740.9
+    },
+    "07-llama-puntiaguda": {
+      "ancho": 73.5,
+      "alto": 756.9
+    },
+    "08-llama-diamantada": {
+      "ancho": 73.9,
+      "alto": 680.8
+    },
+    "09-llama-carburo-corte-cruzado": {
+      "ancho": 142.8,
+      "alto": 847.1
+    },
+    "04-mazorca": {
+      "ancho": 70.7,
+      "alto": 692.2
+    },
+    "06-pino": {
+      "ancho": 142.2,
+      "alto": 762.3
+    },
+    "03-bola": {
+      "ancho": 115.5,
+      "alto": 555
+    },
+    "05-mandril-lija": {
+      "ancho": 106.1,
+      "alto": 604.4
+    }
+  }
+}

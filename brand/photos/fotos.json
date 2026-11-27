@@ -1,0 +1,127 @@
+{
+  "_comentario": "Fotos originais (HEIC do iPhone) ficam fora do repositório, em origem. Cada fresa tem a foto inteira (foto) e um detalhe da cabeça (detalle). A ordem desta lista é a ordem no site e na imagem de consulta: primeiro as llamas, depois as outras formas. Os nomes em espanhol devem ser validados com uma formadora.",
+  "fresas": [
+    {
+      "id": "01-llama",
+      "nombre": "Llama",
+      "foto": "IMG_6098",
+      "detalle": "IMG_6097",
+      "stl": "01_chama_Nailmetry.stl"
+    },
+    {
+      "id": "02-llama-fina",
+      "nombre": "Llama fina",
+      "foto": "IMG_6102",
+      "detalle": "IMG_6101",
+      "stl": "02_chama_fina_Nailmetry.stl"
+    },
+    {
+      "id": "07-llama-puntiaguda",
+      "nombre": "Llama puntiaguda",
+      "foto": "IMG_6100",
+      "detalle": "IMG_6099",
+      "stl": "07_chama_pontuda_Nailmetry.stl"
+    },
+    {
+      "id": "08-llama-diamantada",
+      "nombre": "Llama diamantada",
+      "foto": "IMG_6096",
+      "detalle": "IMG_6094",
+      "stl": "08_chama_diamantada_Nailmetry.stl"
+    },
+    {
+      "id": "09-llama-carburo-corte-cruzado",
+      "nombre": "Llama de carburo, corte cruzado",
+      "foto": "IMG_6088",
+      "detalle": "IMG_6089",
+      "stl": "09_chama_carbide_corte_cruzado_Nailmetry.stl"
+    },
+    {
+      "id": "04-mazorca",
+      "nombre": "Mazorca",
+      "foto": "IMG_6104",
+      "detalle": "IMG_6103",
+      "stl": "04b_chama_carbide_cabeca_corn_Nailmetry.stl"
+    },
+    {
+      "id": "06-pino",
+      "nombre": "Pino",
+      "foto": "IMG_6093",
+      "detalle": "IMG_6092",
+      "stl": "06_pinheiro_Nailmetry.stl"
+    },
+    {
+      "id": "03-bola",
+      "nombre": "Bola",
+      "foto": "IMG_6091",
+      "detalle": "IMG_6090",
+      "stl": "03_bola_Nailmetry.stl"
+    },
+    {
+      "id": "05-mandril-lija",
+      "nombre": "Mandril con banda de lija",
+      "foto": "IMG_6113",
+      "detalle": "IMG_6112",
+      "stl": "05_mandril_reto_Nailmetry.stl",
+      "stl_luva": "05_lixa_luva_43mm_original.stl",
+      "_nota": "Foto JPEG reduzida (1536 × 2048). A banda de lija (43 mm) fica no topo do mandril."
+    }
+  ],
+  "base": {
+    "id": "soporte",
+    "foto": "IMG_6105",
+    "_furos": "Centros dos 6 furos na foto original (px), medidos na face de cima. Escala da foto: 13,6 px/mm, igual à das fresas (haste de 12 mm = 164 px).",
+    "furos_x": [
+      691,
+      1037,
+      1382,
+      1720,
+      2069,
+      2414
+    ],
+    "furo_y": 2491,
+    "stl": "G:/MakerWorld/modelos/base_brocas/base_brocas_6_furos.stl"
+  },
+  "encaixe_mm": 15,
+  "_encaixe": "Quanto da haste entra no furo, em mm (o resto aparece acima da base).",
+  "modelos": "G:/Nailmetry/Arquivos e fotos/Arquivos para imprimir/Fresas y base/sem_AMS",
+  "escala_px_mm": {
+    "fresas": 19.1,
+    "base": 13.64,
+    "_nota": "Medido: comprimento na foto / altura do STL (fresas); largura na foto / 166 mm (base). Fotos com zoom diferente (121 mm e 73 mm equivalentes)."
+  },
+  "_origens": "Pastas onde procurar as fotos, na ordem. HEIC = original do iPhone; JPEG = baixado do iCloud (1536 × 2048, reduzido): os scripts usam a largura real de cada foto.",
+  "origens": [
+    "G:/Nailmetry/Arquivos e fotos/Photos/Fresas y base",
+    "G:/Nailmetry/Arquivos e fotos/Photos/Dedo",
+    "G:/Nailmetry/Arquivos e fotos/Photos/Limas",
+    "G:/Nailmetry/Arquivos e fotos/Photos/Uñas"
+  ],
+  "kit": {
+    "id": "kit-montado",
+    "foto": "IMG_6106",
+    "_nota": "Suporte com 8 fresas, para a seção «El kit»."
+  },
+  "miniaturas": [
+    {
+      "id": "soporte",
+      "foto": "IMG_6106"
+    },
+    {
+      "id": "dedo",
+      "foto": "IMG_6125"
+    },
+    {
+      "id": "unas",
+      "foto": "IMG_6118"
+    },
+    {
+      "id": "fresas",
+      "desde": "fresas/06-pino-detalle-600.webp"
+    },
+    {
+      "id": "limas",
+      "foto": "IMG_6122"
+    }
+  ]
+}
