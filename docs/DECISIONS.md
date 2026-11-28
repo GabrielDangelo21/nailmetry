@@ -149,3 +149,7 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - O dono apontou: base torta, mancha embaixo e, nas bases de 7 a 9, logo à esquerda e marca a cada trecho repetido.
 - Agora `build-configurador.mjs` endireita a foto (1,16°), corta o reflexo na mesa, iguala a luz ao longo do comprimento e monta uma imagem inteira por tamanho (`kit/base-6..9.webp`): ponta + N trechos sem logo (junções mescladas em 40 px) + ponta, com o logo da foto colado no centro, como na peça real. Removidos `base-inicio/tramo/fin.webp`. `configurador.json` passa a ter `base.variantes[n]` (largura e furos).
 - Unha almendra (`unas/almendra.webp`): removido um tronquinho de 9 px embaixo da borda (linhas 553 a 559 da imagem), resto do modelo 3D. Prévia local, sem publicar.
+
+## Publicado em 28/11/2026 (commit 9261f9d)
+
+- Foto do kit 6111, bases 6–9 retas com logo centrado, unha almendra limpa. Conferido no ar: arquivos idênticos ao commit, peças antigas da base com 404, configurador de 6 a 9 furos com a imagem certa, 9 fresas = 65 €, sem erros no console.
