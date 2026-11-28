@@ -153,3 +153,8 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 ## Publicado em 28/11/2026 (commit 9261f9d)
 
 - Foto do kit 6111, bases 6–9 retas com logo centrado, unha almendra limpa. Conferido no ar: arquivos idênticos ao commit, peças antigas da base com 404, configurador de 6 a 9 furos com a imagem certa, 9 fresas = 65 €, sem erros no console.
+
+## Titular e PayPal (28/11/2026, prévia local)
+
+- A conta PayPal Business (verificada, banco vinculado) está no nome de Kleitiane Mancini Lima, que recebe as vendas. A pedido do dono, o titular no Aviso legal e o responsável na Privacidad passam a ser Kleitiane Mancini Lima (Bélgica).
+- Arquivos para o PayPal em `brand/paypal/`: logo da fatura (250 × 90) e ícones redondos (azul, marfim, champagne; símbolo reduzido a 68%). Recomendado: ícone azul e cor de marca #151F2B.
