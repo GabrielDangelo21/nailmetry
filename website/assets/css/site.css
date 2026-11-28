@@ -311,3 +311,8 @@ a { color: inherit; }
 .pago { margin-top: var(--space-8); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); max-width: 760px; }
 .pago h4 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
 .pago p { max-width: 40em; }
+/* exemplo do gravado (passo 3) */
+.grabado { margin: 32px 0 0; max-width: 320px; }
+.grabado img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.grabado figcaption { margin-top: 10px; font-size: var(--text-small); color: var(--fg-2); max-width: 32em; }
+@media (max-width: 899px) { .grabado { max-width: 200px; margin-top: 24px; } }

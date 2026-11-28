@@ -158,3 +158,10 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 
 - A conta PayPal Business (verificada, banco vinculado) está no nome de Kleitiane Mancini Lima, que recebe as vendas. A pedido do dono, o titular no Aviso legal e o responsável na Privacidad passam a ser Kleitiane Mancini Lima (Bélgica).
 - Arquivos para o PayPal em `brand/paypal/`: logo da fatura (250 × 90) e ícones redondos (azul, marfim, champagne; símbolo reduzido a 68%). Recomendado: ícone azul e cor de marca #151F2B.
+- Fotos de «Fresas y base» convertidas para JPEG em resolução cheia e renomeadas pela ordem 01 a 09 (inteira, detalhe e extras), 10_base_vazia e 11_kit_montado_*; originais (HEIC e JPEG do iPhone) em `_originais/`, com `mapa.json`. `fotos.json` atualizado para os nomes novos (28/11/2026).
+- Fotos das unhas renomeadas pela ordem do configurador (01_almond_rosa … 06_stiletto_vermelha, 05 com a ponta separada); originais em `_originais/`. Natural = laranja (IMG_6115) e squoval = azul (IMG_6116), confirmado pelo dono.
+
+## Foto do dedo gravado (28/11/2026, prévia local)
+- O dedo do kit vai liso; o gravado é personalização: a cliente pode pôr o nome ou o logotipo dela no dedo, além do soporte (e o nome nas fresas).
+- Foto IMG_6135 (dedo com o logo Nailmetry gravado, fundo azul-marinho) em website/assets/img/dedo-grabado-600/1000.webp, como exemplo no passo 3 do configurador: «Así queda el grabado: el dedo con nuestro logotipo. En tu kit, el nombre o el logotipo de tu academia.»
+- Textos do passo 3 passam a citar o dedo. A miniatura «Dedo» da lista do kit continua a foto do dedo liso.

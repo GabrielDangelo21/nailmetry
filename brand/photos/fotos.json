@@ -4,64 +4,64 @@
     {
       "id": "01-llama",
       "nombre": "Llama",
-      "foto": "IMG_6098",
-      "detalle": "IMG_6097",
+      "foto": "01_chama_inteira",
+      "detalle": "01_chama_detalhe",
       "stl": "01_chama_Nailmetry.stl"
     },
     {
       "id": "02-llama-fina",
       "nombre": "Llama fina",
-      "foto": "IMG_6102",
-      "detalle": "IMG_6101",
+      "foto": "02_chama_fina_inteira",
+      "detalle": "02_chama_fina_detalhe",
       "stl": "02_chama_fina_Nailmetry.stl"
     },
     {
       "id": "07-llama-puntiaguda",
       "nombre": "Llama puntiaguda",
-      "foto": "IMG_6100",
-      "detalle": "IMG_6099",
+      "foto": "07_chama_pontuda_inteira",
+      "detalle": "07_chama_pontuda_detalhe",
       "stl": "07_chama_pontuda_Nailmetry.stl"
     },
     {
       "id": "08-llama-diamantada",
       "nombre": "Llama diamantada",
-      "foto": "IMG_6096",
-      "detalle": "IMG_6094",
+      "foto": "08_chama_diamantada_inteira",
+      "detalle": "08_chama_diamantada_detalhe",
       "stl": "08_chama_diamantada_Nailmetry.stl"
     },
     {
       "id": "09-llama-carburo-corte-cruzado",
       "nombre": "Llama de carburo, corte cruzado",
-      "foto": "IMG_6088",
-      "detalle": "IMG_6089",
+      "foto": "09_carbide_corte_cruzado_inteira",
+      "detalle": "09_carbide_corte_cruzado_detalhe",
       "stl": "09_chama_carbide_corte_cruzado_Nailmetry.stl"
     },
     {
       "id": "04-mazorca",
       "nombre": "Mazorca",
-      "foto": "IMG_6104",
-      "detalle": "IMG_6103",
+      "foto": "04_chama_carbide_inteira",
+      "detalle": "04_chama_carbide_detalhe",
       "stl": "04b_chama_carbide_cabeca_corn_Nailmetry.stl"
     },
     {
       "id": "06-pino",
       "nombre": "Pino",
-      "foto": "IMG_6093",
-      "detalle": "IMG_6092",
+      "foto": "06_pinheiro_inteira",
+      "detalle": "06_pinheiro_detalhe",
       "stl": "06_pinheiro_Nailmetry.stl"
     },
     {
       "id": "03-bola",
       "nombre": "Bola",
-      "foto": "IMG_6091",
-      "detalle": "IMG_6090",
+      "foto": "03_bola_inteira",
+      "detalle": "03_bola_detalhe",
       "stl": "03_bola_Nailmetry.stl"
     },
     {
       "id": "05-mandril-lija",
       "nombre": "Mandril con banda de lija",
-      "foto": "IMG_6113",
-      "detalle": "IMG_6112",
+      "foto": "05_mandril_reto_inteira",
+      "detalle": "05_mandril_reto_detalhe",
       "stl": "05_mandril_reto_Nailmetry.stl",
       "stl_luva": "05_lixa_luva_43mm_original.stl",
       "_nota": "Foto JPEG reduzida (1536 × 2048). A banda de lija (43 mm) fica no topo do mandril."
@@ -69,7 +69,7 @@
   ],
   "base": {
     "id": "soporte",
-    "foto": "IMG_6105",
+    "foto": "10_base_vazia",
     "_furos": "Centros dos 6 furos na foto original (px), medidos na face de cima. Escala da foto: 13,6 px/mm, igual à das fresas (haste de 12 mm = 164 px).",
     "furos_x": [
       691,
@@ -99,21 +99,21 @@
   ],
   "kit": {
     "id": "kit-montado",
-    "foto": "IMG_6111",
+    "foto": "11_kit_montado_9_brocas",
     "_nota": "Suporte com 6 fresas, uma a cada lado e o mandril com a banda de lixa deitado na frente (as 9 fresas)."
   },
   "miniaturas": [
     {
       "id": "soporte",
-      "foto": "IMG_6111"
+      "foto": "11_kit_montado_9_brocas"
     },
     {
       "id": "dedo",
-      "foto": "IMG_6125"
+      "foto": "Dedo"
     },
     {
       "id": "unas",
-      "foto": "IMG_6118"
+      "foto": "01_almond_rosa"
     },
     {
       "id": "fresas",
@@ -121,7 +121,7 @@
     },
     {
       "id": "limas",
-      "foto": "IMG_6122"
+      "foto": "Limas"
     }
   ]
 }
