@@ -99,13 +99,13 @@
   ],
   "kit": {
     "id": "kit-montado",
-    "foto": "IMG_6106",
-    "_nota": "Suporte com 8 fresas, para a seção «El kit»."
+    "foto": "IMG_6111",
+    "_nota": "Suporte com 6 fresas, uma a cada lado e o mandril com a banda de lixa deitado na frente (as 9 fresas)."
   },
   "miniaturas": [
     {
       "id": "soporte",
-      "foto": "IMG_6106"
+      "foto": "IMG_6111"
     },
     {
       "id": "dedo",

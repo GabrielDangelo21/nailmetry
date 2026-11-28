@@ -61,21 +61,17 @@
     if (cls) i.setAttribute('class', cls);
     return i;
   };
-  const furos = n => { const xs = [...B.furos_x]; for (let j = 1; j <= n - BASE; j++) xs.push(B.furos_x[BASE - 1] + j * B.tramo); return xs; };
+  // uma imagem inteira por tamanho de suporte (6 a 9 furos), com o logo centrado, como a peça real
+  const variante = n => B.variantes[Math.min(9, Math.max(BASE, n))];
   let ultima = null;
   function dibujar() {
-    const n = Math.max(BASE, elegidas.length);
-    const ancho = B.inicio + (n - BASE) * B.tramo + B.fin;
+    const n = Math.max(BASE, elegidas.length), v = variante(n);
     // largura fixa = suporte máximo, para a vista não mudar de tamanho a cada fresa
-    const anchoMax = B.inicio + (MAX - BASE) * B.tramo + B.fin;
-    const off = (Math.max(ancho, anchoMax) - ancho) / 2;
-    svg.setAttribute('viewBox', `${-off} 0 ${Math.max(ancho, anchoMax)} ${yBase + B.alto}`);
-    gBase.replaceChildren(
-      img('/assets/img/kit/base-inicio.webp', 0, yBase, B.inicio + .5, B.alto),
-      ...Array.from({ length: n - BASE }, (_, j) => img('/assets/img/kit/base-tramo.webp', B.inicio + j * B.tramo - .25, yBase, B.tramo + .5, B.alto)),
-      img('/assets/img/kit/base-fin.webp', B.inicio + (n - BASE) * B.tramo - .25, yBase, B.fin + .25, B.alto),
-    );
-    const xs = furos(n);
+    const anchoMax = variante(MAX).ancho;
+    const off = (Math.max(v.ancho, anchoMax) - v.ancho) / 2;
+    svg.setAttribute('viewBox', `${-off} 0 ${Math.max(v.ancho, anchoMax)} ${yBase + B.alto}`);
+    gBase.replaceChildren(img(`/assets/img/kit/base-${Math.min(9, n)}.webp`, 0, yBase, v.ancho, B.alto));
+    const xs = v.furos_x;
     // furos livres: uma guia tracejada da altura de uma fresa média
     const guias = xs.slice(elegidas.length).map(x => {
       const l = document.createElementNS(NS, 'line');

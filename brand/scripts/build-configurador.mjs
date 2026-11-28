@@ -126,25 +126,148 @@ const save = (c, area, scale, file) => sharp(c.rgba, { raw: { width: c.w, height
   .extract(area).resize({ width: Math.round(area.width * scale) })
   .webp({ quality: 84, alphaQuality: 90, smartSubsample: true }).toFile(file);
 
+// Bases de 6 a 9 furos a partir da foto da base de 6:
+// 1) endireita a foto (o topo da peça vira horizontal) e corta o reflexo na mesa;
+// 2) iguala a luz ao longo do comprimento (cada coluna dividida pela tendência suave do brilho);
+// 3) monta: ponta esquerda + N trechos de um furo SEM logo + ponta direita, e cola o logo da foto no centro
+//    (só os traços do logo, por máscara), como na peça real, que tem o logo centrado.
+async function construirBases(c, B) {
+  const lum = (d, i) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+  // --- 1. inclinação: regressão do topo da silhueta no meio da peça
+  const { x0, x1 } = c.box;
+  const topo = [];
+  for (let x = Math.round(x0 + (x1 - x0) * 0.15); x < x0 + (x1 - x0) * 0.85; x += 4) {
+    let y = 0; while (y < c.h && c.rgba[(y * c.w + x) * 4 + 3] < 128) y++;
+    if (y < c.h) topo.push([x, y]);
+  }
+  const mx = topo.reduce((s, p) => s + p[0], 0) / topo.length, my = topo.reduce((s, p) => s + p[1], 0) / topo.length;
+  const m = topo.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / topo.reduce((s, p) => s + (p[0] - mx) ** 2, 0);
+  const ang = -Math.atan(m) * 180 / Math.PI;                       // graus, sentido horário no sharp
+  const rot = await sharp(c.rgba, { raw: { width: c.w, height: c.h, channels: 4 } })
+    .rotate(ang, { background: { r: 0, g: 0, b: 0, alpha: 0 } }).raw().toBuffer({ resolveWithObject: true });
+  const W = rot.info.width, H = rot.info.height, px = rot.data;
+  const th = ang * Math.PI / 180, cs = Math.cos(th), sn = Math.sin(th);
+  const gira = ([x, y]) => { const dx = x - c.w / 2, dy = y - c.h / 2; return [dx * cs - dy * sn + W / 2, dx * sn + dy * cs + H / 2]; };
+  const furos = B.furos_x.map(x => gira([x, B.furo_y]));
+  console.log(`base: inclinação ${ang.toFixed(2)}°`);
+
+  // --- caixa endireitada; corta o reflexo abaixo do fundo da peça
+  let bx0 = W, bx1 = 0, by0 = H;
+  const fundo = [];
+  for (let x = 0; x < W; x++) {
+    let a = -1, b = -1;
+    for (let y = 0; y < H; y++) if (px[(y * W + x) * 4 + 3] > 128) { if (a < 0) a = y; b = y; }
+    if (a < 0) continue;
+    if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (a < by0) by0 = a;
+    if (x > furos[1][0] && x < furos[4][0]) fundo.push(b);
+  }
+  fundo.sort((a, b) => a - b);
+  const by1 = fundo[fundo.length >> 1] - 1;                           // fundo real da peça (mediana no meio), sem a linha do reflexo
+  for (let y = by1 + 1; y < H; y++) for (let x = 0; x < W; x++) px[(y * W + x) * 4 + 3] = 0;
+  // pontas: só onde a peça é inteira (descarta colunas com pouca altura, como restos do reflexo)
+  const altCol = x => { let n = 0; for (let y = by0; y <= by1; y++) if (px[(y * W + x) * 4 + 3] > 128) n++; return n; };
+  const hMax = altCol(Math.round((furos[2][0] + furos[3][0]) / 2));
+  while (altCol(bx0) < hMax * 0.5) bx0++;
+  while (altCol(bx1) < hMax * 0.5) bx1--;
+  bx0 -= 2; bx1 += 2;
+
+  // --- 2. luz uniforme no comprimento: mediana do brilho da face da frente por coluna, suavizada
+  const f0 = Math.round(furos[0][1] + (by1 - furos[0][1]) * 0.35), f1 = by1 - 8;   // faixa da face da frente
+  const med = new Float64Array(W);
+  for (let x = bx0; x <= bx1; x++) {
+    const v = []; for (let y = f0; y <= f1; y++) { const i = (y * W + x) * 4; if (px[i + 3] > 200) v.push(lum(px, i)); }
+    v.sort((a, b) => a - b); med[x] = v.length ? v[v.length >> 1] : 0;
+  }
+  const R = 120, suave = new Float64Array(W);
+  for (let x = bx0; x <= bx1; x++) { let s = 0, n = 0; for (let k = Math.max(bx0 + 30, x - R); k <= Math.min(bx1 - 30, x + R); k++) if (med[k]) { s += med[k]; n++; } suave[x] = n ? s / n : 1; }
+  const alvo = [...suave.slice(bx0, bx1 + 1)].sort((a, b) => a - b)[Math.round((bx1 - bx0) * 0.5)];
+  for (let x = bx0; x <= bx1; x++) {
+    const g = alvo / Math.max(1, suave[Math.min(Math.max(x, bx0 + 30), bx1 - 30)]);
+    for (let y = 0; y < H; y++) { const i = (y * W + x) * 4; for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(px[i + k] * g)); }
+  }
+
+  // --- 3. trechos: passo médio entre furos; trecho limpo = em volta do 6º furo (sem logo)
+  const p = (furos[5][0] - furos[0][0]) / 5;
+  const ini = Math.round(furos[0][0] - p / 2), lim0 = Math.round(furos[5][0] - p / 2), lim1 = lim0 + Math.round(p), fim = Math.round(furos[5][0] + p / 2);
+  const altura = by1 - by0 + 1;
+  // referência sem logo: para cada linha, o brilho médio do trecho limpo
+  const ref = new Float64Array(H);
+  for (let y = by0; y <= by1; y++) { let s = 0, n = 0; for (let x = lim0 + 20; x < lim1 - 20; x++) { const i = (y * W + x) * 4; if (px[i + 3] > 200) { s += lum(px, i); n++; } } ref[y] = n ? s / n : 0; }
+  // máscara do logo: pixels da face da frente bem mais escuros que a referência, entre o 1º e o 6º trecho
+  const mk = new Float32Array(W * H); let lx0 = W, lx1 = 0, ly0 = H, ly1 = 0;
+  for (let y = f0 - 4; y <= f1; y++) for (let x = ini + Math.round(p / 2); x < lim0; x++) {
+    const i = (y * W + x) * 4; if (px[i + 3] < 200) continue;
+    const d = ref[y] - lum(px, i), t = Math.max(0, Math.min(1, (d - 10) / 22));
+    if (t > 0) { mk[y * W + x] = t * t * (3 - 2 * t); if (t > 0.5) { lx0 = Math.min(lx0, x); lx1 = Math.max(lx1, x); ly0 = Math.min(ly0, y); ly1 = Math.max(ly1, y); } }
+  }
+  const mkb = await sharp(Buffer.from(mk.map(v => Math.round(v * 255))), { raw: { width: W, height: H, channels: 1 } }).blur(0.8).extractChannel(0).raw().toBuffer();
+  const logoCx = (lx0 + lx1) / 2;
+  console.log(`base: logo de ${lx0} a ${lx1} px (centro ${(logoCx - bx0).toFixed(0)} de ${bx1 - bx0} na foto)`);
+
+  const out = { alto: altura, furo_y: furos[0][1] - by0 };
+  for (const n of [6, 7, 8, 9]) {
+    const capL = ini - bx0, capR = bx1 + 1 - fim, ancho = capL + n * (lim1 - lim0) + capR;
+    // cada pedaço entra com O px a mais de cada lado e as junções são mescladas num degradê (sem emenda seca)
+    const O = 40, soma = new Float64Array(ancho * altura * 4), peso = new Float64Array(ancho * altura);
+    const cola = (sx0, sx1, dx, abreE, abreD) => {
+      const a0 = abreE ? sx0 - O / 2 : sx0, a1 = abreD ? sx1 + O / 2 : sx1;
+      for (let sx = a0; sx < a1; sx++) {
+        const x = dx + (sx - sx0); if (x < 0 || x >= ancho) continue;
+        let w = 1;
+        if (abreE && sx < sx0 + O / 2) w = Math.min(w, (sx - a0 + 0.5) / O);
+        if (abreD && sx >= sx1 - O / 2) w = Math.min(w, (a1 - sx - 0.5) / O);
+        for (let y = 0; y < altura; y++) {
+          const si = ((y + by0) * W + sx) * 4, di = y * ancho + x;
+          for (let k = 0; k < 4; k++) soma[di * 4 + k] += px[si + k] * w;
+          peso[di] += w;
+        }
+      }
+    };
+    const T = lim1 - lim0;
+    cola(bx0, ini, 0, false, true);
+    for (let j = 0; j < n; j++) cola(lim0, lim1, capL + j * T, true, true);
+    cola(fim, bx1 + 1, capL + n * T, true, false);
+    const rgba = Buffer.alloc(ancho * altura * 4);
+    for (let i = 0; i < ancho * altura; i++) for (let k = 0; k < 4; k++) rgba[i * 4 + k] = peso[i] ? Math.round(soma[i * 4 + k] / peso[i]) : 0;
+    // reflexo na mesa abaixo da borda: de baixo para cima, apaga o que for escuro até achar a peça (prata clara)
+    for (let x = 0; x < ancho; x++) for (let y = altura - 1; y > altura * 0.6; y--) {
+      const i = (y * ancho + x) * 4; if (!rgba[i + 3]) continue;
+      if (0.2126 * rgba[i] + 0.7152 * rgba[i + 1] + 0.0722 * rgba[i + 2] < 95) rgba[i + 3] = 0; else break;
+    }
+    // restos de sombra no canto de baixo: só vale o que está dentro da altura da peça nas pontas
+    for (let x = 0; x < ancho; x++) { let a = 0; for (let y = 0; y < altura; y++) if (rgba[(y * ancho + x) * 4 + 3] > 128) a++; if (a < altura * 0.5) for (let y = 0; y < altura; y++) rgba[(y * ancho + x) * 4 + 3] = 0; }
+    // logo no centro da base nova, só os traços (por máscara)
+    const dx0 = Math.round(ancho / 2 - (logoCx - lx0));
+    for (let y = ly0 - 6; y <= ly1 + 6; y++) for (let x = lx0 - 6; x <= lx1 + 6; x++) {
+      const a = mkb[y * W + x] / 255; if (!a) continue;
+      const di = ((y - by0) * ancho + (dx0 + x - lx0)) * 4, si = (y * W + x) * 4;
+      for (let k = 0; k < 3; k++) rgba[di + k] = Math.round(rgba[di + k] * (1 - a) + px[si + k] * a);
+    }
+    out[n] = { ancho, rgba, furos_x: Array.from({ length: n }, (_, j) => capL + (j + 0.5) * (lim1 - lim0)) };
+  }
+  return out;
+}
+
 async function main() {
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(DATA, { recursive: true });
   const B = CFG.base;
   const base = await cutout(decode(B.foto), 45);
   console.log('caixa da base', base.box);
-  const pad = 8;
-  const bx0 = base.box.x0 - pad, bx1 = base.box.x1 + pad, by0 = Math.min(base.box.y0, B.furo_y - 40) - pad, by1 = base.box.y1 + pad;
-  const k = BASE_W / (bx1 - bx0);                      // escala do site
-  const [c5, c6] = B.furos_x.slice(-2);
-  const hgt = by1 - by0;
-  await save(base, { left: bx0, top: by0, width: c6 - bx0, height: hgt }, k, path.join(OUT, 'base-inicio.webp'));
-  await save(base, { left: c5, top: by0, width: c6 - c5, height: hgt }, k, path.join(OUT, 'base-tramo.webp'));
-  await save(base, { left: c6, top: by0, width: bx1 - c6, height: hgt }, k, path.join(OUT, 'base-fin.webp'));
+  const bases = await construirBases(base, B);
+  const k = BASE_W / bases[6].ancho;                   // escala do site: a base de 6 com BASE_W px
   const r = v => Math.round(v * k * 10) / 10;
   const geo = {
     escala_px_mm: +(PX_MM * k).toFixed(3),
-    base: { inicio: r(c6 - bx0), tramo: r(c6 - c5), fin: r(bx1 - c6), alto: r(hgt), furos_x: B.furos_x.map(x => r(x - bx0)), furo_y: r(B.furo_y - by0) },
+    base: { alto: r(bases.alto), furo_y: r(bases.furo_y), variantes: {} },
     fresas: {},
   };
+  for (const n of [6, 7, 8, 9]) {
+    const v = bases[n];
+    await sharp(v.rgba, { raw: { width: v.ancho, height: bases.alto, channels: 4 } })
+      .resize({ width: Math.round(v.ancho * k) }).webp({ quality: 84, alphaQuality: 90, smartSubsample: true })
+      .toFile(path.join(OUT, `base-${n}.webp`));
+    geo.base.variantes[n] = { ancho: r(v.ancho), furos_x: v.furos_x.map(r) };
+  }
   // fresas: o contorno vem do STL (raio em cada altura), alinhado à foto pela haste e pela ponta de baixo
   for (const f of CFG.fresas) {
     let prof = profile(path.join(CFG.modelos, f.stl));

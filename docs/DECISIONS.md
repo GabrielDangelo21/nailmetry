@@ -142,3 +142,10 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Conferido em https://nailmetry.netlify.app/: páginas, kit.js, CSS, precios.json, configurador.json e imagens respondem 200; kit.js, CSS e preços idênticos ao commit; o HTML só ganha o comentário que o Netlify injeta. A barra (HUD) do Netlify não é mais injetada.
 - Configurador testado no ar, com a CSP de produção: 6 fresas + a da lija (janela de ampliar), uñas de color, Stiletto extra e personalização = 85 € (50 + 10 + 15 + 5 + 5), mensagem do WhatsApp com o total e «Pagaré con PayPal»; nenhum erro no console.
 - Pendentes: conta PayPal Business verificada; nomes em espanhol das fresas (consulta à manicure) e «cuadrada afilada»; custos de pintura, personalização e embalagem; envio para a Espanha; registro da atividade (BCE) antes do Stripe.
+
+## Foto do kit com as 9 fresas e bases do configurador refeitas (28/11/2026, prévia local)
+
+- Foto do kit e miniatura do suporte: IMG_6111 (a 6106 era de antes da fresa com lixa).
+- O dono apontou: base torta, mancha embaixo e, nas bases de 7 a 9, logo à esquerda e marca a cada trecho repetido.
+- Agora `build-configurador.mjs` endireita a foto (1,16°), corta o reflexo na mesa, iguala a luz ao longo do comprimento e monta uma imagem inteira por tamanho (`kit/base-6..9.webp`): ponta + N trechos sem logo (junções mescladas em 40 px) + ponta, com o logo da foto colado no centro, como na peça real. Removidos `base-inicio/tramo/fin.webp`. `configurador.json` passa a ter `base.variantes[n]` (largura e furos).
+- Unha almendra (`unas/almendra.webp`): removido um tronquinho de 9 px embaixo da borda (linhas 553 a 559 da imagem), resto do modelo 3D. Prévia local, sem publicar.
