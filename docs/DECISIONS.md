@@ -172,3 +172,8 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Gerador: layouts novos `foto`, `lista` e `destaque` em brand/social/templates/social.html; `node brand/scripts/render.mjs social ig-` gera só os posts do Instagram; fotos em brand/social/fotos/; prévia do perfil em brand/social/templates/perfil.html.
 - Bio, ordem de publicação (01 a 09 no mesmo dia), legendas e textos alternativos em content/instagram/lanzamiento.md.
 - Antes de postar: nomes das fresas (aguardando a manicure) e a frase «tamaño grande» do post 01.
+
+## Instagram: plano semanal (30/11/2026, aprovado pelo dono)
+- Ficha do Instagram em content/instagram/ficha.md: ritmo de 3 posts de feed por semana (terça, quinta, sábado; Reel, carrossel e foto alternados), stories de 3 a 5 dias, 13:30 ou 20:30 hora de Madri, pilares com peso, regras do que pode ser dito, hashtags, como a Kleitiane grava e banco de ideias.
+- Planos em content/instagram/semanas/AAAA-MM-DD.md. Primeiro plano: semana do lançamento (30/11), com o Reel «Del diseño a la pieza».
+- Tarefa agendada «Nailmetry: plano semanal do Instagram» (app do Claude, toda segunda às 8:00 se o app estiver aberto) gera o plano seguinte; não commita nem posta.
