@@ -60,6 +60,284 @@
       "layout": "og",
       "titulo": "La precisión también se enseña.",
       "texto": "Herramientas didácticas para profesionales de las uñas."
+    },
+    {
+      "id": "ig-01-presentacion",
+      "layout": "portada",
+      "titulo": "La precisión también se enseña.",
+      "texto": "Herramientas didácticas para formadoras de uñas y academias."
+    },
+    {
+      "id": "ig-02-14-piezas",
+      "layout": "lista",
+      "tema": "Qué incluye el kit",
+      "titulo": "14 piezas",
+      "texto": "Para explicar la técnica en clase.",
+      "items": [
+        [
+          "1",
+          "Soporte de exposición"
+        ],
+        [
+          "6",
+          "Fresas de demostración"
+        ],
+        [
+          "1",
+          "Dedo"
+        ],
+        [
+          "4",
+          "Uñas"
+        ],
+        [
+          "2",
+          "Limas"
+        ]
+      ]
+    },
+    {
+      "id": "ig-03-tecnica-a-la-vista",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-06-pino-detalle.jpg",
+      "pos": "50% 30%",
+      "tema": "Fresas de demostración",
+      "titulo": "La técnica, a la vista.",
+      "texto": "Cada corte y cada textura, para explicarlos de cerca."
+    },
+    {
+      "id": "ig-04-fresas-01",
+      "layout": "educativo",
+      "tema": "Las fresas del kit",
+      "titulo": "Las fresas",
+      "texto": "Nueve modelos para explicar el torno de uñas. Desliza para verlas.",
+      "foto": "social/fotos/fresa-01-llama-detalle.jpg"
+    },
+    {
+      "id": "ig-04-fresas-02",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-01-llama-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 2,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama"
+    },
+    {
+      "id": "ig-04-fresas-03",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-02-llama-fina-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 3,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama fina"
+    },
+    {
+      "id": "ig-04-fresas-04",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-07-llama-puntiaguda-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 4,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama puntiaguda"
+    },
+    {
+      "id": "ig-04-fresas-05",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-08-llama-diamantada-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 5,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama diamantada"
+    },
+    {
+      "id": "ig-04-fresas-06",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-09-llama-carburo-corte-cruzado-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 6,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama de carburo, corte cruzado"
+    },
+    {
+      "id": "ig-04-fresas-07",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-04-mazorca-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 7,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Mazorca"
+    },
+    {
+      "id": "ig-04-fresas-08",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-06-pino-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 8,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Pino"
+    },
+    {
+      "id": "ig-04-fresas-09",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-03-bola-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 9,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Bola"
+    },
+    {
+      "id": "ig-04-fresas-10",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-05-mandril-lija-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 10,
+      "total": 10,
+      "tema": "Fresa de demostración",
+      "titulo": "Mandril con banda de lija"
+    },
+    {
+      "id": "ig-05-el-kit",
+      "layout": "foto",
+      "foto": "social/fotos/kit-montado.jpg",
+      "desde": 30,
+      "tema": "El kit Nailmetry",
+      "titulo": "Desde 50 €",
+      "champagne": true,
+      "texto": "Soporte, fresas, dedo, uñas y limas. Tú eliges la combinación."
+    },
+    {
+      "id": "ig-06-formas-01",
+      "layout": "educativo",
+      "tema": "Las uñas del kit",
+      "titulo": "Las formas",
+      "texto": "Seis formas de uña, en el color que elijas. Desliza para verlas.",
+      "foto": "social/fotos/una-01_almond_rosa.jpg"
+    },
+    {
+      "id": "ig-06-formas-02",
+      "layout": "foto",
+      "foto": "social/fotos/una-01_almond_rosa.jpg",
+      "pos": "50% 0%",
+      "pagina": 2,
+      "total": 7,
+      "tema": "Forma de uña",
+      "titulo": "Almendra"
+    },
+    {
+      "id": "ig-06-formas-03",
+      "layout": "foto",
+      "foto": "social/fotos/una-02_cuadrada_afilada_lilas.jpg",
+      "pos": "50% 0%",
+      "pagina": 3,
+      "total": 7,
+      "tema": "Forma de uña",
+      "titulo": "Cuadrada afilada"
+    },
+    {
+      "id": "ig-06-formas-04",
+      "layout": "foto",
+      "foto": "social/fotos/una-03_natural_laranja.jpg",
+      "pos": "50% 0%",
+      "pagina": 4,
+      "total": 7,
+      "tema": "Forma de uña",
+      "titulo": "Natural"
+    },
+    {
+      "id": "ig-06-formas-05",
+      "layout": "foto",
+      "foto": "social/fotos/una-04_squoval_azul.jpg",
+      "pos": "50% 0%",
+      "pagina": 5,
+      "total": 7,
+      "tema": "Forma de uña",
+      "titulo": "Squoval"
+    },
+    {
+      "id": "ig-06-formas-06",
+      "layout": "foto",
+      "foto": "social/fotos/una-05_cuadrada_corta_branca.jpg",
+      "pos": "50% 0%",
+      "pagina": 6,
+      "total": 7,
+      "tema": "Forma de uña",
+      "titulo": "Cuadrada corta"
+    },
+    {
+      "id": "ig-06-formas-07",
+      "layout": "foto",
+      "foto": "social/fotos/una-06_stiletto_vermelha.jpg",
+      "pos": "50% 0%",
+      "pagina": 7,
+      "total": 7,
+      "tema": "Forma de uña",
+      "titulo": "Stiletto"
+    },
+    {
+      "id": "ig-07-tu-academia",
+      "layout": "foto",
+      "foto": "social/fotos/dedo-grabado.jpg",
+      "desde": 44,
+      "tema": "Personalización",
+      "titulo": "Tu academia. Tu identidad.",
+      "champagne": true,
+      "texto": "El nombre o el logotipo de tu academia, grabado en las piezas."
+    },
+    {
+      "id": "ig-08-pensado-para-el-aula",
+      "layout": "educativo",
+      "tema": "Para quién es",
+      "titulo": "Pensado para el aula",
+      "texto": "Para tus clases, talleres y demostraciones, y para dejar expuesto en tu espacio de formación.",
+      "foto": "social/fotos/kit-8-fresas.jpg"
+    },
+    {
+      "id": "ig-09-monta-tu-kit",
+      "layout": "foto",
+      "foto": "social/fotos/soporte.jpg",
+      "arriba": true,
+      "tema": "En nuestra web",
+      "titulo": "Monta tu kit",
+      "champagne": true,
+      "texto": "Elige las fresas, las uñas y su color, y envíanos tu elección por WhatsApp."
+    },
+    {
+      "id": "ig-destaque-el-kit",
+      "layout": "destaque",
+      "foto": "social/fotos/kit-montado.jpg",
+      "pos": "50% 40%"
+    },
+    {
+      "id": "ig-destaque-fresas",
+      "layout": "destaque",
+      "foto": "social/fotos/fresa-06-pino-detalle.jpg",
+      "pos": "50% 35%"
+    },
+    {
+      "id": "ig-destaque-unas",
+      "layout": "destaque",
+      "foto": "social/fotos/una-01_almond_rosa.jpg",
+      "pos": "50% 45%"
+    },
+    {
+      "id": "ig-destaque-personaliza",
+      "layout": "destaque",
+      "foto": "social/fotos/dedo-grabado.jpg",
+      "pos": "50% 78%"
+    },
+    {
+      "id": "ig-destaque-pedidos",
+      "layout": "destaque",
+      "foto": "social/fotos/soporte.jpg",
+      "pos": "50% 66%"
     }
   ]
 }

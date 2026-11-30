@@ -165,3 +165,10 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - O dedo do kit vai liso; o gravado é personalização: a cliente pode pôr o nome ou o logotipo dela no dedo, além do soporte (e o nome nas fresas).
 - Foto IMG_6135 (dedo com o logo Nailmetry gravado, fundo azul-marinho) em website/assets/img/dedo-grabado-600/1000.webp, como exemplo no passo 3 do configurador: «Así queda el grabado: el dedo con nuestro logotipo. En tu kit, el nombre o el logotipo de tu academia.»
 - Textos do passo 3 passam a citar o dedo. A miniatura «Dedo» da lista do kit continua a foto do dedo liso.
+
+## Instagram @nail.metry: lançamento (30/11/2026, aprovado pelo dono)
+- Perfil criado em 29/11. O dono revisa os textos e a Kleitiane grava e posta. O Claude só faz rascunhos, nunca posta nem comenta pela conta.
+- Grade de 9 posts a partir da ideia do ChatGPT (mesmos temas e xadrez azul/marfim), agora com fotos reais; carrosséis 04 (9 fresas) e 06 (6 formas); 5 capas de destaque (El kit, Fresas, Uñas, Personaliza, Pedidos).
+- Gerador: layouts novos `foto`, `lista` e `destaque` em brand/social/templates/social.html; `node brand/scripts/render.mjs social ig-` gera só os posts do Instagram; fotos em brand/social/fotos/; prévia do perfil em brand/social/templates/perfil.html.
+- Bio, ordem de publicação (01 a 09 no mesmo dia), legendas e textos alternativos em content/instagram/lanzamiento.md.
+- Antes de postar: nomes das fresas (aguardando a manicure) e a frase «tamaño grande» do post 01.

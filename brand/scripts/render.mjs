@@ -39,8 +39,10 @@ async function run(args) { // assíncrono: o servidor acima precisa continuar re
 
 try {
   if (what === 'social') {
-    const posts = JSON.parse(fs.readFileSync(path.join(BRAND, 'social/posts.json'), 'utf8')).posts;
-    const sizes = { portada: [1080, 1350], educativo: [1080, 1350], carrusel: [1080, 1350], cuadrado: [1080, 1080], story: [1080, 1920], reel: [1080, 1920], og: [1200, 630] };
+    // terceiro argumento opcional: só os posts cujo id começa com ele (ex.: ig-)
+    const prefix = process.argv[3] || '';
+    const posts = JSON.parse(fs.readFileSync(path.join(BRAND, 'social/posts.json'), 'utf8')).posts.filter(p => p.id.startsWith(prefix));
+    const sizes = { portada: [1080, 1350], educativo: [1080, 1350], carrusel: [1080, 1350], cuadrado: [1080, 1080], story: [1080, 1920], reel: [1080, 1920], og: [1200, 630], foto: [1080, 1350], lista: [1080, 1350], destaque: [1080, 1920] };
     const out = path.join(BRAND, 'social/export'); fs.mkdirSync(out, { recursive: true });
     for (const p of posts) {
       const [w, h] = sizes[p.layout];
