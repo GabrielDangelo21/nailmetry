@@ -192,3 +192,8 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 ## Instagram: respostas a comentários e mensagens (30/11/2026, aprovado pelo dono)
 - Base de respostas aprovadas em content/instagram/respuestas.md (preço, conteúdo do kit, peças não funcionais, PLA, escolhas, cores, personalização, pedido e PayPal). Itens PENDENTE: medidas das peças, preço e prazo de envio, ilhas e outros países, devolução e fatura; até serem definidos, resposta provisória ou o Gabriel decide.
 - Skill do projeto .claude/skills/responder: classifica (pedido, pergunta, conteúdo, apoio, ruído), escreve em espanhol com tradução para revisão, nunca envia e nunca inventa um item pendente.
+
+## Instagram: revisão do mês (30/11/2026, aprovado pelo dono)
+- Números do mês em content/instagram/metricas/AAAA-MM.csv (modelo.csv; onde achar cada número no Insights em LEIA-ME.md), ou prints em «Arquivos e fotos/Instagram/metricas/AAAA-MM/». Inclui conversas de WhatsApp vindas do Instagram e pedidos pagos.
+- Skill do projeto .claude/skills/revisao-mes: contas por post (múltiplo, salvos e compartilhamentos ÷ alcance, seguidores ÷ alcance), funil alcance → visitas → link → WhatsApp → pedidos, revisão em content/instagram/revisoes/AAAA-MM.md; muda a ficha só com o «sim» do dono.
+- Tarefa agendada «Nailmetry: números do mês do Instagram» (dia 1, 9:00) prepara o CSV do mês que fechou com os posts do plano. Primeira revisão de verdade: dezembro de 2026, no começo de janeiro.
