@@ -73,11 +73,11 @@ html,body{background:#ddd}
 .lista{width:1080px;height:1350px;background:var(--brand-ivory);color:var(--brand-navy)}
 .lista .tema{left:96px;top:96px;font-size:30px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
 .lista .txt{left:96px;right:96px;top:164px}
-.lista h1{font-size:150px}
+.lista h1{font-size:120px;white-space:pre-line}
 .lista .txt>p{font-size:40px;color:var(--text-secondary);margin-top:18px}
-.lista ul{left:96px;right:96px;top:560px;list-style:none;padding:0}
+.lista ul{list-style:none;padding:0;margin-top:56px}
 .lista li{display:flex;align-items:baseline;gap:40px;padding:22px 0;border-top:2px solid var(--border-subtle);font-size:44px;font-weight:600}
-.lista li b{font-family:var(--font-display);font-size:64px;width:70px;text-align:right;color:var(--accent-text)}
+.lista li b{font-family:var(--font-display);font-size:60px;flex:none;width:var(--num-w,70px);text-align:right;color:var(--accent-text);white-space:nowrap}
 .lista .foot{left:96px;bottom:84px;height:44px}
 
 /* capa de destaque (stories fixos): foto num círculo, o Instagram mostra só o centro */
@@ -168,8 +168,8 @@ const LAYOUTS = {
     ${p.pagina ? `<div class="abs page">${p.pagina} / ${p.total}</div>` : ''}
     <div class="abs txt"${p.arriba || p.desde ? ' style="bottom:auto;top:200px"' : ''}>${p.tema ? `<div class="tema">${esc(p.tema)}</div>` : ''}<h1${p.champagne ? ' class="champ"' : ''}>${esc(p.titulo)}</h1>${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div>`,
   lista: p => `${p.tema ? `<div class="abs tema">${esc(p.tema)}</div>` : ''}
-    <div class="abs txt"><h1>${esc(p.titulo)}</h1>${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div>
-    <ul class="abs">${(p.items || []).map(([n, t]) => `<li><b>${esc(n)}</b>${esc(t)}</li>`).join('')}</ul>
+    <div class="abs txt"><h1>${esc(p.titulo)}</h1>${p.texto ? `<p>${esc(p.texto)}</p>` : ''}
+    <ul style="--num-w:${(p.items || []).some(([n]) => n.length > 2) ? '190px' : '70px'}">${(p.items || []).map(([n, t]) => `<li><b>${esc(n)}</b>${esc(t)}</li>`).join('')}</ul></div>
     <img class="abs foot" src="${L}nailmetry-horizontal-color.svg" alt="">`,
   roteiro: p => `<div class="head"><img src="${L}nailmetry-horizontal-color.svg" alt=""><span>Roteiro</span></div>
     <h1>${esc(p.titulo)}</h1>${p.texto ? `<p class="when">${esc(p.texto)}</p>` : ''}

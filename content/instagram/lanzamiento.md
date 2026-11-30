@@ -58,21 +58,21 @@ Monta el tuyo en el enlace de la bio.
 ```
 Texto alternativo: Logotipo de Nailmetry sobre fondo azul marino con la frase «La precisión también se enseña».
 
-### 02: 14 piezas
+### 02: De 14 a 19 piezas
 Arquivo: `ig-02-14-piezas.png`
 
 ```text
-Qué trae el kit básico, pieza a pieza.
+Qué trae el kit, pieza a pieza.
 
-1 soporte de exposición, 6 fresas de demostración, 1 dedo, 4 uñas y 2 limas. Catorce piezas para explicar en clase y para dejar expuestas en tu espacio de formación.
+El kit básico son 14 piezas: 1 soporte de exposición, 6 fresas de demostración, 1 dedo, 4 uñas y 2 limas. Si quieres más, el soporte crece hasta 9 fresas y puedes llevar hasta 6 uñas: 19 piezas en total.
 
-Son modelos de demostración: no son herramientas funcionales.
+Son modelos de demostración, no herramientas funcionales. Para explicar en clase y para dejar expuestos en tu espacio de formación.
 
-¿Quieres más fresas o más formas de uña? El soporte crece hasta nueve fresas y puedes llevar hasta seis uñas.
+Monta el tuyo en el enlace de la bio.
 
 #kitdeuñas #formaciondeuñas #formadoradeuñas #nailmetry
 ```
-Texto alternativo: Lista del kit: 1 soporte de exposición, 6 fresas de demostración, 1 dedo, 4 uñas y 2 limas.
+Texto alternativo: Lista del kit: 1 soporte de exposición, de 6 a 9 fresas de demostración, 1 dedo, de 4 a 6 uñas y 2 limas.
 
 ### 03: La técnica, a la vista.
 Arquivo: `ig-03-tecnica-a-la-vista.png`

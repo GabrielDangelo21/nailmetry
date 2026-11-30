@@ -203,3 +203,7 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 
 ## Nomes das fresas confirmados (30/11/2026)
 - A manicure confirmou os nomes em espanhol do site: Llama, Llama fina, Llama puntiaguda, Llama diamantada, Llama de carburo, corte cruzado, Mazorca, Pino, Bola e Mandril con banda de lija. O carrossel 04 do lançamento está liberado.
+
+## Post 02 do lançamento corrigido (30/11/2026, pedido pelo dono)
+- «14 piezas» virou «De 14 a 19 piezas»: o kit básico tem 6 fresas e 4 uñas, mas o configurador permite até 9 fresas e até 6 uñas. Lista com «6 a 9» e «4 a 6», legenda e texto alternativo novos.
+- Layout `lista`: título com quebra de linha, lista logo abaixo do texto e coluna de números mais larga quando há intervalos.
