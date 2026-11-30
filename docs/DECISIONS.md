@@ -188,3 +188,7 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Scripts: brand/scripts/insta-foto.mjs (foto bruta → 4:5 enquadrada na peça, --azul leva o fundo ao azul da marca), insta-folha.mjs (folha de contato de um vídeo), insta-reel.mjs (reel.json → MP4 1080 × 1920, 30 fps, sem áudio, textos da marca e capa). Skill do projeto .claude/skills/montar-post.
 - render.mjs passou a usar brand/scripts/lib/chrome.mjs (o mesmo Chrome sem janela serve o insta-reel); PNGs conferidos idênticos. build-photos.mjs exporta grade() e box().
 - A Kleitiane só sobe o MP4, põe a música e publica; montar no Instagram continua como alternativa no guia. Testado com clipes sintéticos; o primeiro Reel real é o de 2/12.
+
+## Instagram: respostas a comentários e mensagens (30/11/2026, aprovado pelo dono)
+- Base de respostas aprovadas em content/instagram/respuestas.md (preço, conteúdo do kit, peças não funcionais, PLA, escolhas, cores, personalização, pedido e PayPal). Itens PENDENTE: medidas das peças, preço e prazo de envio, ilhas e outros países, devolução e fatura; até serem definidos, resposta provisória ou o Gabriel decide.
+- Skill do projeto .claude/skills/responder: classifica (pedido, pergunta, conteúdo, apoio, ruído), escreve em espanhol com tradução para revisão, nunca envia e nunca inventa um item pendente.

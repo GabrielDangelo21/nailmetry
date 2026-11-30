@@ -1,0 +1,66 @@
+# Respostas aprovadas (Instagram, mensagens e WhatsApp)
+
+Base para a skill `responder`. Cada resposta abaixo já foi aprovada pelo Gabriel e pode ser adaptada (nome da pessoa, tamanho), sem mudar os fatos.
+Quando o Gabriel aprovar uma resposta nova para uma pergunta que se repete, ela entra aqui. Itens marcados **PENDENTE** ainda não têm resposta definida: a skill não pode inventar.
+
+Fatos que a base usa: preços em `website/assets/data/precios.json`; o que vem no kit, a personalização e o pagamento no texto do site (`website/index.html`).
+
+## Preço
+
+**¿Cuánto cuesta?**
+> El kit básico cuesta 50 €: soporte, seis fresas, dedo, cuatro uñas y dos limas. Cada fresa o uña de más son 5 €, pintar las uñas del color que quieras son 10 € y grabar el nombre de tu academia, 15 €. En la web puedes montarlo y ver el total al momento (enlace en la bio).
+
+## O que vem no kit
+
+**¿Qué incluye?**
+> Un soporte de exposición, seis fresas de demostración, un dedo, cuatro uñas y dos limas: catorce piezas. Puedes elegir qué fresas y qué formas de uña quieres.
+
+**¿Las fresas funcionan? / ¿Sirven para trabajar?**
+> No, son modelos de demostración: sirven para enseñar la forma y explicar cada fresa en clase, pero no para usarlas en el torno.
+
+**¿De qué material son?**
+> Están impresas en 3D en PLA, pieza a pieza.
+
+**¿De qué tamaño son?**
+> PENDENTE: medidas das peças (o Gabriel confirma antes de responder).
+
+## Escolhas
+
+**¿Puedo elegir las fresas / las formas?**
+> Sí. Eliges seis de las nueve fresas (o las nueve, con el soporte más largo) y cuatro formas de uña entre almendra, cuadrada afilada, natural, squoval, cuadrada corta y stiletto; puedes llevar hasta seis.
+
+**¿Qué colores hay para las uñas?**
+> Las enviamos en blanco o pintadas: blanco, burdeos, naranja, amarillo, verde, azul, violeta, fucsia, rosa pálido, blanco nacarado y marrón. Pintarlas cuesta 10 € por kit.
+
+**¿Puede llevar mi logo / el nombre de mi academia?**
+> Sí. Grabamos el nombre en las fresas y el nombre o el logotipo en el soporte y en el dedo, por 15 €. El nombre puede tener hasta 16 caracteres. Si quieres el logotipo, envíanoslo por WhatsApp y te confirmamos si se puede grabar con nitidez.
+
+## Pedido e pagamento
+
+**¿Cómo lo pido?**
+> Lo montas en la web (enlace en la bio) y nos envías tu elección por WhatsApp. Te respondemos con el envío y el plazo, y te mandamos un enlace de pago de PayPal.
+
+**¿Cómo se paga?**
+> Con PayPal, mediante un enlace que te enviamos: puedes pagar con tarjeta o con tu cuenta, con la Protección del Comprador de PayPal. Preparamos el kit cuando recibimos el pago.
+
+**¿Puedo pagar por Bizum / transferencia?**
+> De momento solo con PayPal (con tarjeta o con cuenta).
+
+## Envio, prazo e devolução
+
+**¿Cuánto cuesta el envío? / ¿Cuánto tarda?**
+> PENDENTE: preço e prazo de envio ainda não definidos. Até lá: «Te confirmamos el envío y el plazo por WhatsApp en cuanto nos digas tu código postal.»
+
+**¿Enviáis a Canarias / Portugal / otros países?**
+> PENDENTE: ilhas e outros países não definidos. Até lá: «Escríbenos por WhatsApp con tu código postal y lo miramos.»
+
+**¿Puedo devolverlo?**
+> PENDENTE: política de devolução não definida. Não responder sozinho; o Gabriel decide caso a caso.
+
+**¿Hacéis factura?**
+> PENDENTE: a atividade ainda não está registrada. O Gabriel responde caso a caso.
+
+## Contato
+
+- WhatsApp: +32 493 73 39 12 (o mesmo do botão do perfil e do site).
+- Correo: contato.nailmetry@gmail.com
