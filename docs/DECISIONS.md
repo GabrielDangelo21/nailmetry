@@ -182,3 +182,9 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Guia da Kleitiane em content/instagram/como-gravar.md: preparar luz, fundo e celular; gravar cada tomada 2 vezes; montar o Reel no próprio app do Instagram; mandar o material sem compressão.
 - Skill do projeto .claude/skills/roteiro-video: roteiro em content/instagram/roteiros/AAAA-MM-DD-slug.md e cartão em imagem (layout `roteiro`, 1080 × 1920) para abrir no celular durante a gravação.
 - Primeiro roteiro: Reel «Del diseño a la pieza» (gravar 2/12, publicar 3/12). A tarefa de segunda passou a usar a skill para os vídeos de cada semana.
+
+## Instagram: montar posts com material bruto (30/11/2026, aprovado pelo dono)
+- Material bruto fora do Git, em «Arquivos e fotos/Instagram/entrada/<data-slug>/»; Reels prontos em «Arquivos e fotos/Instagram/prontos/». Imagens prontas em brand/social/export/.
+- Scripts: brand/scripts/insta-foto.mjs (foto bruta → 4:5 enquadrada na peça, --azul leva o fundo ao azul da marca), insta-folha.mjs (folha de contato de um vídeo), insta-reel.mjs (reel.json → MP4 1080 × 1920, 30 fps, sem áudio, textos da marca e capa). Skill do projeto .claude/skills/montar-post.
+- render.mjs passou a usar brand/scripts/lib/chrome.mjs (o mesmo Chrome sem janela serve o insta-reel); PNGs conferidos idênticos. build-photos.mjs exporta grade() e box().
+- A Kleitiane só sobe o MP4, põe a música e publica; montar no Instagram continua como alternativa no guia. Testado com clipes sintéticos; o primeiro Reel real é o de 2/12.

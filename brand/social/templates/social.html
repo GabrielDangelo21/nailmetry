@@ -102,6 +102,11 @@ html,body{background:#ddd}
 .roteiro li .s:before{content:'Texto: ';color:var(--text-secondary)}
 .roteiro .nota{left:80px;right:80px;bottom:110px;padding:30px 36px;border-radius:16px;background:var(--brand-navy);color:var(--brand-ivory);font-size:32px;line-height:1.4}
 
+/* texto sobre o vídeo (fundo transparente): faixa segura do Reel, longe da legenda e dos botões do Instagram */
+.texto-video{width:1080px;height:1920px;background:transparent}
+.texto-video .box{left:90px;right:90px;top:1210px;text-align:center}
+.texto-video .box span{display:inline-block;padding:26px 44px;border-radius:18px;background:rgb(21 31 43 / .78);color:var(--brand-ivory);font-family:var(--font-display);font-weight:600;font-size:60px;line-height:1.2;white-space:pre-line}
+
 /* imagem de compartilhamento do site (Open Graph) */
 .og{width:1200px;height:630px;background:var(--brand-navy);color:var(--brand-ivory)}
 .og .logo{left:80px;top:72px;height:48px}
@@ -170,17 +175,20 @@ const LAYOUTS = {
     <h1>${esc(p.titulo)}</h1>${p.texto ? `<p class="when">${esc(p.texto)}</p>` : ''}
     <ol>${(p.tomadas || []).map(([n, t, d, c, x]) => `<li><b>${esc(n)}</b><div class="t">${esc(t)}</div><div class="m">${esc(d)}, ${esc(c)}</div>${x ? `<div class="s">«${esc(x)}»</div>` : ''}</li>`).join('')}</ol>
     <p class="abs nota">${esc(p.nota || 'Celular na vertical e parado. Grave cada tomada 2 vezes, com 2 s a mais no começo e no fim.')}</p>`,
+  'texto-video': p => `<div class="abs box"><span>${esc(p.titulo)}</span></div>`,
   destaque: p => `<div class="abs ring">${p.foto ? `<img src="../../${esc(p.foto)}" alt="" style="object-position:${p.pos || '50% 50%'}">` : ''}</div>`,
 };
-const SIZE = { portada: [1080, 1350], educativo: [1080, 1350], carrusel: [1080, 1350], cuadrado: [1080, 1080], story: [1080, 1920], reel: [1080, 1920], og: [1200, 630], foto: [1080, 1350], lista: [1080, 1350], destaque: [1080, 1920], roteiro: [1080, 1920] };
+const SIZE = { portada: [1080, 1350], educativo: [1080, 1350], carrusel: [1080, 1350], cuadrado: [1080, 1080], story: [1080, 1920], reel: [1080, 1920], og: [1200, 630], foto: [1080, 1350], lista: [1080, 1350], destaque: [1080, 1920], roteiro: [1080, 1920], 'texto-video': [1080, 1920] };
 const render = p => `<div class="post ${p.layout}">${LAYOUTS[p.layout](p)}</div>`;
 
 const { posts } = await (await fetch('../posts.json')).json();
 const q = new URLSearchParams(location.search), id = q.get('id'), only = q.get('prefixo');
+// texto avulso sobre vídeo, sem passar pelo posts.json: ?layout=texto-video&titulo=...
+if (q.get('layout')) posts.push({ id: '_avulso', layout: q.get('layout'), titulo: q.get('titulo') });
 if (only) posts.splice(0, posts.length, ...posts.filter(p => p.id.startsWith(only)));
 if (id) {
   const p = posts.find(x => x.id === id);
-  document.documentElement.style.background = 'transparent';
+  document.documentElement.style.background = document.body.style.background = 'transparent';
   document.body.innerHTML = p ? render(p) : `<p>Post ${esc(id)} não encontrado.</p>`;
 } else {
   const s = 0.3;

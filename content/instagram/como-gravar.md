@@ -20,7 +20,12 @@ Cada vídeo tem um roteiro em `content/instagram/roteiros/`, com um cartão em i
 - Não precisa falar. O texto entra na tela depois.
 - Se errar, não pare: respire, volte ao começo do gesto e continue. Depois corta.
 
-## Montar o Reel no Instagram
+## Montar o Reel
+
+**Jeito mais fácil:** mande as tomadas ao Gabriel (veja «Mandar o material»). Ele devolve o Reel já cortado, com os textos da Nailmetry e a capa (arquivo .mp4 e uma imagem -capa.jpg). Aí você só: toca em **+**, depois em **Reel**, escolhe o .mp4, põe a música (passo 5 abaixo), escolhe a capa pela galeria com a imagem -capa.jpg, cola legenda e texto alternativo e publica.
+
+**Se quiser montar sozinha no Instagram:**
+
 
 1. No Instagram, toque em **+** e depois em **Reel**.
 2. Escolha os vídeos da galeria **na ordem das tomadas** e toque em **Siguiente** (ou **Avançar**).
@@ -38,3 +43,5 @@ Mesmo lugar e mesma luz. Celular na vertical, modo foto (não retrato), sem zoom
 ## Mandar o material
 
 Mande os vídeos e fotos **sem compressão**: pelo Google Drive, AirDrop ou como «documento» no WhatsApp. Pelo WhatsApp normal a qualidade cai muito.
+
+O Gabriel copia tudo para `Arquivos e fotos/Instagram/entrada/`, numa pasta com a data e o nome do roteiro (ex.: `2026-12-02-del-diseno-a-la-pieza`), e pede ao Claude para montar o post.

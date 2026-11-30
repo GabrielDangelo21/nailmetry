@@ -61,7 +61,7 @@ async function measure(file) {
 }
 
 // fundo para o azul da marca, só nas sombras, com o ruído do fundo suavizado
-async function grade(buf) {
+export async function grade(buf) {
   const img = sharp(buf);
   const { data, info } = await img.clone().raw().toBuffer({ resolveWithObject: true });
   const { data: soft } = await img.clone().blur(2.2).raw().toBuffer({ resolveWithObject: true });
@@ -90,7 +90,7 @@ async function grade(buf) {
 }
 
 // caixa da peça: pixels bem mais claros ou mais saturados que o fundo (unhas coloridas)
-async function box(file) {
+export async function box(file) {
   const { data, info } = await sharp(file).resize({ width: 512 }).removeAlpha().blur(1.5).raw().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = info; const k = (await sharp(file).metadata()).width / w;
   const L = i => 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
