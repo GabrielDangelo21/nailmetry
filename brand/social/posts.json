@@ -338,6 +338,49 @@
       "layout": "destaque",
       "foto": "social/fotos/soporte.jpg",
       "pos": "50% 66%"
+    },
+    {
+      "id": "roteiro-20261202-del-diseno-a-la-pieza",
+      "layout": "roteiro",
+      "titulo": "Reel «Del diseño a la pieza»",
+      "texto": "Gravar quarta 2/12, publicar quinta 3/12 às 20:30",
+      "tomadas": [
+        [
+          "1",
+          "Bico da impressora desenhando a primeira camada",
+          "4 s",
+          "bem perto, de lado",
+          "Así nace una fresa Nailmetry"
+        ],
+        [
+          "2",
+          "A fresa na metade, camadas subindo (pode ser lapso de tempo)",
+          "4 s",
+          "de frente, na altura da peça",
+          "Capa a capa"
+        ],
+        [
+          "3",
+          "A mão tira a fresa pronta da placa",
+          "4 s",
+          "de cima",
+          "Lista para la clase"
+        ],
+        [
+          "4",
+          "A mão encaixa a fresa no último furo vazio do soporte",
+          "5 s",
+          "de frente, fundo azul-marinho",
+          "Cada pieza, en su sitio"
+        ],
+        [
+          "5",
+          "O kit montado, parado (é a capa)",
+          "3 s",
+          "de frente, igual à foto do post 05",
+          "Monta tu kit / Enlace en la bio"
+        ]
+      ]
     }
   ]
 }

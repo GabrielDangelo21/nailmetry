@@ -177,3 +177,8 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Ficha do Instagram em content/instagram/ficha.md: ritmo de 3 posts de feed por semana (terça, quinta, sábado; Reel, carrossel e foto alternados), stories de 3 a 5 dias, 13:30 ou 20:30 hora de Madri, pilares com peso, regras do que pode ser dito, hashtags, como a Kleitiane grava e banco de ideias.
 - Planos em content/instagram/semanas/AAAA-MM-DD.md. Primeiro plano: semana do lançamento (30/11), com o Reel «Del diseño a la pieza».
 - Tarefa agendada «Nailmetry: plano semanal do Instagram» (app do Claude, toda segunda às 8:00 se o app estiver aberto) gera o plano seguinte; não commita nem posta.
+
+## Instagram: roteiros de vídeo (30/11/2026, aprovado pelo dono)
+- Guia da Kleitiane em content/instagram/como-gravar.md: preparar luz, fundo e celular; gravar cada tomada 2 vezes; montar o Reel no próprio app do Instagram; mandar o material sem compressão.
+- Skill do projeto .claude/skills/roteiro-video: roteiro em content/instagram/roteiros/AAAA-MM-DD-slug.md e cartão em imagem (layout `roteiro`, 1080 × 1920) para abrir no celular durante a gravação.
+- Primeiro roteiro: Reel «Del diseño a la pieza» (gravar 2/12, publicar 3/12). A tarefa de segunda passou a usar a skill para os vídeos de cada semana.

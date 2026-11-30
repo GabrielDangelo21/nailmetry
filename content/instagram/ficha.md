@@ -62,6 +62,9 @@ Sempre `#nailmetry`. Escolher 2 a 4 entre: `#formaciondeuñas` `#cursodeuñas` `
 
 ## Como a Kleitiane grava
 
+Guia completo (preparar, gravar, montar o Reel no próprio Instagram, mandar o material): `como-gravar.md`. Roteiros em `roteiros/`, feitos com a skill `.claude/skills/roteiro-video`, cada um com um cartão em imagem para o celular.
+
+
 - Celular na vertical, 4K ou 1080p, 30 fps. Luz de janela de lado, sem flash.
 - Fundo: o mesmo pano ou cartolina azul-marinho escuro das fotos.
 - Tomadas de 3 a 6 s, câmera parada (apoiada ou num tripé). Gravar cada tomada 2 vezes.
