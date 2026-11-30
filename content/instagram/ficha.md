@@ -48,6 +48,7 @@ Sempre `#nailmetry`. Escolher 2 a 4 entre: `#formaciondeuñas` `#cursodeuñas` `
 - Preços do `website/assets/data/precios.json` (kit 50 €, fresa ou uña extra 5 €, cores 10 €, personalização 15 €).
 - As peças são **modelos de demonstração, não ferramentas funcionais**. Dizer isso sempre que o post puder dar a entender o contrário.
 - Feitas pieza a pieza em impressão 3D, em PLA.
+- São de tamanho grande, para exposição e para ensinar (confirmado pelo dono em 30/11/2026). Medidas exatas ainda não publicadas.
 - Sem depoimentos, números de clientes ou casos inventados. Depoimento só real e autorizado.
 - Sem prazo de envio nem preço de envio enquanto não estiverem definidos (pendente do projeto).
 - Nomes das fresas: os do site, até a manicure confirmar (pendente).

@@ -197,3 +197,6 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Números do mês em content/instagram/metricas/AAAA-MM.csv (modelo.csv; onde achar cada número no Insights em LEIA-ME.md), ou prints em «Arquivos e fotos/Instagram/metricas/AAAA-MM/». Inclui conversas de WhatsApp vindas do Instagram e pedidos pagos.
 - Skill do projeto .claude/skills/revisao-mes: contas por post (múltiplo, salvos e compartilhamentos ÷ alcance, seguidores ÷ alcance), funil alcance → visitas → link → WhatsApp → pedidos, revisão em content/instagram/revisoes/AAAA-MM.md; muda a ficha só com o «sim» do dono.
 - Tarefa agendada «Nailmetry: números do mês do Instagram» (dia 1, 9:00) prepara o CSV do mês que fechou com os posts do plano. Primeira revisão de verdade: dezembro de 2026, no começo de janeiro.
+
+## Tamanho das peças (30/11/2026)
+- Confirmado pelo dono: as peças são de tamanho grande, para exposição e para ensinar. A frase «tamaño grande» do post 01 do lançamento está liberada; medidas exatas ainda não publicadas.

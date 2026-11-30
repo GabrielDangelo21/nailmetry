@@ -22,7 +22,9 @@ Fatos que a base usa: preços em `website/assets/data/precios.json`; o que vem n
 > Están impresas en 3D en PLA, pieza a pieza.
 
 **¿De qué tamaño son?**
-> PENDENTE: medidas das peças (o Gabriel confirma antes de responder).
+> Son de tamaño grande, pensadas para exponer y para enseñar: toda la clase ve la forma y los detalles de cerca.
+
+Medidas exatas em centímetros: PENDENTE (o Gabriel confirma antes de responder, se pedirem).
 
 ## Escolhas
 
