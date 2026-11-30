@@ -210,3 +210,10 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 
 ## Capas dos destaques refeitas (30/11/2026, pedido pelo dono)
 - A versão anterior cortava a foto para encher o 9:16 (na «El kit» sumiam fresas dos lados). Agora o layout `destaque` mostra a foto inteira no meio do story, com as bordas fundidas no azul (máscara vertical e horizontal); opção `zoom` para aproximar (usada na «Pedidos», 1,25). O círculo da capa se ajusta no próprio Instagram.
+
+## País do titular: Espanha (30/11/2026, prévia local)
+
+- A conta PayPal Business da Nailmetry foi criada como conta da Espanha (endereço em Manacor, Illes Balears) e o PayPal não deixa trocar o país. O dono informou que tem NIE espanhol e decidiu, por enquanto, manter a conta e ajustar o site.
+- Aviso legal: «País de residencia: Bélgica» → «País: España». Privacidad: «Kleitiane Mancini Lima, España». O endereço completo não vai para o site.
+- Teste da fatura n.º 0001 de 1 € pago em 30/11: taxa PayPal 0,38 € (líquido 0,62 €). A transferência dos 0,62 € para o ING deu erro genérico; repetir depois ou na primeira venda.
+- A rever: o envio sai da Bélgica (Denderleeuw); dizer isso nas condições de envio quando forem escritas.
