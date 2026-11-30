@@ -207,3 +207,6 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 ## Post 02 do lançamento corrigido (30/11/2026, pedido pelo dono)
 - «14 piezas» virou «De 14 a 19 piezas»: o kit básico tem 6 fresas e 4 uñas, mas o configurador permite até 9 fresas e até 6 uñas. Lista com «6 a 9» e «4 a 6», legenda e texto alternativo novos.
 - Layout `lista`: título com quebra de linha, lista logo abaixo do texto e coluna de números mais larga quando há intervalos.
+
+## Capas dos destaques refeitas (30/11/2026, pedido pelo dono)
+- A versão anterior cortava a foto para encher o 9:16 (na «El kit» sumiam fresas dos lados). Agora o layout `destaque` mostra a foto inteira no meio do story, com as bordas fundidas no azul (máscara vertical e horizontal); opção `zoom` para aproximar (usada na «Pedidos», 1,25). O círculo da capa se ajusta no próprio Instagram.

@@ -80,10 +80,11 @@ html,body{background:#ddd}
 .lista li b{font-family:var(--font-display);font-size:60px;flex:none;width:var(--num-w,70px);text-align:right;color:var(--accent-text);white-space:nowrap}
 .lista .foot{left:96px;bottom:84px;height:44px}
 
-/* capa de destaque (stories fixos): foto num círculo, o Instagram mostra só o centro */
+/* capa de destaque (stories fixos): story com a foto inteira; o círculo da capa se ajusta no Instagram */
 .destaque{width:1080px;height:1920px;background:var(--brand-navy)}
-.destaque .ring{inset:0}
-.destaque .ring img{width:100%;height:100%;object-fit:cover}
+.destaque .ring{inset:0;display:flex;align-items:center;justify-content:center}
+/* a foto aparece inteira no meio do story (sem cortar a peça) e se funde no azul nas bordas */
+.destaque .ring img{width:100%;height:auto;max-height:100%;object-fit:contain;--fade:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade);-webkit-mask-composite:source-in;mask-composite:intersect}
 .destaque .foot{left:50%;bottom:380px;height:46px;transform:translateX(-50%)}
 
 /* cartão de roteiro: para a Kleitiane abrir no celular durante a gravação (uso interno, não vai ao feed) */
@@ -176,7 +177,7 @@ const LAYOUTS = {
     <ol>${(p.tomadas || []).map(([n, t, d, c, x]) => `<li><b>${esc(n)}</b><div class="t">${esc(t)}</div><div class="m">${esc(d)}, ${esc(c)}</div>${x ? `<div class="s">«${esc(x)}»</div>` : ''}</li>`).join('')}</ol>
     <p class="abs nota">${esc(p.nota || 'Celular na vertical e parado. Grave cada tomada 2 vezes, com 2 s a mais no começo e no fim.')}</p>`,
   'texto-video': p => `<div class="abs box"><span>${esc(p.titulo)}</span></div>`,
-  destaque: p => `<div class="abs ring">${p.foto ? `<img src="../../${esc(p.foto)}" alt="" style="object-position:${p.pos || '50% 50%'}">` : ''}</div>`,
+  destaque: p => `<div class="abs ring">${p.foto ? `<img src="../../${esc(p.foto)}" alt="" style="transform:scale(${p.zoom || 1});transform-origin:${p.pos || '50% 50%'}">` : ''}</div>`,
 };
 const SIZE = { portada: [1080, 1350], educativo: [1080, 1350], carrusel: [1080, 1350], cuadrado: [1080, 1080], story: [1080, 1920], reel: [1080, 1920], og: [1200, 630], foto: [1080, 1350], lista: [1080, 1350], destaque: [1080, 1920], roteiro: [1080, 1920], 'texto-video': [1080, 1920] };
 const render = p => `<div class="post ${p.layout}">${LAYOUTS[p.layout](p)}</div>`;

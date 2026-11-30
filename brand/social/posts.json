@@ -337,7 +337,8 @@
       "id": "ig-destaque-pedidos",
       "layout": "destaque",
       "foto": "social/fotos/soporte.jpg",
-      "pos": "50% 66%"
+      "pos": "54% 66%",
+      "zoom": 1.25
     },
     {
       "id": "roteiro-20261202-del-diseno-a-la-pieza",
