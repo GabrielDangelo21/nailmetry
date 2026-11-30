@@ -26,7 +26,7 @@ Brand Master: `NAILMETRY_BRAND_MASTER.md` (§3.2 tom de voz, §9 redes). Decisõ
 
 | Pilar | Peso | Exemplos |
 |---|---|---|
-| Educação | 35% | diferença entre formas; para que serve cada fresa (só com nome validado); como explicar o ápice com o dedo |
+| Educação | 35% | diferença entre formas; para que serve cada fresa; como explicar o ápice com o dedo |
 | Produto | 25% | uma peça de perto; o que vem no kit; cores das unhas |
 | Bastidores | 20% | impressora imprimindo; pintura de uma unha; montagem e embalagem de um pedido |
 | Personalização | 15% | gravação do nome; kit de uma academia (só com autorização) |
@@ -51,7 +51,7 @@ Sempre `#nailmetry`. Escolher 2 a 4 entre: `#formaciondeuñas` `#cursodeuñas` `
 - São de tamanho grande, para exposição e para ensinar (confirmado pelo dono em 30/11/2026). Medidas exatas ainda não publicadas.
 - Sem depoimentos, números de clientes ou casos inventados. Depoimento só real e autorizado.
 - Sem prazo de envio nem preço de envio enquanto não estiverem definidos (pendente do projeto).
-- Nomes das fresas: os do site, até a manicure confirmar (pendente).
+- Nomes das fresas: os do site, confirmados pela manicure em 30/11/2026.
 - Nada de emoji no título, degradê neon, frases genéricas de IA ou setas decorativas.
 
 ## Material disponível
@@ -85,5 +85,5 @@ Guia completo (preparar, gravar, montar o Reel no próprio Instagram, mandar o m
 10. Foto: uma fresa de perto, com a pergunta «¿Sabes cuál es?» (resposta nos stories).
 11. Carrossel: «Cómo pedir tu kit», os 4 passos do configurador com capturas do site.
 12. Reel: embalar um pedido (quando houver o primeiro).
-13. Carrossel: «Llama, llama fina, llama puntiaguda: las diferencias» (só depois da manicure).
+13. Carrossel: «Llama, llama fina, llama puntiaguda: las diferencias».
 14. Stories: caixa de pergunta «Pregúntanos lo que quieras sobre el kit».

@@ -200,3 +200,6 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 
 ## Tamanho das peças (30/11/2026)
 - Confirmado pelo dono: as peças são de tamanho grande, para exposição e para ensinar. A frase «tamaño grande» do post 01 do lançamento está liberada; medidas exatas ainda não publicadas.
+
+## Nomes das fresas confirmados (30/11/2026)
+- A manicure confirmou os nomes em espanhol do site: Llama, Llama fina, Llama puntiaguda, Llama diamantada, Llama de carburo, corte cruzado, Mazorca, Pino, Bola e Mandril con banda de lija. O carrossel 04 do lançamento está liberado.

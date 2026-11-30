@@ -91,8 +91,6 @@ Texto alternativo: Detalle de la fresa pino de demostración, impresa en 3D, sob
 ### 04: Las fresas (carrossel de 10)
 Arquivos: `ig-04-fresas-01.png` a `ig-04-fresas-10.png`
 
-> Antes de postar: os nomes das fresas ainda esperam a confirmação da manicure (pendente 4 do projeto).
-
 ```text
 Las nueve fresas que puedes elegir para tu kit. Desliza para verlas una a una.
 
