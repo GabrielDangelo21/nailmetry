@@ -24,7 +24,12 @@ Fatos que a base usa: preços em `website/assets/data/precios.json`; o que vem n
 **¿De qué tamaño son?**
 > Son de tamaño grande, pensadas para exponer y para enseñar: toda la clase ve la forma y los detalles de cerca.
 
-Medidas exatas em centímetros: PENDENTE (o Gabriel confirma antes de responder, se pedirem).
+**¿Cuánto miden las fresas?**
+> Las fresas miden entre 12 y 17 cm de alto, unas cinco veces el tamaño real, con el mango de 1,2 cm de grosor.
+
+Medidas por fresa (arquivo de impressão, 02/12/2026; a peça impressa pode variar alguns décimos de mm): llama 13,9 cm; llama fina 15,3; bola 11,8; mazorca 14,4; mandril para lija 12,7; pino 15,7; llama puntiaguda 15,6; llama diamantada 14,1; llama de carburo corte cruzado 17,2. No suporte, cerca de 1 cm da haste fica dentro do furo.
+
+Medidas do dedo, das unhas e do suporte: PENDENTE (o Gabriel confirma antes de responder, se pedirem).
 
 ## Escolhas
 
