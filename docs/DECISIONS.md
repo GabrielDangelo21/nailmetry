@@ -224,3 +224,4 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - No configurador ficam depois de Marrón. A resposta de cores do Instagram (`content/instagram/respuestas.md`) cita as quatro «con brillo de seda». A bolinha não mostra o brilho.
 - No DM Atelier: Or rose, Bleu bébé, Champagne, Rose, também na lista `COULEURS` do checkout (senão o pagamento recusa a cor).
 - Os 3MF de venda das unhas não mudaram (escolha do dono).
+- Unha almendra (06/12/2026): tirado o resto de 2 px do tronquinho na linha 552 da imagem; a mesma imagem vai para a Amande do DM Atelier, que ainda tinha o tronquinho. Publicado no commit 2362c3a.
