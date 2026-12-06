@@ -37,7 +37,7 @@ Medidas do dedo, das unhas e do suporte: PENDENTE (o Gabriel confirma antes de r
 > Sí. Eliges seis de las nueve fresas (o las nueve, con el soporte más largo) y cuatro formas de uña entre almendra, cuadrada afilada, natural, squoval, cuadrada corta y stiletto; puedes llevar hasta seis.
 
 **¿Qué colores hay para las uñas?**
-> Las enviamos en blanco o pintadas: blanco, burdeos, naranja, amarillo, verde, azul, violeta, fucsia, rosa pálido, blanco nacarado y marrón. Pintarlas cuesta 10 € por kit.
+> Las enviamos en blanco o pintadas: blanco, burdeos, naranja, amarillo, verde, azul, violeta, fucsia, rosa pálido, blanco nacarado y marrón. Con brillo de seda: oro rosa, azul bebé, champán y rosa. Pintarlas cuesta 10 € por kit.
 
 **¿Puede llevar mi logo / el nombre de mi academia?**
 > Sí. Grabamos el nombre en las fresas y el nombre o el logotipo en el soporte y en el dedo, por 15 €. El nombre puede tener hasta 16 caracteres. Si quieres el logotipo, envíanoslo por WhatsApp y te confirmamos si se puede grabar con nitidez.

@@ -217,3 +217,10 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Aviso legal: «País de residencia: Bélgica» → «País: España». Privacidad: «Kleitiane Mancini Lima, España». O endereço completo não vai para o site.
 - Teste da fatura n.º 0001 de 1 € pago em 30/11: taxa PayPal 0,38 € (líquido 0,62 €). A transferência dos 0,62 € para o ING deu erro genérico; repetir depois ou na primeira venda.
 - A rever: o envio sai da Bélgica (Denderleeuw); dizer isso nas condições de envio quando forem escritas.
+
+## Cores novas das unhas: Bambu PLA Silk+ (06/12/2026, aprovado pelo dono)
+
+- Quatro cores entram junto com as 11 antigas (nenhuma sai): Oro rosa (13206, #BA9594), Azul bebé (13603, #A8C6EE), Champán (13404, #F3CFB2) e Rosa (13207, #F7ADA6). Hex tirados das amostras da loja.
+- No configurador ficam depois de Marrón. A resposta de cores do Instagram (`content/instagram/respuestas.md`) cita as quatro «con brillo de seda». A bolinha não mostra o brilho.
+- No DM Atelier: Or rose, Bleu bébé, Champagne, Rose, também na lista `COULEURS` do checkout (senão o pagamento recusa a cor).
+- Os 3MF de venda das unhas não mudaram (escolha do dono).
