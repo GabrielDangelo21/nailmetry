@@ -8,7 +8,7 @@
   const $ = (s, r = sec) => r.querySelector(s);
   const $$ = (s, r = sec) => [...r.querySelectorAll(s)];
   const precios = (await fetch('/assets/data/precios.json').then(r => r.json()).catch(() => ({}))).accesorios || {};
-  const eur = n => `${n.toLocaleString('es-ES')} €`;
+  const eur = n => `${n.toLocaleString('es-ES')} €`;   // espaço fixo: o número não se separa do €
   const extra = precios.personalizacion_pieza;
 
   const piezas = $$('.acc-sel');

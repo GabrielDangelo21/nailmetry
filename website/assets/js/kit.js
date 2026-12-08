@@ -13,7 +13,7 @@
   ]);
 
   const NUM = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'];
-  const eur = n => `${n.toLocaleString('es-ES')} €`;
+  const eur = n => `${n.toLocaleString('es-ES')} €`;   // espaço fixo: o número não se separa do €
   const lista = (ids, nom) => ids.map(nom).join('; ');   // nomes podem ter vírgula
 
   // ---------- janela «completo»: ampliar ou trocar (fresas e unhas) ----------
