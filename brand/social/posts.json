@@ -531,6 +531,75 @@
       "titulo": "Portaalgodón y bastoncillos",
       "texto": "Algodón y bastoncillos, cada uno en su vaso. Desde 12 €. ¿Otro color? Escríbenos.",
       "plano": true
+    },
+    {
+      "id": "ig-20261215-accesorios-01",
+      "layout": "foto",
+      "foto": "social/fotos/acc-todos.jpg",
+      "desde": 42,
+      "plano": true,
+      "pagina": 1,
+      "total": 6,
+      "tema": "Nuevo en Nailmetry",
+      "titulo": "Accesorios para tu mesa",
+      "texto": "Cuatro piezas impresas en 3D, con el mismo diseño. Desliza para verlas."
+    },
+    {
+      "id": "ig-20261215-accesorios-02",
+      "layout": "foto",
+      "foto": "social/fotos/acc-set.jpg",
+      "desde": 41,
+      "plano": true,
+      "pagina": 2,
+      "total": 6,
+      "tema": "Accesorios",
+      "titulo": "Set de escritorio",
+      "texto": "Bandeja, soporte para fresas, vaso y bote en una sola pieza. 35 €, o 40 € con el nombre de tu academia."
+    },
+    {
+      "id": "ig-20261215-accesorios-03",
+      "layout": "foto",
+      "foto": "social/fotos/acc-portapinceles.jpg",
+      "desde": 36,
+      "plano": true,
+      "pagina": 3,
+      "total": 6,
+      "tema": "Accesorios",
+      "titulo": "Portapinceles y limas",
+      "texto": "Dos compartimentos para tenerlos siempre de pie. Desde 15 €."
+    },
+    {
+      "id": "ig-20261215-accesorios-04",
+      "layout": "foto",
+      "foto": "social/fotos/acc-portaalgodon.jpg",
+      "desde": 36,
+      "plano": true,
+      "pagina": 4,
+      "total": 6,
+      "tema": "Accesorios",
+      "titulo": "Portaalgodón y bastoncillos",
+      "texto": "Algodón y bastoncillos, cada uno en su vaso. Desde 12 €."
+    },
+    {
+      "id": "ig-20261215-accesorios-05",
+      "layout": "foto",
+      "foto": "social/fotos/acc-soporte-fresas.jpg",
+      "desde": 36,
+      "plano": true,
+      "pagina": 5,
+      "total": 6,
+      "tema": "Accesorios",
+      "titulo": "Soporte para fresas",
+      "texto": "El mismo soporte que lleva el set, para usarlo solo. 12 €."
+    },
+    {
+      "id": "ig-20261215-accesorios-06",
+      "layout": "carrusel",
+      "pagina": 6,
+      "total": 6,
+      "titulo": "Hazlo tuyo",
+      "texto": "Tu nombre o tu logotipo en el set, el portapinceles o el portaalgodón: envíanoslo antes y te confirmamos si se puede imprimir. ¿Otro color? Escríbenos antes de pedirlo.",
+      "accion": "Enlace en la bio"
     }
   ]
 }
