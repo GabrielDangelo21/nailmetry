@@ -382,6 +382,155 @@
           "Monta tu kit / Enlace en la bio"
         ]
       ]
+    },
+    {
+      "id": "roteiro-20261209-montar-el-kit",
+      "layout": "roteiro",
+      "titulo": "Reel «Montar el kit»",
+      "texto": "Gravar quarta 9/12, publicar quinta 10/12 às 20:30",
+      "tomadas": [
+        [
+          "1",
+          "Mão encaixa a 1ª fresa no soporte vazio",
+          "4 s",
+          "de frente, na altura da mesa",
+          "Montamos un kit"
+        ],
+        [
+          "2",
+          "Fresa descendo devagar no furo",
+          "4 s",
+          "bem perto, de lado",
+          "Fresa a fresa"
+        ],
+        [
+          "3",
+          "Mão encaixa mais uma fresa",
+          "4 s",
+          "de cima",
+          "Cada una con su forma"
+        ],
+        [
+          "4",
+          "Mão encaixa a última e sai",
+          "4 s",
+          "de frente",
+          "Soporte completo"
+        ],
+        [
+          "5",
+          "Mão põe dedo, unhas e limas ao lado",
+          "5 s",
+          "de cima",
+          "Dedo, uñas y limas"
+        ],
+        [
+          "6",
+          "Kit inteiro, parado (é a capa)",
+          "3 s",
+          "de frente",
+          "Monta tu kit / Enlace en la bio"
+        ]
+      ]
+    },
+    {
+      "id": "ig-20261208-sabes-cual-es",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-04-mazorca-detalle.jpg",
+      "pos": "50% 30%",
+      "tema": "Fresa de demostración",
+      "titulo": "¿Sabes cuál es?",
+      "texto": "La respuesta, en stories."
+    },
+    {
+      "id": "ig-20261212-llamas-01",
+      "layout": "educativo",
+      "tema": "Fresas de demostración",
+      "titulo": "Tres llamas",
+      "texto": "Llama, llama fina y llama puntiaguda. Desliza para ver en qué se diferencian.",
+      "foto": "social/fotos/fresa-01-llama-detalle.jpg"
+    },
+    {
+      "id": "ig-20261212-llamas-02",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-01-llama-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 2,
+      "total": 5,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama",
+      "texto": "Más ancha en el centro, con la punta afilada."
+    },
+    {
+      "id": "ig-20261212-llamas-03",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-02-llama-fina-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 3,
+      "total": 5,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama fina",
+      "texto": "Más estrecha y casi recta, con la punta redondeada."
+    },
+    {
+      "id": "ig-20261212-llamas-04",
+      "layout": "foto",
+      "foto": "social/fotos/fresa-07-llama-puntiaguda-detalle.jpg",
+      "pos": "50% 30%",
+      "pagina": 4,
+      "total": 5,
+      "tema": "Fresa de demostración",
+      "titulo": "Llama puntiaguda",
+      "texto": "Ancha abajo y cada vez más fina hasta la punta."
+    },
+    {
+      "id": "ig-20261212-llamas-05",
+      "layout": "carrusel",
+      "pagina": 5,
+      "total": 5,
+      "titulo": "Las tres, en tu kit",
+      "texto": "Modelos de demostración de 14 a 16 cm, unas cinco veces el tamaño real. Las eliges al montar tu kit.",
+      "accion": "Enlace en la bio"
+    },
+    {
+      "id": "ig-20261208-set-escritorio",
+      "layout": "foto",
+      "foto": "social/fotos/acc-set.jpg",
+      "desde": 41,
+      "tema": "Nuevo en Nailmetry",
+      "titulo": "Set de escritorio",
+      "texto": "Bandeja, soporte para fresas, vaso y bote en una sola pieza. 35 €, o 40 € con el nombre de tu academia. ¿Otro color? Escríbenos.",
+      "plano": true
+    },
+    {
+      "id": "ig-20261209-soporte-fresas",
+      "layout": "foto",
+      "foto": "social/fotos/acc-soporte-fresas.jpg",
+      "desde": 36,
+      "tema": "Nuevo en Nailmetry",
+      "titulo": "Soporte para fresas",
+      "texto": "Doce huecos en tres filas, para fresas con vástago de 3/32″. 12 €. ¿Otro color? Escríbenos.",
+      "plano": true
+    },
+    {
+      "id": "ig-20261211-portapinceles",
+      "layout": "foto",
+      "foto": "social/fotos/acc-portapinceles.jpg",
+      "desde": 36,
+      "tema": "Nuevo en Nailmetry",
+      "titulo": "Portapinceles y limas",
+      "texto": "Dos compartimentos para tenerlos siempre de pie. Desde 15 €. ¿Otro color? Escríbenos.",
+      "plano": true
+    },
+    {
+      "id": "ig-20261213-portaalgodon",
+      "layout": "foto",
+      "foto": "social/fotos/acc-portaalgodon.jpg",
+      "desde": 36,
+      "tema": "Nuevo en Nailmetry",
+      "titulo": "Portaalgodón y bastoncillos",
+      "texto": "Algodón y bastoncillos, cada uno en su vaso. Desde 12 €. ¿Otro color? Escríbenos.",
+      "plano": true
     }
   ]
 }

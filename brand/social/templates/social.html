@@ -161,8 +161,9 @@ const LAYOUTS = {
     <img class="abs foot" src="${L}nailmetry-wordmark-color.svg" alt="">`,
   // opções: pos (enquadramento), alto (% da altura que a foto ocupa a partir do topo), arriba (texto no alto)
   //         desde (% do topo onde a foto começa; a foto aparece inteira e se funde no azul, texto no alto)
+  //         plano (com desde: foto de fundo já liso no azul, de insta-foto --plano; sem esmaecer as bordas)
   foto: p => `${p.desde
-      ? photo(p, `left:0;top:${p.desde}%;width:100%;height:${100 - p.desde}%;object-fit:contain;object-position:50% 100%;-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 98%);mask-image:radial-gradient(closest-side,#000 64%,transparent 98%)`)
+      ? photo(p, `left:0;top:${p.desde}%;width:100%;height:${100 - p.desde}%;object-fit:contain;object-position:50% 100%${p.plano ? '' : ';-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 98%);mask-image:radial-gradient(closest-side,#000 64%,transparent 98%)'}`)
       : photo(p, `left:0;top:0;width:100%;height:${p.alto || 100}%;object-position:${p.pos || '50% 40%'}`)}
     ${p.desde ? '' : `<div class="shade"${p.arriba ? ' style="top:0;bottom:auto;height:48%;transform:scaleY(-1)"' : p.alto ? ` style="height:${100 - p.alto + 22}%"` : ''}></div>`}
     <img class="abs iso" src="${L}nailmetry-isotipo-inverse.svg" alt="">

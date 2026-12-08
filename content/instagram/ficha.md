@@ -73,17 +73,17 @@ Guia completo (preparar, gravar, montar o Reel no próprio Instagram, mandar o m
 
 ## Banco de ideias (o plano de segunda tira daqui e risca o que usou)
 
-1. Reel: «Del diseño a la pieza», a impressora imprimindo uma fresa, em 4 tomadas.
+1. Reel: «Del diseño a la pieza», a impressora imprimindo uma fresa, em 4 tomadas. (usada em 03/12)
 2. Carrossel: «Almendra o squoval: cómo explicarlo», as duas unhas lado a lado.
-3. Reel: montar o kit no soporte, fresa por fresa (ASMR, sem fala).
-4. Foto: a cor de uma unha pintada, com as 12 cores disponíveis nos stories.
+3. Reel: montar o kit no soporte, fresa por fresa (ASMR, sem fala). (usada em 10/12)
+4. Foto: a cor de uma unha pintada, com as 15 cores disponíveis nos stories (11 pintadas + 4 com brilho de seda, ver respuestas.md).
 5. Carrossel: «Qué incluye el kit», uma peça por lâmina.
 6. Reel: gravação do nome de uma academia (com nome fictício claro, «Tu academia»).
 7. Carrossel: «3 formas de usar el dedo en clase» (validar com a manicure).
-8. Stories: enquete «¿Qué fresa te cuesta más explicar?»
+8. Stories: enquete «¿Qué fresa te cuesta más explicar?» (usada em 05/12)
 9. Reel: pintar uma unha da cor pedida, do branco ao final.
-10. Foto: uma fresa de perto, com a pergunta «¿Sabes cuál es?» (resposta nos stories).
+10. Foto: uma fresa de perto, com a pergunta «¿Sabes cuál es?» (resposta nos stories). (usada em 08/12)
 11. Carrossel: «Cómo pedir tu kit», os 4 passos do configurador com capturas do site.
 12. Reel: embalar um pedido (quando houver o primeiro).
-13. Carrossel: «Llama, llama fina, llama puntiaguda: las diferencias».
-14. Stories: caixa de pergunta «Pregúntanos lo que quieras sobre el kit».
+13. Carrossel: «Llama, llama fina, llama puntiaguda: las diferencias». (usada em 12/12)
+14. Stories: caixa de pergunta «Pregúntanos lo que quieras sobre el kit». (usada em 12/12)
