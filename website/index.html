@@ -38,6 +38,7 @@
     <nav aria-label="Principal">
       <a class="navlink" href="#kit">El kit</a>
       <a class="navlink" href="#fresas">Monta tu kit</a>
+      <a class="navlink" href="#accesorios">Accesorios</a>
       <a class="navlink" href="#nailmetry">Sobre Nailmetry</a>
       <a class="btn btn-sm btn-outline" href="https://wa.me/32493733912?text=Hola%2C%20me%20interesa%20el%20kit%20did%C3%A1ctico%20de%20Nailmetry.%20%C2%BFMe%20das%20m%C3%A1s%20informaci%C3%B3n%3F" data-wa>
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 19z"/></svg>
@@ -252,6 +253,7 @@
         <div><dt>Soporte</dt><dd data-resumen="soporte">6 huecos</dd></div>
         <div><dt>Uñas</dt><dd data-resumen="unas">Las cuatro en blanco</dd></div>
         <div><dt>Personalización</dt><dd data-resumen="perso">No</dd></div>
+        <div data-resumen-acc hidden><dt>Accesorios</dt><dd data-resumen="accesorios"></dd></div>
         <div data-precio hidden><dt>Total</dt><dd><strong data-resumen="total"></strong><span class="desglose" data-resumen="desglose"></span></dd></div>
       </dl>
       <div class="actions">
@@ -278,6 +280,84 @@
       <button class="btn btn-outline" value="cancelar">Cancelar</button>
     </form>
   </dialog>
+</section>
+
+<section class="accesorios theme-light" id="accesorios" aria-labelledby="acc-t">
+  <div class="wrap">
+    <div class="acc-head">
+      <h2 id="acc-t">Accesorios para tu mesa</h2>
+      <p>Para ordenar la mesa de trabajo: un set con bandeja y piezas sueltas para las fresas, los pinceles y el algodón, con estrías verticales y el contorno de la uña de nuestro logotipo. Impresos en 3D en PLA mate color hueso, con los detalles en azul.</p>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="acc-set">
+          <h3>Set de escritorio Nailmetry</h3>
+          <p>Una bandeja con forma de uña con el soporte para fresas, el vaso y el bote impresos con ella en una sola pieza. La tapa del bote va suelta. En las fotos lleva nuestro logotipo como ejemplo: en el tuyo va el nombre o el logotipo de tu academia, o la punta lisa si lo eliges sin logotipo.</p>
+          <p class="acc-medida">152 × 229 mm, 106 mm de alto</p>
+          <div class="acc-opciones" role="group" aria-label="Set de escritorio Nailmetry">
+            <button class="acc-opcion" type="button" aria-pressed="false" data-acc-set="set_sin_logo" data-nombre="Set de escritorio Nailmetry sin logotipo"><span class="acc-precio" data-precio-acc="set_sin_logo"></span><span class="acc-op-nom">Sin logotipo</span><span class="acc-op-det">La punta de la bandeja lisa, solo con el contorno azul</span></button>
+            <button class="acc-opcion" type="button" aria-pressed="false" data-acc-set="set_con_logo" data-nombre="Set de escritorio Nailmetry con el nombre o logotipo de mi academia"><span class="acc-precio" data-precio-acc="set_con_logo"></span><span class="acc-op-nom">Con el nombre o el logotipo de tu academia</span><span class="acc-op-det">En azul, en la punta de la bandeja, siempre que se pueda imprimir. Te lo confirmamos antes de prepararlo</span></button>
+          </div>
+          <p class="acc-nota" data-acc-logo="set" hidden>Envíanos el nombre o el logotipo por WhatsApp junto con el pedido; el logotipo, mejor en SVG o en PNG de alta resolución. Antes de prepararlo te confirmamos si se puede imprimir: tiene que ser de un color y sin trazos muy finos.</p>
+        </div>
+
+        <h3 class="acc-sueltas-t">Las piezas por separado</h3>
+        <ul class="acc-lista">
+          <li class="acc-item">
+            <img class="mini" src="/assets/img/accesorios/mini-soporte-fresas-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            <div class="acc-txt">
+              <h4>Soporte para fresas</h4>
+              <p>Doce huecos en tres filas para fresas con vástago de 3/32″. Una línea azul separa las filas: una fila para cada tipo de fresa.</p>
+              <p class="acc-medida">56 × 87 mm, 22 mm de alto</p>
+            </div>
+            <button class="acc-sel" type="button" aria-pressed="false" data-acc="soporte_fresas" data-nombre="Soporte para fresas"><span class="acc-precio" data-precio-acc="soporte_fresas"></span><span class="acc-accion">Añadir</span><span class="sr-only"> el soporte para fresas</span></button>
+          </li>
+          <li class="acc-item">
+            <img class="mini" src="/assets/img/accesorios/mini-portapinceles-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            <div class="acc-txt">
+              <h4>Portapinceles y limas</h4>
+              <p>Un bote ovalado con dos compartimentos para tener de pie los pinceles y las limas. El cuello azul lleva nuestro logotipo en relieve.</p>
+              <p class="acc-medida">158 × 89 mm, 105 mm de alto</p>
+            </div>
+            <button class="acc-sel" type="button" aria-pressed="false" data-acc="portapinceles" data-nombre="Portapinceles y limas"><span class="acc-precio" data-precio-acc="portapinceles"></span><span class="acc-accion">Añadir</span><span class="sr-only"> el portapinceles</span></button>
+            <label class="check acc-perso" hidden><input type="checkbox" data-acc-perso="portapinceles"><span>Con el nombre o el logotipo de tu academia en el cuello<span data-precio-perso></span></span></label>
+          </li>
+          <li class="acc-item">
+            <img class="mini" src="/assets/img/accesorios/mini-portaalgodon-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            <div class="acc-txt">
+              <h4>Portaalgodón y bastoncillos</h4>
+              <p>Dos vasos unidos: en uno, los discos de algodón de hasta 57 mm, que se cogen por una abertura delante; en el otro, los bastoncillos de pie. El cuello azul lleva nuestro logotipo en relieve.</p>
+              <p class="acc-medida">112 × 67 mm, 84 mm de alto</p>
+            </div>
+            <button class="acc-sel" type="button" aria-pressed="false" data-acc="portaalgodon" data-nombre="Portaalgodón y bastoncillos"><span class="acc-precio" data-precio-acc="portaalgodon"></span><span class="acc-accion">Añadir</span><span class="sr-only"> el portaalgodón</span></button>
+            <label class="check acc-perso" hidden><input type="checkbox" data-acc-perso="portaalgodon"><span>Con el nombre o el logotipo de tu academia en el cuello<span data-precio-perso></span></span></label>
+          </li>
+        </ul>
+        <p class="acc-nota" data-acc-logo="piezas" hidden>Envíanos el logotipo o el nombre por WhatsApp junto con el pedido; el logotipo, mejor en SVG o en PNG de alta resolución. Antes de prepararlo te confirmamos si se puede imprimir: tiene que ser de un color y sin trazos muy finos. En las fotos, las piezas llevan nuestro logotipo como ejemplo.</p>
+        <p class="acc-nota">La bandeja, el vaso y el bote solo se venden juntos, en el set. Las medidas son las del modelo 3D: la pieza impresa puede variar unas décimas de milímetro.</p>
+      </div>
+
+      <figure class="acc-foto">
+        <img src="/assets/img/accesorios/set-1200.webp" srcset="/assets/img/accesorios/set-600.webp 600w, /assets/img/accesorios/set-1200.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Set de escritorio Nailmetry en color hueso con detalles azules: la bandeja con forma de uña y, encima, el bote para algodón con la tapa puesta, el vaso alto para pinceles y el soporte con doce huecos para fresas. En la punta, el logotipo de Nailmetry como ejemplo">
+      </figure>
+    </div>
+
+    <p class="acc-colores"><strong>En otros colores.</strong> Si prefieres otros colores, escríbenoslo con tu pedido: vemos si se pueden hacer, al mismo precio, y antes de imprimir te enviamos una imagen de cómo quedarán.</p>
+
+    <div class="acc-pedido" aria-live="polite">
+      <h3 class="acc-pedido-t">Tu pedido de accesorios</h3>
+      <p class="acc-resumen" data-acc-resumen>Todavía no has elegido nada. Añade el set o alguna pieza y aquí verás el total.</p>
+      <div class="actions" data-acc-acciones hidden>
+        <a class="btn btn-primary" id="acc-enviar" href="https://wa.me/32493733912" data-wa>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 19z"/></svg>
+          Pedir solo los accesorios por WhatsApp
+        </a>
+        <a class="btn btn-outline" href="#resumen">Pedirlos junto con el kit</a>
+      </div>
+      <p class="note" data-acc-acciones hidden>Si también montas un kit, los accesorios ya aparecen en su resumen y en el mismo mensaje.</p>
+    </div>
+  </div>
 </section>
 
 <section class="uses" aria-labelledby="uses-t">
@@ -346,6 +426,7 @@
   </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/accesorios.js" defer></script>
 <script src="/assets/js/kit.js" defer></script>
 </body>
 </html>

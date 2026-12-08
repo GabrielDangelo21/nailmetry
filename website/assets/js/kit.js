@@ -201,18 +201,25 @@
       ? (nombrePerso ? `Sí, con «${nombrePerso}»` : 'Sí (falta el nombre)')
       : 'No';
 
+    // acessórios (seção «Accesorios», accesorios.js): entram no resumo, no total e na mensagem
+    const acc = window.nmAccesorios || { lista: [], total: null, texto: '' };
+    $('[data-resumen-acc]').hidden = !acc.lista.length;
+    $('[data-resumen="accesorios"]').textContent = acc.texto;
+
     // preço: kit + extras; só quando todos os valores necessários existem
     const p = precios;
     const fx = Math.max(0, n - BASE), ux = Math.max(0, nu - UNAS_KIT);
     const partes = [];          // [texto, valor] para o detalhe do total
     let total = null;
     if (p.kit != null && (!fx || p.fresa_extra != null) && (!ux || p.una_extra != null)
-      && (!coloreadas.length || p.colores_unas != null) && (!perso.checked || p.personalizacion != null)) {
+      && (!coloreadas.length || p.colores_unas != null) && (!perso.checked || p.personalizacion != null)
+      && (!acc.lista.length || acc.total != null)) {
       partes.push(['kit básico', p.kit]);
       if (coloreadas.length) partes.push(['uñas de color', p.colores_unas]);
       if (perso.checked) partes.push(['personalización', p.personalizacion]);
       if (fx) partes.push([`${fx} ${fx === 1 ? 'fresa' : 'fresas'} de más`, fx * p.fresa_extra]);
       if (ux) partes.push([`${ux} ${ux === 1 ? 'uña' : 'uñas'} de más`, ux * p.una_extra]);
+      if (acc.lista.length) partes.push(['accesorios', acc.total]);
       total = partes.reduce((s, [, v]) => s + v, 0);
     }
     $('[data-precio]').hidden = total == null;
@@ -233,6 +240,8 @@
       perso.checked
         ? `Personalización: sí, con el nombre «${nombrePerso || '(te lo digo por aquí)'}». Si quiero el logotipo en el soporte, te lo envío por aquí.`
         : 'Personalización: no',
+      ...(acc.lista.length ? [`Accesorios: ${acc.texto}`] : []),
+      ...(acc.conLogo ? ['Para los accesorios te envío el logotipo o el nombre de mi academia por aquí.'] : []),
       ...(total != null ? [`Total indicado en la web: ${eur(total)} (${partes.map(([t, v]) => `${t} ${eur(v)}`).join(' + ')})`] : []),
       total != null ? '¿Me confirmas el envío y el plazo de entrega? Pagaré con PayPal.' : '¿Me dices el precio y el plazo de entrega? Pagaré con PayPal.',
     ];
@@ -247,5 +256,6 @@
     if (v != null) el.textContent = el.dataset.plantilla.replace('{p}', eur(v));
   });
 
+  document.addEventListener('nm:accesorios', () => actualizar());
   actualizar();
 })();

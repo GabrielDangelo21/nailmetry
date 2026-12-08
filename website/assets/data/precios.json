@@ -5,5 +5,14 @@
   "una_extra": 5,
   "colores_unas": 10,
   "personalizacion": 15,
-  "max_fresas": 9
+  "max_fresas": 9,
+  "accesorios": {
+    "_nota": "Línea Estudio Nailmetry (sección Accesorios), precios finales sin IVA según docs/estudio-nailmetry-para-o-site.md (07/12/2026). Set = bandeja con soporte para fresas, vaso y bote impresos en una sola pieza (tapa suelta), sin logotipo o con el de la academia; el vaso, el bote y la bandeja no se venden sueltos. Piezas sueltas: soporte para fresas, portapinceles y portaalgodón. personalizacion_pieza = nombre o logotipo de la academia en el cuello del portapinceles o del portaalgodón, por pieza.",
+    "soporte_fresas": 12,
+    "portapinceles": 15,
+    "portaalgodon": 12,
+    "personalizacion_pieza": 3,
+    "set_sin_logo": 35,
+    "set_con_logo": 40
+  }
 }

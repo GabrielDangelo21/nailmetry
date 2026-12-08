@@ -316,3 +316,70 @@ a { color: inherit; }
 .grabado img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .grabado figcaption { margin-top: 10px; font-size: var(--text-small); color: var(--fg-2); max-width: 32em; }
 @media (max-width: 899px) { .grabado { max-width: 200px; margin-top: 24px; } }
+/* ---------- accesorios (claro, como «El kit»: as peças são cor de osso) ---------- */
+.accesorios { padding: clamp(64px, 9vw, 128px) 0; }
+.acc-head { margin-bottom: clamp(40px, 5vw, 64px); }
+.acc-head p { margin-top: var(--space-4); max-width: 36em; }
+.acc-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.acc-item { display: grid; grid-template-columns: 72px 1fr auto; column-gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.acc-item .mini { width: 72px; height: 72px; border-radius: var(--radius-md); }
+.acc-txt h3 { font-size: clamp(19px, 1rem + .5vw, 22px); line-height: 1.25; }
+.acc-txt p { margin-top: 4px; font-size: 16px; max-width: 32em; }
+.acc-txt .acc-medida { color: var(--fg-2); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.acc-sel { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 96px; min-height: 64px; padding: 8px 14px; border: 1.5px solid var(--btn-line); border-radius: var(--radius-sm); text-align: center; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.acc-sel:hover { background: var(--hover-wash); }
+.acc-sel:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.acc-precio { font: 600 18px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.acc-accion { font-size: 14px; font-weight: 600; }
+.acc-sel[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+@media (max-width: 520px) {
+  .acc-item { grid-template-columns: 60px 1fr; row-gap: 14px; column-gap: 16px; align-items: start; }
+  .acc-item .mini { width: 60px; height: 60px; }
+  .acc-sel { grid-column: 1 / -1; grid-auto-flow: column; justify-content: space-between; min-height: var(--button-height); width: 100%; }
+}
+.acc-set { padding: var(--space-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.acc-set h3 { font-size: clamp(21px, 1rem + .7vw, 26px); }
+.acc-set > p { margin-top: 6px; font-size: 16px; max-width: 34em; }
+.acc-set .acc-medida { color: var(--fg-2); font-size: var(--text-small); }
+.acc-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: var(--space-6); }
+@media (max-width: 520px) { .acc-opciones { grid-template-columns: 1fr; } }
+.acc-opcion { all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: start; gap: 4px; min-height: var(--target-min); padding: 14px 16px; border: 1.5px solid var(--btn-line); border-radius: var(--radius-md); transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.acc-opcion:hover { background: var(--hover-wash); }
+.acc-opcion:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.acc-opcion .acc-precio { font-size: 22px; }
+.acc-op-nom { font-weight: 600; }
+.acc-op-det { font-size: 14px; color: var(--fg-2); line-height: 1.4; }
+.acc-opcion[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.acc-opcion[aria-pressed="true"] .acc-op-det { color: inherit; opacity: .85; }
+.acc-sueltas-t { margin: clamp(40px, 5vw, 56px) 0 var(--space-4); font-size: clamp(19px, 1rem + .5vw, 22px); }
+.acc-txt h4 { margin: 0; font: 600 clamp(18px, 1rem + .3vw, 20px)/1.25 var(--font-display); text-wrap: pretty; }
+.acc-foto figcaption { margin-top: 10px; font-size: var(--text-small); color: var(--fg-2); max-width: 36em; }
+.acc-nota { margin-top: var(--space-4); font-size: var(--text-small); color: var(--fg-2); max-width: 36em; }
+.acc-foto { margin: 0; }
+.acc-foto img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
+@media (min-width: 900px) { .acc-foto { position: sticky; top: 96px; } }
+.acc-pedido { margin-top: clamp(40px, 5vw, 64px); padding-top: var(--space-8); border-top: 1px solid var(--line-strong); max-width: 760px; }
+.acc-resumen { font-weight: 600; font-size: clamp(17px, 1rem + .2vw, 19px); }
+.acc-pedido .actions { margin-top: var(--space-6); }
+.accesorios + .uses { border-top: 0; }
+.acc-txt h3, .acc-set h3 { text-wrap: pretty; }
+@media (max-width: 899px) { .accesorios .acc-foto { order: -1; } .accesorios .split { display: flex; flex-direction: column; } }
+/* peças avulsas com foto própria (07/12): miniatura maior */
+.acc-item { grid-template-columns: 112px 1fr auto; }
+.acc-item .mini { width: 112px; height: 112px; }
+@media (max-width: 520px) { .acc-item { grid-template-columns: 88px 1fr; } .acc-item .mini { width: 88px; height: 88px; } }
+/* ajustes da auditoria (07/12, seção Accesorios) */
+.navlink { white-space: nowrap; }
+@media (max-width: 959px) { .navlink { display: none; } }
+.accesorios .acc-nota { color: var(--fg); }
+.acc-set h3, .acc-sueltas-t { font-size: var(--text-h3); }
+.acc-pedido { max-width: none; }
+/* peças avulsas com nome ou logotipo da academia (+3 €), 08/12 */
+.acc-item .acc-perso { grid-column: 2 / -1; margin-top: 10px; font-weight: 500; font-size: 15px; line-height: 1.35; }
+@media (max-width: 520px) { .acc-item .acc-perso { grid-column: 1 / -1; margin-top: 0; } }
+/* outras cores sob consulta (08/12): em destaque, antes do pedido */
+.acc-colores { margin-top: clamp(32px, 4vw, 48px); padding: var(--space-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); max-width: 760px; }
+.acc-colores strong { font-family: var(--font-display); font-weight: 600; }
+/* pedido de acessórios: título e estado vazio (08/12) */
+.acc-pedido-t { font-size: var(--text-h3); margin-bottom: var(--space-3); }
+.acc-resumen.vacio { font-weight: 400; color: var(--fg); }

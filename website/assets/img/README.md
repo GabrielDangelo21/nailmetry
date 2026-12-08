@@ -21,3 +21,9 @@ node brand/scripts/build-consulta-fresas.mjs  # imagem para validar os nomes (br
 
 Fotos HEIC do iPhone saem em 3024 × 4032; as baixadas do iCloud vêm em 1536 × 2048 e também servem,
 porque os scripts usam a largura real de cada foto e a escala das fresas vem do comprimento do STL.
+
+## Accesorios (linha Estudio Nailmetry)
+
+`node brand/scripts/build-accesorios.mjs` gera `accesorios/set-*.webp` (foto da seção) e `accesorios/mini-*.webp` (miniaturas das fotos de cada peça, recorte automático). Recortes em
+`brand/photos/fotos.json` → `accesorios`. O fundo quase preto vai para o azul da marca com um tratamento próprio
+(o `grade()` das fresas deixava manchas nestas fotos). Miniaturas atuais: `mini-soporte-fresas`, `mini-portapinceles`, `mini-portaalgodon`.

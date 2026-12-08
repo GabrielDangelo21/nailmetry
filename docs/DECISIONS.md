@@ -225,3 +225,16 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - No DM Atelier: Or rose, Bleu bébé, Champagne, Rose, também na lista `COULEURS` do checkout (senão o pagamento recusa a cor).
 - Os 3MF de venda das unhas não mudaram (escolha do dono).
 - Unha almendra (06/12/2026): tirado o resto de 2 px do tronquinho na linha 552 da imagem; a mesma imagem vai para a Amande do DM Atelier, que ainda tinha o tronquinho. Publicado no commit 2362c3a.
+
+## Linha Estudio Nailmetry no site: seção «Accesorios» (publicada em 08/12/2026, aprovada pelo dono)
+
+- Pedido do dono: publicar a linha de acessórios para a mesa, conforme `docs/estudio-nailmetry-para-o-site.md` (versão final de 07/12). Escolhas do dono nesta sessão: seção na própria página com link «Accesorios» no menu (entre «Monta tu kit» e «Sobre Nailmetry») e os nomes sugeridos.
+- O que se vende (preços finais, sem IVA; atualizado em 08/12 pelo briefing de 07/12): Set de escritorio Nailmetry (bandeja com porta-fresas, copo e pote impressos numa peça só, tampa solta) sem logotipo 35 € ou com o logotipo da academia 40 € (ou o nome). Avulsos: Soporte para fresas 12 €, Portapinceles y limas 15 € e Portaalgodón y bastoncillos 12 € (nomes aprovados pelo dono em 08/12). Portapinceles e portaalgodón com o nome ou logotipo da academia na gola: +3 € cada (casinha em cada peça, aparece ao adicionar). Copo, pote e bandeja só dentro do set. Bandeja de ferramentas, suporte do torno e paleta de tips ficam fora até haver foto.
+- Seção clara (como «El kit»), depois do configurador: primeiro o set com as duas opções, depois «Las piezas por separado». A foto mostra o logo da Nailmetry e a legenda diz que é só exemplo.
+- Com logotipo: aviso para mandar o logo por WhatsApp (SVG ou PNG em alta resolução) e que a equipe confirma antes se dá para imprimir (uma cor, sem traços muito finos). O que acontece se não der continua pendente no briefing.
+- Pedido: botão próprio «Pedir solo los accesorios por WhatsApp»; se a cliente também monta um kit, os acessórios entram no resumo do passo 4, no total e na mesma mensagem (`accesorios.js` → `window.nmAccesorios` e evento `nm:accesorios`, lidos pelo `kit.js`).
+- Preços em `website/assets/data/precios.json` → `accesorios`. Fotos: `node brand/scripts/build-accesorios.mjs` (lista em `brand/photos/fotos.json` → `accesorios`; miniaturas das fotos de cada peça sozinha: porta-fresas IMG_6307, portapinceles IMG_6321 e portaalgodón IMG_6322, estas duas nas pastas Photo de cada peça em Arquivos para imprimir/Estudio Nailmetry; recorte automático centrado na peça; o tratamento do fundo protege o azul das golas).
+- Fotos do set e das miniaturas com as linhas de camada da impressão suavizadas (pedido do dono; leve, só nas superfícies lisas; canelado, frisos e logo intactos).
+- Set com nome ou logotipo da academia: «siempre que se pueda imprimir», com confirmação antes de preparar (pedido do dono, 08/12).
+- Cores (decisão do dono, 07/12): outras cores sob consulta pelo WhatsApp, ao mesmo preço, com prévia (imagem) enviada antes de imprimir; em quadro de destaque logo antes do pedido (08/12). Combinações fixas no site ficam para quando os pedidos mostrarem as preferidas.
+- Não dito no site: fresas firmes nos furos, prazo, peso, limpeza.
