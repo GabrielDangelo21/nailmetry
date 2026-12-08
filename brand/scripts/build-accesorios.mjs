@@ -63,10 +63,15 @@ async function suavizar(buf, { raio = 9, limite = 16 } = {}) {
 // recorte em frações da foto: [x, y, largura] (a altura sai da proporção)
 async function corte(foto, [fx, fy, fw], ratio, larguras, base, opts = {}) {
   const file = src(foto); const m = await sharp(file).metadata();
-  const w = Math.round(fw * m.width), h = Math.round(w * ratio);
+  // opts.origem: proporção do recorte na foto (ex.: 1.25 = 4:5); o resto do quadrado é completado com o fundo
+  const w = Math.round(fw * m.width), h = Math.round(w * (opts.origem || ratio));
   const left = Math.max(0, Math.min(m.width - w, Math.round(fx * m.width)));
   const top = Math.max(0, Math.min(m.height - h, Math.round(fy * m.height)));
   let crop = await sharp(file).extract({ left, top, width: w, height: h }).png().toBuffer();
+  if (opts.origem && opts.origem !== ratio) {
+    const bgv = Math.round(await fundo(file)), lado = Math.max(w, h);
+    crop = await sharp(crop).resize(lado, Math.round(lado * ratio), { fit: 'contain', background: { r: bgv, g: bgv, b: bgv } }).png().toBuffer();
+  }
   if (opts.suavizar) crop = await suavizar(crop, opts.suavizar === true ? {} : opts.suavizar);
   const png = await (await grade(crop, await fundo(file))).png().toBuffer();
   for (const lw of larguras) await sharp(png).resize({ width: lw }).webp({ quality: 82, smartSubsample: true }).toFile(path.join(OUT, `${base}-${lw}.webp`));

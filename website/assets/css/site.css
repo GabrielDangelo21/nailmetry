@@ -383,3 +383,8 @@ a { color: inherit; }
 /* pedido de acessórios: título e estado vazio (08/12) */
 .acc-pedido-t { font-size: var(--text-h3); margin-bottom: var(--space-3); }
 .acc-resumen.vacio { font-weight: 400; color: var(--fg); }
+/* uma lista só (08/12): o set é um produto como os outros, sem cartão próprio */
+.acc-txt h3 { margin: 0; font: 600 clamp(18px, 1rem + .3vw, 20px)/1.25 var(--font-display); text-wrap: pretty; }
+.acc-item-set .acc-opciones { grid-column: 2 / -1; margin-top: var(--space-4); }
+.acc-item-set .acc-nota-item { grid-column: 2 / -1; }
+@media (max-width: 520px) { .acc-item-set .acc-opciones, .acc-item-set .acc-nota-item { grid-column: 1 / -1; margin-top: 0; } }

@@ -142,6 +142,18 @@
     ],
     "miniaturas": [
       {
+        "id": "set",
+        "foto": "IMG_6301",
+        "suavizar": true,
+        "corte": [
+          0,
+          0.03,
+          1
+        ],
+        "origem": 1.25,
+        "_nota": "recorte 4:5 com o set inteiro, completado em quadrado com o fundo"
+      },
+      {
         "id": "soporte-fresas",
         "foto": "IMG_6307",
         "folga": 1.55,
