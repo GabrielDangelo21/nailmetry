@@ -66,26 +66,30 @@
   const cargar = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
   const listo = img => img.complete && img.naturalWidth ? Promise.resolve() : new Promise(ok => img.addEventListener('load', ok, { once: true }));
 
+  // lê a foto e a máscara; devolve false se, enquanto carregava, a foto mudou (outra peça ou outro tamanho):
+  // nesse caso quem pinta é a chamada da foto nova (evento load), e esta não mexe em nada
+  const atual = f => f.img.currentSrc || f.img.src;
   async function preparar(f) {
     await listo(f.img);
-    const src = f.img.currentSrc || f.img.src;
-    if (f.base && f.src === src) return;
+    const src = atual(f), id = f.id;
+    if (f.base && f.src === src && f.baseId === id) return true;
     // tamanho real do arquivo (com srcset, naturalWidth vem dividido pela densidade da tela)
-    const foto = await cargar(src), w = foto.naturalWidth, h = foto.naturalHeight;
+    const [foto, m] = await Promise.all([cargar(src), cargar(`/assets/img/accesorios/${id}-mascara.webp`)]);
+    if (atual(f) !== src || f.id !== id) return false;
+    const w = foto.naturalWidth, h = foto.naturalHeight;
     const ctx = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
     ctx.drawImage(foto, 0, 0, w, h);
-    f.base = ctx.getImageData(0, 0, w, h);
-    const m = await cargar(`/assets/img/accesorios/${f.id}-mascara.webp`);
+    const base = ctx.getImageData(0, 0, w, h);
     ctx.clearRect(0, 0, w, h); ctx.drawImage(m, 0, 0, w, h);
-    f.mask = ctx.getImageData(0, 0, w, h).data;
-    f.canvas.width = w; f.canvas.height = h; f.src = src;
+    f.base = base; f.mask = ctx.getImageData(0, 0, w, h).data; f.src = src; f.baseId = id;
+    return true;
   }
   // sombra: abaixo da mediana escurece; acima, clareia pouco, proporcional à cor (num corpo escuro, branco demais vira contorno)
   function tinta(t, s, x) {
     return s <= 1 ? t[x] * s : t[x] + (255 - t[x]) * Math.min(1, (s - 1) * 0.9) * (0.25 + 0.75 * lum(...t) / 255);
   }
   function pintar(f) {
-    const ref = refs[f.id]; if (!ref) return;
+    const ref = refs[f.baseId]; if (!ref) return;
     const c = sel.cuerpo === DEF.cuerpo ? null : rgb(COR[sel.cuerpo].tono);   // null = deixa a parte como na foto
     const d = sel.detalle === DEF.detalle ? null : rgb(COR[sel.detalle].tono);
     const src = f.base.data, m = f.mask, out = new ImageData(f.base.width, f.base.height), o = out.data;
@@ -98,6 +102,9 @@
       }
       o[i + 3] = 255;
     }
+    // o tamanho do canvas só muda aqui, junto com a pintura (mudar o tamanho apaga o canvas)
+    if (f.canvas.width !== out.width) f.canvas.width = out.width;
+    if (f.canvas.height !== out.height) f.canvas.height = out.height;
     f.canvas.getContext('2d').putImageData(out, 0, 0);
   }
 
@@ -107,8 +114,8 @@
   let vez = 0;
   async function repintarUna(f, minha) {
     if (original()) { f.canvas.hidden = true; return; }
-    try { await preparar(f); } catch { return; }            // sem máscara: fica a foto original
-    if (minha !== vez || original()) return;                // outra escolha chegou no meio
+    let ok; try { ok = await preparar(f); } catch { return; }   // sem máscara: fica a foto original
+    if (!ok || minha !== vez || original()) return;           // a foto ou a escolha mudou no meio
     pintar(f); f.canvas.hidden = false;
   }
   function repintar() { const minha = ++vez; fotos.forEach(f => repintarUna(f, minha)); }
