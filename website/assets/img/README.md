@@ -27,3 +27,4 @@ porque os scripts usam a largura real de cada foto e a escala das fresas vem do 
 `node brand/scripts/build-accesorios.mjs` gera `accesorios/set-*.webp` (foto da seção) e `accesorios/mini-*.webp` (miniaturas das fotos de cada peça, recorte automático). Recortes em
 `brand/photos/fotos.json` → `accesorios`. O fundo quase preto vai para o azul da marca com um tratamento próprio
 (o `grade()` das fresas deixava manchas nestas fotos). Miniaturas atuais: `mini-soporte-fresas`, `mini-portapinceles`, `mini-portaalgodon`.
+Máscaras do seletor de cores: `accesorios/<id>-mascara.webp` (vermelho = corpo, verde = detalhes), geradas pelo mesmo script.

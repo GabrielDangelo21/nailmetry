@@ -1,0 +1,26 @@
+{
+  "_nota": "Colores de los accesorios (Estudio Nailmetry): Bambu PLA Matte en stock, decididos por el dueño el 09/12/2026. hex = color oficial de Bambu (la bolita); tono = color medido en las fotos de Bambu, usado para pintar la foto (ya incluye luz y sombra). Para quitar un color sin stock, se borra su línea. defecto = colores de la marca y de las fotos. combinaciones = atajos de un toque.",
+  "colores": [
+    { "id": "blanco-marfil", "nombre": "Blanco Marfil", "codigo": "11100", "hex": "#FFFFFF", "tono": "#EEEDEA" },
+    { "id": "blanco-hueso", "nombre": "Blanco Hueso", "codigo": "11103", "hex": "#CBC6B8", "tono": "#E0DCD1" },
+    { "id": "amarillo-limon", "nombre": "Amarillo Limón", "codigo": "11400", "hex": "#F7D959", "tono": "#ECC462" },
+    { "id": "rojo-escarlata", "nombre": "Rojo Escarlata", "codigo": "11200", "hex": "#DE4343", "tono": "#BA3B39" },
+    { "id": "verde-manzana", "nombre": "Verde Manzana", "codigo": "11502", "hex": "#C2E189", "tono": "#CBE18B" },
+    { "id": "verde-hierba", "nombre": "Verde Hierba", "codigo": "11500", "hex": "#61C680", "tono": "#49A768" },
+    { "id": "verde-oscuro", "nombre": "Verde Oscuro", "codigo": "11501", "hex": "#68724D", "tono": "#4A5637" },
+    { "id": "azul-hielo", "nombre": "Azul Hielo", "codigo": "11601", "hex": "#A3D8E1", "tono": "#9BDAE8" },
+    { "id": "azul-cielo", "nombre": "Azul Cielo", "codigo": "11603", "hex": "#56B7E6", "tono": "#82C7E7" },
+    { "id": "azul-marino", "nombre": "Azul Marino", "codigo": "11600", "hex": "#0078BF", "tono": "#1E6298" },
+    { "id": "azul-oscuro", "nombre": "Azul Oscuro", "codigo": "11602", "hex": "#042F56", "tono": "#293855" },
+    { "id": "bronceado-desierto", "nombre": "Bronceado Desierto", "codigo": "11401", "hex": "#E8DBB7", "tono": "#D2C49A" },
+    { "id": "terracota", "nombre": "Terracota", "codigo": "11203", "hex": "#B15533", "tono": "#B06343" },
+    { "id": "marron-oscuro", "nombre": "Marrón Oscuro", "codigo": "11801", "hex": "#7D6556", "tono": "#604F47" },
+    { "id": "carbon", "nombre": "Carbón", "codigo": "11101", "hex": "#000000", "tono": "#1F1F22" }
+  ],
+  "defecto": { "cuerpo": "blanco-hueso", "detalle": "azul-oscuro" },
+  "combinaciones": [
+    { "nombre": "Arena", "cuerpo": "bronceado-desierto", "detalle": "marron-oscuro" },
+    { "nombre": "Hielo", "cuerpo": "azul-hielo", "detalle": "azul-marino" },
+    { "nombre": "Manzana", "cuerpo": "verde-manzana", "detalle": "verde-oscuro" }
+  ]
+}

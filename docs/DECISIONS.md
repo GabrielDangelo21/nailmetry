@@ -239,3 +239,11 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Set com nome ou logotipo da academia: «siempre que se pueda imprimir», com confirmação antes de preparar (pedido do dono, 08/12).
 - Cores (decisão do dono, 07/12): outras cores sob consulta pelo WhatsApp, ao mesmo preço, com prévia (imagem) enviada antes de imprimir; em quadro de destaque logo antes do pedido (08/12). Combinações fixas no site ficam para quando os pedidos mostrarem as preferidas.
 - Não dito no site: fresas firmes nos furos, prazo, peso, limpeza.
+
+## Acessórios: seletor de cores (09/12/2026, prévia local; pedido do dono)
+
+- Cada acessório tem duas cores: a principal (corpo; hoje Blanco Hueso) e a dos detalhes (linhas, gola, logo, puxador; hoje Azul Oscuro). A cliente escolhe as duas entre as 15 cores de Bambu PLA Matte em estoque e vê as fotos da seção (a grande e as miniaturas) mudarem na hora. As cores valem para todas as peças do pedido; para cores diferentes por peça ou fora da lista, o quadro «¿Otro color?» manda escrever com o pedido.
+- Abre nas cores da marca (Blanco Hueso + Azul Oscuro, as das fotos). Atalhos de um toque escolhidos pelo dono: Arena (Bronceado Desierto + Marrón Oscuro), Hielo (Azul Hielo + Azul Marino), Manzana (Verde Manzana + Verde Oscuro). Mesmo preço para qualquer combinação. Aviso «el color en pantalla es aproximado».
+- Cores em `website/assets/data/colores-accesorios.json` (hex oficial da Bambu para a bolinha; «tono» medido nas fotos da Bambu para pintar; Bronceado clareado à mão, a foto da Bambu o escurecia). Para tirar uma cor sem estoque, apagar a linha.
+- Como pinta: `build-accesorios.mjs` gera, para cada foto, `<id>-mascara.webp` (vermelho = corpo, verde = detalhe) e `website/assets/data/accesorios-mascaras.json` (luminância mediana de cada parte). `accesorios-colores.js` pinta num canvas por cima da foto, mantendo luz e sombra; nas cores da marca o canvas some e fica a foto original. Pranchas de decisão em `docs/cores-acessorios/` (fora do Git).
+- As cores entram no resumo do pedido, na mensagem do WhatsApp dos acessórios e no resumo do kit.

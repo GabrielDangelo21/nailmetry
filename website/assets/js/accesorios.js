@@ -39,7 +39,11 @@
     ];
     const total = items.length && items.every(i => i.precio != null) ? items.reduce((s, i) => s + i.precio, 0) : null;
     const conLogo = set === 'set_con_logo' || items.some(i => i.conNombre);
-    return { lista: items.map(i => i.id), items, total, set, conLogo, texto: items.map(i => i.texto).join('; ') };
+    // cores escolhidas no seletor (accesorios-colores.js); valem para todas as peças do pedido
+    const col = window.nmColoresAcc;
+    const colores = col ? `${col.cuerpo} con detalles en ${col.detalle}` : '';
+    const texto = items.map(i => i.texto).join('; ') + (items.length && colores ? ` (colores: ${colores})` : '');
+    return { lista: items.map(i => i.id), items, total, set, conLogo, colores, texto };
   }
 
   function actualizar() {
@@ -64,6 +68,7 @@
     const lineas = [
       'Hola, quiero estos accesorios de Nailmetry:',
       ...e.items.map((it, i) => `${i + 1}. ${it.texto}${it.precio != null ? ` (${eur(it.precio)})` : ''}`),
+      ...(e.colores ? [`Colores: ${e.colores}.`] : []),
       ...(e.conLogo ? ['Te envío el logotipo o el nombre de mi academia por aquí.'] : []),
       ...(e.total != null ? [`Total indicado en la web: ${eur(e.total)}`] : []),
       e.total != null ? '¿Me confirmas el envío y el plazo de entrega? Pagaré con PayPal.' : '¿Me dices el precio y el plazo de entrega? Pagaré con PayPal.',
@@ -81,6 +86,7 @@
     actualizar();
   }));
   persos.forEach(c => c.addEventListener('change', actualizar));
+  document.addEventListener('nm:colores', actualizar);
   // o set é um só: escolher uma opção troca a outra; tocar de novo na escolhida tira o set
   opciones.forEach(b => b.addEventListener('click', () => {
     set = set === b.dataset.accSet ? null : b.dataset.accSet;

@@ -60,6 +60,33 @@ async function suavizar(buf, { raio = 9, limite = 16 } = {}) {
   }
   return sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } }).png().toBuffer();
 }
+// máscara para o seletor de cores do site: R = corpo (claro, não azul), G = detalhes (azul saturado).
+// Junto, a luminância mediana de cada parte na foto final (o site pinta mantendo a sombra relativa a ela).
+const MASCARAS = {};
+async function mascara(crop, bg, png, largura, base) {
+  const { data, info } = await sharp(crop).removeAlpha().blur(0.6).raw().toBuffer({ resolveWithObject: true });
+  const n = info.width * info.height, m = Buffer.alloc(n * 3);
+  for (let p = 0; p < n; p++) {
+    const r = data[p * 3], g = data[p * 3 + 1], b = data[p * 3 + 2], l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+    // azul = bem mais azul que vermelho, em proporção (pega também o azul escuro das linhas finas, pouco saturado)
+    const azul = Math.min(1, Math.max(0, (b - r - 6) / 10)) * Math.min(1, Math.max(0, ((b - r) / Math.max(b, 1) - 0.2) / 0.15));
+    const claro = Math.min(1, Math.max(0, (l - (bg + 30)) / 30));
+    m[p * 3] = Math.round(claro * (1 - azul) * 255); m[p * 3 + 1] = Math.round(azul * 255);
+  }
+  const mk = await sharp(m, { raw: { width: info.width, height: info.height, channels: 3 } }).resize({ width: largura }).png().toBuffer();
+  await sharp(mk).webp({ lossless: true }).toFile(path.join(OUT, `${base}-mascara.webp`));
+  // luminância de referência na foto final, do mesmo tamanho da máscara
+  const { data: f } = await sharp(png).resize({ width: largura }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data: mm } = await sharp(mk).raw().toBuffer({ resolveWithObject: true });
+  const cuerpo = [], detalle = [];
+  for (let p = 0, q = 0; p < f.length; p += 3, q += 3) {
+    const l = 0.2126 * f[p] + 0.7152 * f[p + 1] + 0.0722 * f[p + 2];
+    if (mm[q] > 230) cuerpo.push(l); else if (mm[q + 1] > 230) detalle.push(l);
+  }
+  const med = a => (a.sort((x, y) => x - y), Math.round(a[a.length >> 1] || 128));
+  MASCARAS[base] = { cuerpo: med(cuerpo), detalle: med(detalle) };
+}
 // recorte em frações da foto: [x, y, largura] (a altura sai da proporção)
 async function corte(foto, [fx, fy, fw], ratio, larguras, base, opts = {}) {
   const file = src(foto); const m = await sharp(file).metadata();
@@ -75,6 +102,7 @@ async function corte(foto, [fx, fy, fw], ratio, larguras, base, opts = {}) {
   if (opts.suavizar) crop = await suavizar(crop, opts.suavizar === true ? {} : opts.suavizar);
   const png = await (await grade(crop, await fundo(file))).png().toBuffer();
   for (const lw of larguras) await sharp(png).resize({ width: lw }).webp({ quality: 82, smartSubsample: true }).toFile(path.join(OUT, `${base}-${lw}.webp`));
+  await mascara(crop, await fundo(file), png, Math.max(...larguras), base);
   console.log(base, `${w}×${h}`);
 }
 
@@ -92,4 +120,5 @@ async function auto(foto, folga = 1.3) {
   return [((x0 + x1) / 2 * k - side / 2) / m.width, ((y0 + y1) / 2 * k - side / 2) / m.height, side / m.width];
 }
 for (const t of CFG.miniaturas) await corte(t.foto, t.corte || await auto(t.foto, t.folga), 1, [480], `mini-${t.id}`, t);
+fs.writeFileSync(path.join(ROOT, 'website/assets/data/accesorios-mascaras.json'), JSON.stringify({ _nota: 'Gerado por brand/scripts/build-accesorios.mjs: luminância mediana do corpo e dos detalhes em cada foto, para o seletor de cores.', ...MASCARAS }, null, 2) + '\n');
 console.log('ok');

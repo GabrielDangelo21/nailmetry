@@ -1,0 +1,23 @@
+{
+  "_nota": "Gerado por brand/scripts/build-accesorios.mjs: luminância mediana do corpo e dos detalhes em cada foto, para o seletor de cores.",
+  "set": {
+    "cuerpo": 159,
+    "detalle": 39
+  },
+  "mini-set": {
+    "cuerpo": 160,
+    "detalle": 36
+  },
+  "mini-soporte-fresas": {
+    "cuerpo": 182,
+    "detalle": 35
+  },
+  "mini-portapinceles": {
+    "cuerpo": 153,
+    "detalle": 33
+  },
+  "mini-portaalgodon": {
+    "cuerpo": 156,
+    "detalle": 34
+  }
+}

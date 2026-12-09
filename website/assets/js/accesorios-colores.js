@@ -1,0 +1,133 @@
+// Seletor de cores dos acessórios (Estudio Nailmetry): cor principal (corpo) e cor dos detalhes, entre as
+// cores de PLA Matte em estoque (/assets/data/colores-accesorios.json), com 3 combinações de um toque.
+// As fotos marcadas com data-pintar são pintadas na hora num <canvas> por cima delas, mantendo luz e sombra:
+// a máscara <id>-mascara.webp diz o que é corpo (vermelho) e o que é detalhe (verde), e
+// /assets/data/accesorios-mascaras.json traz a luminância mediana de cada parte em cada foto.
+// Com as cores da marca (as da foto), o canvas some e fica a foto original. A escolha vai para
+// window.nmColoresAcc e o evento «nm:colores» (lido pelo accesorios.js, que a põe no pedido).
+(async () => {
+  const sec = document.querySelector('#accesorios');
+  const box = sec && sec.querySelector('[data-acc-color]');
+  if (!box) return;
+  const [cfg, refs] = await Promise.all([
+    fetch('/assets/data/colores-accesorios.json').then(r => r.json()),
+    fetch('/assets/data/accesorios-mascaras.json').then(r => r.json()),
+  ]).catch(() => [null, null]);
+  if (!cfg || !refs) return;                       // sem dados, a seção fica como antes (fotos originais)
+
+  const COR = Object.fromEntries(cfg.colores.map(c => [c.id, c]));
+  const DEF = cfg.defecto;
+  const sel = { cuerpo: DEF.cuerpo, detalle: DEF.detalle };
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+  // ---------- bolinhas e combinações ----------
+  for (const parte of ['cuerpo', 'detalle']) {
+    const grupo = box.querySelector(`[data-acc-nuancier="${parte}"]`);
+    grupo.replaceChildren(...cfg.colores.map(c => {
+      const label = document.createElement('label'), input = document.createElement('input');
+      const dot = document.createElement('span'), sr = document.createElement('span');
+      label.title = c.nombre;
+      input.type = 'radio'; input.name = `acc-${parte}`; input.value = c.id; input.checked = c.id === sel[parte];
+      sr.className = 'sr-only'; sr.textContent = c.nombre;
+      label.style.setProperty('--c', c.hex);       // CSSOM: a CSP do site não aceita style="" no HTML
+      label.append(input, dot, sr);
+      input.addEventListener('change', () => { sel[parte] = c.id; actualizar(); });
+      return label;
+    }));
+  }
+  const combos = box.querySelector('[data-acc-combos]');
+  combos.replaceChildren(...cfg.combinaciones.map(k => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'acc-combo'; b.dataset.cuerpo = k.cuerpo; b.dataset.detalle = k.detalle;
+    const d1 = document.createElement('span'), d2 = document.createElement('span'), t = document.createElement('span'), sr = document.createElement('span');
+    d1.className = 'acc-combo-c'; d1.style.setProperty('--c', COR[k.cuerpo].hex);
+    d2.className = 'acc-combo-d'; d2.style.setProperty('--c', COR[k.detalle].hex);
+    t.textContent = k.nombre;
+    sr.className = 'sr-only'; sr.textContent = `: ${COR[k.cuerpo].nombre} con detalles ${COR[k.detalle].nombre}`;
+    b.append(d1, d2, t, sr);
+    b.addEventListener('click', () => { sel.cuerpo = k.cuerpo; sel.detalle = k.detalle; actualizar(); });
+    return b;
+  }));
+  box.hidden = false;
+
+  // ---------- pintura ----------
+  const fotos = [...sec.querySelectorAll('img[data-pintar]')].map(img => {
+    // a foto vai para dentro de um <span> com o canvas por cima; a classe de layout passa para o span
+    const wrap = document.createElement('span');
+    wrap.className = 'acc-pinta ' + (img.classList.contains('mini') ? 'mini' : '');
+    img.classList.remove('mini');
+    img.replaceWith(wrap); wrap.append(img);
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true'); canvas.hidden = true;
+    wrap.append(canvas);
+    return { img, canvas, id: img.dataset.pintar, base: null, mask: null, src: '' };
+  });
+  const cargar = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
+  const listo = img => img.complete && img.naturalWidth ? Promise.resolve() : new Promise(ok => img.addEventListener('load', ok, { once: true }));
+
+  async function preparar(f) {
+    await listo(f.img);
+    const src = f.img.currentSrc || f.img.src;
+    if (f.base && f.src === src) return;
+    // tamanho real do arquivo (com srcset, naturalWidth vem dividido pela densidade da tela)
+    const foto = await cargar(src), w = foto.naturalWidth, h = foto.naturalHeight;
+    const ctx = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(foto, 0, 0, w, h);
+    f.base = ctx.getImageData(0, 0, w, h);
+    const m = await cargar(`/assets/img/accesorios/${f.id}-mascara.webp`);
+    ctx.clearRect(0, 0, w, h); ctx.drawImage(m, 0, 0, w, h);
+    f.mask = ctx.getImageData(0, 0, w, h).data;
+    f.canvas.width = w; f.canvas.height = h; f.src = src;
+  }
+  // sombra: abaixo da mediana escurece; acima, clareia pouco, proporcional à cor (num corpo escuro, branco demais vira contorno)
+  function tinta(t, s, x) {
+    return s <= 1 ? t[x] * s : t[x] + (255 - t[x]) * Math.min(1, (s - 1) * 0.9) * (0.25 + 0.75 * lum(...t) / 255);
+  }
+  function pintar(f) {
+    const ref = refs[f.id]; if (!ref) return;
+    const c = sel.cuerpo === DEF.cuerpo ? null : rgb(COR[sel.cuerpo].tono);   // null = deixa a parte como na foto
+    const d = sel.detalle === DEF.detalle ? null : rgb(COR[sel.detalle].tono);
+    const src = f.base.data, m = f.mask, out = new ImageData(f.base.width, f.base.height), o = out.data;
+    for (let i = 0; i < src.length; i += 4) {
+      const mc = m[i] / 255, md = m[i + 1] / 255, l = lum(src[i], src[i + 1], src[i + 2]);
+      for (let x = 0; x < 3; x++) {
+        const orig = src[i + x];
+        const vc = c ? tinta(c, l / ref.cuerpo, x) : orig, vd = d ? tinta(d, l / ref.detalle, x) : orig;
+        o[i + x] = mc * vc + md * vd + (1 - mc - md) * orig;
+      }
+      o[i + 3] = 255;
+    }
+    f.canvas.getContext('2d').putImageData(out, 0, 0);
+  }
+
+  // cada foto é pintada sozinha: uma miniatura que ainda não carregou (loading=lazy) não segura as outras;
+  // quando ela carregar, o evento load pinta com a escolha do momento
+  const original = () => sel.cuerpo === DEF.cuerpo && sel.detalle === DEF.detalle;
+  let vez = 0;
+  async function repintarUna(f, minha) {
+    if (original()) { f.canvas.hidden = true; return; }
+    try { await preparar(f); } catch { return; }            // sem máscara: fica a foto original
+    if (minha !== vez || original()) return;                // outra escolha chegou no meio
+    pintar(f); f.canvas.hidden = false;
+  }
+  function repintar() { const minha = ++vez; fotos.forEach(f => repintarUna(f, minha)); }
+
+  function actualizar() {
+    for (const parte of ['cuerpo', 'detalle']) {
+      box.querySelector(`[data-acc-color-nombre="${parte}"]`).textContent = COR[sel[parte]].nombre;
+      box.querySelectorAll(`input[name="acc-${parte}"]`).forEach(i => { i.checked = i.value === sel[parte]; });
+    }
+    combos.querySelectorAll('.acc-combo').forEach(b => b.setAttribute('aria-pressed', b.dataset.cuerpo === sel.cuerpo && b.dataset.detalle === sel.detalle));
+    window.nmColoresAcc = {
+      cuerpo: COR[sel.cuerpo].nombre, detalle: COR[sel.detalle].nombre,
+      original: sel.cuerpo === DEF.cuerpo && sel.detalle === DEF.detalle,
+    };
+    document.dispatchEvent(new CustomEvent('nm:colores', { detail: window.nmColoresAcc }));
+    requestAnimationFrame(repintar);
+  }
+  // a foto grande troca de 600 para 1200 px quando a tela muda: refaz a pintura com a nova
+  // foto que carrega depois (lazy) ou troca de 600 para 1200 px quando a tela muda: pinta de novo
+  fotos.forEach(f => f.img.addEventListener('load', () => repintarUna(f, vez)));
+  actualizar();
+})();

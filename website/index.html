@@ -293,7 +293,7 @@
       <div>
         <ul class="acc-lista">
           <li class="acc-item acc-item-set">
-            <img class="mini" src="/assets/img/accesorios/mini-set-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            <img class="mini" data-pintar="mini-set" src="/assets/img/accesorios/mini-set-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
             <div class="acc-txt">
               <h3>Set de escritorio Nailmetry</h3>
               <p>Una bandeja con forma de uña con el soporte para fresas, el vaso y el bote impresos con ella en una sola pieza. La tapa del bote va suelta. En las fotos lleva nuestro logotipo como ejemplo: en el tuyo va el nombre o el logotipo de tu academia, o la punta lisa si lo eliges sin logotipo.</p>
@@ -306,7 +306,7 @@
             <p class="acc-nota acc-nota-item" data-acc-logo="set" hidden>Envíanos el nombre o el logotipo por WhatsApp junto con el pedido; el logotipo, mejor en SVG o en PNG de alta resolución. Antes de prepararlo te confirmamos si se puede imprimir: tiene que ser de un color y sin trazos muy finos.</p>
           </li>
           <li class="acc-item">
-            <img class="mini" src="/assets/img/accesorios/mini-portapinceles-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            <img class="mini" data-pintar="mini-portapinceles" src="/assets/img/accesorios/mini-portapinceles-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
             <div class="acc-txt">
               <h3>Portapinceles y limas</h3>
               <p>Un bote ovalado con dos compartimentos para tener de pie los pinceles y las limas. El cuello azul lleva nuestro logotipo en relieve.</p>
@@ -316,7 +316,7 @@
             <label class="check acc-perso" hidden><input type="checkbox" data-acc-perso="portapinceles"><span>Con el nombre o el logotipo de tu academia en el cuello<span data-precio-perso></span></span></label>
           </li>
           <li class="acc-item">
-            <img class="mini" src="/assets/img/accesorios/mini-portaalgodon-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            <img class="mini" data-pintar="mini-portaalgodon" src="/assets/img/accesorios/mini-portaalgodon-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
             <div class="acc-txt">
               <h3>Portaalgodón y bastoncillos</h3>
               <p>Dos vasos unidos: en uno, los discos de algodón de hasta 57&nbsp;mm, que se cogen por una abertura delante; en el otro, los bastoncillos de pie. El cuello azul lleva nuestro logotipo en relieve.</p>
@@ -326,7 +326,7 @@
             <label class="check acc-perso" hidden><input type="checkbox" data-acc-perso="portaalgodon"><span>Con el nombre o el logotipo de tu academia en el cuello<span data-precio-perso></span></span></label>
           </li>
           <li class="acc-item">
-            <img class="mini" src="/assets/img/accesorios/mini-soporte-fresas-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
+            <img class="mini" data-pintar="mini-soporte-fresas" src="/assets/img/accesorios/mini-soporte-fresas-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
             <div class="acc-txt">
               <h3>Soporte para fresas</h3>
               <p>El mismo soporte que lleva el set, para usarlo solo. Doce huecos en tres filas para fresas con vástago de 3/32″. Una línea azul separa las filas: una fila para cada tipo de fresa.</p>
@@ -339,12 +339,24 @@
         <p class="acc-nota">La bandeja, el vaso y el bote solo se venden juntos, en el set. Las medidas son las del modelo 3D: la pieza impresa puede variar unas décimas de milímetro.</p>
       </div>
 
-      <figure class="acc-foto">
-        <img src="/assets/img/accesorios/set-1200.webp" srcset="/assets/img/accesorios/set-600.webp 600w, /assets/img/accesorios/set-1200.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Set de escritorio Nailmetry en color hueso con detalles azules: la bandeja con forma de uña y, encima, el bote para algodón con la tapa puesta, el vaso alto para pinceles y el soporte con doce huecos para fresas. En la punta, el logotipo de Nailmetry como ejemplo">
-      </figure>
+      <div class="acc-lado">
+        <figure class="acc-foto">
+          <img data-pintar="set" src="/assets/img/accesorios/set-1200.webp" srcset="/assets/img/accesorios/set-600.webp 600w, /assets/img/accesorios/set-1200.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Set de escritorio Nailmetry con la bandeja con forma de uña y, encima, el bote para algodón con la tapa puesta, el vaso alto para pinceles y el soporte con doce huecos para fresas, en los colores elegidos. En la punta, el logotipo de Nailmetry como ejemplo">
+        </figure>
+
+        <div class="acc-color" data-acc-color hidden>
+          <h3 id="acc-color-t">Elige los colores</h3>
+          <p class="acc-color-ayuda">Los colores se aplican a todas las piezas del pedido, al mismo precio. El color en pantalla es aproximado.</p>
+          <div class="acc-combos" role="group" aria-label="Combinaciones sugeridas" data-acc-combos></div>
+          <p class="acc-color-paso" id="acc-cuerpo-t">Color principal: <span data-acc-color-nombre="cuerpo"></span></p>
+          <div class="nuancier acc-nuancier" role="radiogroup" aria-labelledby="acc-cuerpo-t" data-acc-nuancier="cuerpo"></div>
+          <p class="acc-color-paso" id="acc-detalle-t">Color de los detalles: <span data-acc-color-nombre="detalle"></span></p>
+          <div class="nuancier acc-nuancier" role="radiogroup" aria-labelledby="acc-detalle-t" data-acc-nuancier="detalle"></div>
+        </div>
+      </div>
     </div>
 
-    <p class="acc-colores"><strong>En otros colores.</strong> Si prefieres otros colores, escríbenoslo con tu pedido: vemos si se pueden hacer, al mismo precio, y antes de imprimir te enviamos una imagen de cómo quedarán.</p>
+    <p class="acc-colores"><strong>¿Otro color?</strong> Si quieres un color que no está en la lista, o colores distintos para cada pieza, escríbenoslo con tu pedido: vemos si se puede hacer, al mismo precio, y antes de imprimir te enviamos una imagen de cómo quedará.</p>
 
     <div class="acc-pedido" aria-live="polite">
       <h3 class="acc-pedido-t">Tu pedido de accesorios</h3>
@@ -427,6 +439,7 @@
   </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/accesorios-colores.js" defer></script>
 <script src="/assets/js/accesorios.js" defer></script>
 <script src="/assets/js/kit.js" defer></script>
 </body>
