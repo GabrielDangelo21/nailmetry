@@ -4,6 +4,18 @@
     "cuerpo": 159,
     "detalle": 39
   },
+  "grande-portapinceles": {
+    "cuerpo": 153,
+    "detalle": 34
+  },
+  "grande-portaalgodon": {
+    "cuerpo": 156,
+    "detalle": 34
+  },
+  "grande-soporte-fresas": {
+    "cuerpo": 182,
+    "detalle": 36
+  },
   "mini-set": {
     "cuerpo": 160,
     "detalle": 36

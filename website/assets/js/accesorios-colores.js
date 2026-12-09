@@ -126,8 +126,32 @@
     document.dispatchEvent(new CustomEvent('nm:colores', { detail: window.nmColoresAcc }));
     requestAnimationFrame(repintar);
   }
-  // a foto grande troca de 600 para 1200 px quando a tela muda: refaz a pintura com a nova
-  // foto que carrega depois (lazy) ou troca de 600 para 1200 px quando a tela muda: pinta de novo
+  // foto que carrega depois (lazy), troca de 600 para 1200 px quando a tela muda ou troca de peça: pinta de novo
   fotos.forEach(f => f.img.addEventListener('load', () => repintarUna(f, vez)));
+
+  // ---------- foto grande: mostra a peça em que a cliente tocou ----------
+  const grande = fotos.find(f => f.img.closest('.acc-foto'));
+  const filas = [...sec.querySelectorAll('.acc-item[data-foto]')];
+  function mostrar(fila, rolar) {
+    const id = fila.dataset.foto;
+    filas.forEach(li => li.classList.toggle('en-foto', li === fila));
+    if (!grande || grande.id === id) return;
+    grande.canvas.hidden = true;                              // a pintura antiga não fica por cima da foto nova
+    grande.id = id; grande.base = null; grande.src = '';
+    const dir = '/assets/img/accesorios/';
+    grande.img.srcset = `${dir}${id}-600.webp 600w, ${dir}${id}-1200.webp 1200w`;
+    grande.img.src = `${dir}${id}-1200.webp`;
+    grande.img.alt = fila.dataset.alt || '';
+    // no celular a foto fica no alto da seção: se ela saiu da tela, volta até ela (só ao tocar na foto ou no nome,
+    // não ao tocar em «Añadir», para não tirar a cliente do lugar enquanto monta o pedido)
+    if (rolar && matchMedia('(max-width: 899px)').matches) {
+      const r = grande.img.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > innerHeight) {
+        grande.img.closest('.acc-foto').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    }
+  }
+  filas.forEach(li => li.addEventListener('click', e => mostrar(li, !!e.target.closest('.acc-pinta, h3'))));
+  if (filas[0]) filas[0].classList.add('en-foto');
   actualizar();
 })();

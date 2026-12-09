@@ -138,6 +138,27 @@
         ],
         "suavizar": true,
         "_suavizar": "Pedido do dono (07/12): suavizar as linhas de camada da impressão. true = raio 9, limite 16; ou {\"raio\":…, \"limite\":…}."
+      },
+      {
+        "id": "grande-portapinceles",
+        "foto": "IMG_6321",
+        "folga": 1.3,
+        "origem": 1,
+        "suavizar": true
+      },
+      {
+        "id": "grande-portaalgodon",
+        "foto": "IMG_6322",
+        "folga": 1.3,
+        "origem": 1,
+        "suavizar": true
+      },
+      {
+        "id": "grande-soporte-fresas",
+        "foto": "IMG_6307",
+        "folga": 1.3,
+        "origem": 1,
+        "suavizar": true
       }
     ],
     "miniaturas": [
@@ -177,6 +198,7 @@
     "origens": [
       "G:/Nailmetry/Arquivos e fotos/Arquivos para imprimir/Estudio Nailmetry/Porta-pincéis/Photo",
       "G:/Nailmetry/Arquivos e fotos/Arquivos para imprimir/Estudio Nailmetry/Porta-algodão e cotonetes/Photo"
-    ]
+    ],
+    "_grandes": "Fotos grandes de cada peça (09/12): aparecem na foto grande da seção quando a cliente toca na peça. Quadrado automático completado em 4:5 com o fundo."
   }
 }

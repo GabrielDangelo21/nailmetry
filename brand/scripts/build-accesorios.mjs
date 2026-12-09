@@ -106,7 +106,7 @@ async function corte(foto, [fx, fy, fw], ratio, larguras, base, opts = {}) {
   console.log(base, `${w}×${h}`);
 }
 
-for (const f of CFG.fotos) await corte(f.foto, f.corte, 5 / 4, [600, 1200], f.id, f);
+
 // sem corte: quadrado centrado na peça (pixels bem mais claros que o fundo), com folga de `folga` × o lado maior
 async function auto(foto, folga = 1.3) {
   const file = src(foto), m = await sharp(file).metadata(), bg = await fundo(file);
@@ -119,6 +119,8 @@ async function auto(foto, folga = 1.3) {
   const side = Math.min(m.width, m.height, Math.max(x1 - x0, y1 - y0) * k * folga);
   return [((x0 + x1) / 2 * k - side / 2) / m.width, ((y0 + y1) / 2 * k - side / 2) / m.height, side / m.width];
 }
+// fotos grandes 4:5 (a do set e uma de cada peça, para a foto grande da seção); sem corte, quadrado automático completado em 4:5
+for (const f of CFG.fotos) await corte(f.foto, f.corte || await auto(f.foto, f.folga), 5 / 4, [600, 1200], f.id, f);
 for (const t of CFG.miniaturas) await corte(t.foto, t.corte || await auto(t.foto, t.folga), 1, [480], `mini-${t.id}`, t);
 fs.writeFileSync(path.join(ROOT, 'website/assets/data/accesorios-mascaras.json'), JSON.stringify({ _nota: 'Gerado por brand/scripts/build-accesorios.mjs: luminância mediana do corpo e dos detalhes em cada foto, para o seletor de cores.', ...MASCARAS }, null, 2) + '\n');
 console.log('ok');

@@ -411,3 +411,29 @@ a { color: inherit; }
 .acc-nuancier label { width: 40px; height: 40px; }
 .acc-nuancier span:not(.sr-only) { width: 28px; height: 28px; }
 @media (max-width: 520px) { .acc-nuancier label { width: 44px; height: 44px; } }
+/* a peça que está na foto grande (09/12): miniatura e nome clicáveis, com contorno na escolhida */
+.acc-item[data-foto] .acc-pinta, .acc-item[data-foto] .acc-txt h3 { cursor: pointer; }
+.acc-item.en-foto .acc-pinta.mini { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* foto grande e cores visíveis juntas (09/12): ao trocar a cor, a cliente vê a foto mudar sem rolar */
+@media (min-width: 900px) {
+  .acc-lado { position: sticky; top: 88px; }
+  /* a foto encolhe para caber com o seletor na tela (o seletor tem ~330 px) */
+  .acc-foto .acc-pinta { width: min(100%, calc((100svh - 88px - 360px) * .8)); margin-inline: auto; }
+  .acc-color { margin-top: var(--space-4); }
+  .acc-color-paso { margin: var(--space-3) 0 6px; }
+  .acc-nuancier { gap: 2px; }
+  .acc-nuancier label { width: 34px; height: 34px; }
+  .acc-nuancier span:not(.sr-only) { width: 24px; height: 24px; }
+  .acc-combos { margin-top: var(--space-3); }
+}
+@media (max-width: 899px) {
+  /* celular: enquanto a cliente está nas bolinhas, a foto fica presa no alto, menor */
+  .acc-foto { position: sticky; top: 64px; z-index: 4; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .acc-foto .acc-pinta { width: min(100%, calc(36svh * .8)); margin-inline: auto; }
+}
+@media (min-width: 900px) {
+  /* as 15 bolinhas numa linha só: a coluna presa cabe na tela */
+  .acc-nuancier { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 0; max-width: 560px; }
+  .acc-nuancier label { width: auto; height: auto; aspect-ratio: 1; min-width: 0; }
+  .acc-nuancier span:not(.sr-only) { width: 70%; height: 70%; }
+}
