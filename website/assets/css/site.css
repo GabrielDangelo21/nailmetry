@@ -437,3 +437,5 @@ a { color: inherit; }
   .acc-nuancier label { width: auto; height: auto; aspect-ratio: 1; min-width: 0; }
   .acc-nuancier span:not(.sr-only) { width: 70%; height: 70%; }
 }
+/* auditoria 09/12 (off-grid): no computador a foto encolhida encosta na borda esquerda da coluna, na linha do título e das bolinhas */
+@media (min-width: 900px) { .acc-foto .acc-pinta { margin-inline: 0; } }
