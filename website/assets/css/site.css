@@ -465,3 +465,11 @@ a { color: inherit; }
 .opcion:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .opcion:has(input:disabled) { opacity: .45; cursor: not-allowed; }
 .opcion:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* nome ou logo nos acessórios (10/12): Lora Bold, a fonte dos modelos do Estudio Nailmetry */
+@font-face { font-family: "Lora Grabado"; src: url(/assets/fonts/lora-bold-grabado.woff) format("woff"); font-weight: 700; font-display: swap; }
+.acc-perso-bloque { display: grid; gap: 8px; margin-top: var(--space-6); padding: var(--space-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.acc-perso-bloque h3 { font-size: var(--text-h3); }
+.acc-perso-bloque .campo { max-width: 360px; }
+.acc-perso-bloque, .acc-perso-bloque > * { min-width: 0; }
+.acc-perso-bloque .campo-archivo { width: 100%; max-width: 100%; }
+@media (max-width: 520px) { .acc-perso-bloque { padding: var(--space-4); } }

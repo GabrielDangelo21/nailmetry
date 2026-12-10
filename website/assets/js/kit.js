@@ -80,36 +80,49 @@
     const t = persoNombre.value.trim().toLocaleUpperCase('es-ES');
     return t ? { texto: t } : null;
   }
+  // a base com o nome ou logo gravado é gerada num canvas (base lisa + traços escurecidos) e guardada como imagem;
+  // enquanto não fica pronta, aparece a base lisa
+  const cacheBase = new Map();
   function baseConGrabado(n, ancho, y0) {
     const g = grabadoActual('soporte'), m = Math.min(9, n);
     if (!g) return [img(`/assets/img/kit/base-${m}.webp`, 0, y0, ancho, B.alto)];
-    const out = [img(`/assets/img/kit/base-${m}-lisa.webp`, 0, y0, ancho, B.alto)];
+    const chave = `${m}|${g.texto || ''}|${g.logo ? g.logo.url.length + ':' + g.logo.w : ''}`;
+    const pronta = cacheBase.get(chave);
+    if (pronta && pronta !== 'gerando') return [img(pronta, 0, y0, ancho, B.alto)];
+    if (!pronta) {
+      cacheBase.set(chave, 'gerando');
+      gerarBase(m, ancho, g).then(url => { cacheBase.set(chave, url); actualizar(); }).catch(() => cacheBase.delete(chave));
+    }
+    return [img(`/assets/img/kit/base-${m}-lisa.webp`, 0, y0, ancho, B.alto)];
+  }
+  async function gerarBase(m, ancho, g) {
+    const carga = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
+    await document.fonts?.load('10px "Cinzel Grabado"').catch(() => {});
+    const base = await carga(`/assets/img/kit/base-${m}-lisa.webp`), W = base.naturalWidth, H = base.naturalHeight, k = W / ancho;
+    const tc = Object.assign(document.createElement('canvas'), { width: W, height: H }), t = tc.getContext('2d', { willReadFrequently: true });
+    t.fillStyle = '#000'; t.textAlign = 'center';
     if (g.texto) {
-      const t = document.createElementNS(NS, 'text'), fs = geo.escala_px_mm * 5 / 0.7;   // maiúscula da Cinzel = 0,7 em
-      t.setAttribute('class', 'grabado-txt'); t.setAttribute('x', ancho / 2); t.setAttribute('text-anchor', 'middle');
-      t.setAttribute('font-size', fs); t.setAttribute('y', y0 + CY + fs * 0.35); t.dataset.y0 = y0;
-      t.setAttribute('opacity', (1 - G.tono).toFixed(2));
-      t.textContent = g.texto;
-      out.push(t);
+      let fs = geo.escala_px_mm * 5 / 0.7 * k;                       // maiúscula da Cinzel (0,7 em) = 5 mm, como no gravado real
+      t.font = `700 ${fs}px "Cinzel Grabado", Georgia, serif`;
+      const max = Math.min(geo.escala_px_mm * 130, ancho * 0.8) * k, larg = t.measureText(g.texto).width;
+      if (larg > max) { fs *= max / larg; t.font = `700 ${fs}px "Cinzel Grabado", Georgia, serif`; }
+      t.fillText(g.texto, W / 2, CY * k + fs * 0.35);
     } else {
       // caixa do logo: a largura do logo da Nailmetry e até 60% da altura da face, com margem em cima e embaixo
-      const altoMax = Math.min(G.alto, (G.cara_alto || G.alto / 0.6) * 0.6);
-      const k = Math.min(G.ancho / g.logo.w, altoMax / g.logo.h), w = g.logo.w * k, h = g.logo.h * k;
-      const l = img(g.logo.url, ancho / 2 - w / 2, y0 + CY - h / 2, w, h, 'grabado-logo');
-      l.setAttribute('opacity', (1 - G.tono).toFixed(2));
-      out.push(l);
+      const li = await carga(g.logo.url), altoMax = Math.min(G.alto, (G.cara_alto || G.alto / 0.6) * 0.6);
+      const s2 = Math.min(G.ancho / li.width, altoMax / li.height) * k, w = li.width * s2, h = li.height * s2;
+      t.drawImage(li, W / 2 - w / 2, CY * k - h / 2, w, h);
     }
-    return out;
+    const tinta = t.getImageData(0, 0, W, H).data, enr = new Float32Array(W * H);
+    for (let q = 0; q < W * H; q++) enr[q] = tinta[q * 4 + 3] / 255;
+    const oc = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = oc.getContext('2d', { willReadFrequently: true });
+    o.drawImage(base, 0, 0, W, H);
+    const im = o.getImageData(0, 0, W, H);
+    relevoKit(im.data, W, enr, 0, 0, W, H, G.tono);
+    o.putImageData(im, 0, 0);
+    return oc.toDataURL('image/png');
   }
-  // nome comprido: encolhe para caber na face (até 130 mm), mantendo o centro
-  function ajustarGrabado(grupo, ancho) {
-    const t = grupo.querySelector('.grabado-txt'); if (!t) return;
-    const max = Math.min(geo.escala_px_mm * 130, ancho * 0.8), largo = t.getComputedTextLength();
-    if (largo > max) {
-      const fs = parseFloat(t.getAttribute('font-size')) * max / largo;
-      t.setAttribute('font-size', fs); t.setAttribute('y', +t.dataset.y0 + CY + fs * 0.35);
-    }
-  }
+  function ajustarGrabado() {}                                          // o tamanho do nome agora é ajustado no canvas
   function dibujar() {
     const n = Math.max(BASE, elegidas.length), v = variante(n);
     // largura fixa = suporte máximo, para a vista não mudar de tamanho a cada fresa
@@ -243,6 +256,15 @@
     fotoDedo.replaceWith(wrap); wrap.append(fotoDedo);
     lienzo = document.createElement('canvas'); lienzo.setAttribute('aria-hidden', 'true'); lienzo.hidden = true; wrap.append(lienzo);
   }
+  // gravado cortado (baixo relevo) na cor da peça: os traços ficam mais escuros, no tom medido na foto
+  // (o alto relevo é só nas golas dos acessórios)
+  function relevoKit(o, W, enr, x0, y0, bw, bh, tono) {
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      const a = enr[y * bw + x]; if (!a) continue;
+      const j = ((y + y0) * W + (x + x0)) * 4, f = 1 - a * (1 - tono);
+      o[j] *= f; o[j + 1] *= f; o[j + 2] *= f;
+    }
+  }
   async function pintarDedo() {
     if (!figDedo) return;
     const g = grabadoActual('dedo'), minha = ++vezDedo;
@@ -275,17 +297,17 @@
       // 2) dedo liso + tinta enrolada no cilindro: coluna x da foto ← coluna do plano no arco correspondente
       const out = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = out.getContext('2d');
       o.drawImage(dedoBase, 0, 0, W, H);
-      const img = o.getImageData(0, 0, W, H), d = img.data, R = D.raio, escuro = 1 - D.tono;
-      for (let x = Math.max(0, D.dedo_cx - R + 1); x < Math.min(W, D.dedo_cx + R); x++) {
-        const s = (x - D.dedo_cx) / R, th = Math.asin(s), sx = Math.round(D.dedo_cx + th * R);
+      const img = o.getImageData(0, 0, W, H), d = img.data, R = D.raio;
+      // tinta enrolada no cilindro, só na faixa do gravado
+      const x0 = Math.max(0, D.dedo_cx - R + 1), x1 = Math.min(W, D.dedo_cx + R), y0 = Math.max(0, Math.round(D.cy - D.caja.alto)), y1 = Math.min(H, Math.round(D.cy + D.caja.alto));
+      const bw = x1 - x0, bh = y1 - y0, enr = new Float32Array(bw * bh);
+      for (let x = x0; x < x1; x++) {
+        const th = Math.asin((x - D.dedo_cx) / R), sx = Math.round(D.dedo_cx + th * R);
         if (sx < 0 || sx >= W) continue;
         const luz = Math.sqrt(Math.cos(th));                              // perto da borda o gravado some na curva
-        for (let y = Math.round(D.cy - D.caja.alto); y < D.cy + D.caja.alto; y++) {
-          const a = tinta[(y * W + sx) * 4 + 3] / 255; if (!a) continue;
-          const i = (y * W + x) * 4, f = 1 - a * escuro * luz;
-          d[i] *= f; d[i + 1] *= f; d[i + 2] *= f;
-        }
+        for (let y = y0; y < y1; y++) enr[(y - y0) * bw + (x - x0)] = tinta[(y * W + sx) * 4 + 3] / 255 * luz;
       }
+      relevoKit(d, W, enr, x0, y0, bw, bh, D.tono);
       if (minha !== vezDedo) return;
       lienzo.width = W; lienzo.height = H;
       lienzo.getContext('2d').putImageData(img, 0, 0);
@@ -352,6 +374,8 @@
     o.getContext('2d').putImageData(od, 0, 0);
     return { url: o.toDataURL('image/png'), w: cw, h: ch };
   }
+  // os acessórios usam a mesma silhueta e trazem o logo do kit, se a cliente já escolheu um
+  window.nmSilueta = { leerImagen, silueta };
   persoLogo?.addEventListener('change', async () => {
     const f = persoLogo.files[0];
     logoAviso.textContent = '';
@@ -362,11 +386,11 @@
       if (!s) { logoAviso.textContent = 'No hemos encontrado el dibujo en la imagen. Prueba con otra, mejor con fondo blanco o transparente.'; persoLogo.value = ''; return; }
       // com o logo novo, as duas peças passam a mostrá-lo; a cliente pode voltar uma delas para o nome
       if (!logoPerso) { destino.soporte = destino.dedo = 'logo'; }
-      logoPerso = s; logoQuitar.hidden = false;
+      logoPerso = s; window.nmLogoKit = s; logoQuitar.hidden = false;
     } catch { logoAviso.textContent = 'No hemos podido abrir esta imagen. Prueba con un PNG o un JPG.'; persoLogo.value = ''; return; }
     actualizar();
   });
-  logoQuitar?.addEventListener('click', () => { logoPerso = null; destino.soporte = destino.dedo = 'nombre'; persoLogo.value = ''; logoQuitar.hidden = true; actualizar(); persoLogo.focus(); });
+  logoQuitar?.addEventListener('click', () => { logoPerso = null; window.nmLogoKit = null; destino.soporte = destino.dedo = 'nombre'; persoLogo.value = ''; logoQuitar.hidden = true; actualizar(); persoLogo.focus(); });
   // escolha por peça: «Nombre» ou «Logotipo» (sem logo carregado, «Logotipo» fica desativado)
   const radiosDestino = $$('input[name="donde-soporte"], input[name="donde-dedo"]');
   radiosDestino.forEach(r => r.addEventListener('change', () => { destino[r.name.slice(6)] = r.value; actualizar(); }));

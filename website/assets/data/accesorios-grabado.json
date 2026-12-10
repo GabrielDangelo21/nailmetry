@@ -1,0 +1,33 @@
+{
+  "_nota": "Gerado por brand/scripts/build-accesorios-liso.mjs. Px da imagem de 1200 de largura. tipo color = logo impresso na cor dos detalhes (o site desenha na máscara); relieve = em relevo na cor da gola (o site escurece). cx/cy/ancho/alto = caixa do logo da Nailmetry; eje/raio = eixo e meia largura da peça (gola) nessa altura.",
+  "set": {
+    "tipo": "color",
+    "cx": 636,
+    "cy": 1130,
+    "ancho": 527,
+    "alto": 95,
+    "eje": 635,
+    "raio": 444,
+    "tono": 0.8
+  },
+  "grande-portapinceles": {
+    "tipo": "relieve",
+    "cx": 613,
+    "cy": 545,
+    "ancho": 265,
+    "alto": 54,
+    "eje": 602,
+    "raio": 426,
+    "tono": 0.75
+  },
+  "grande-portaalgodon": {
+    "tipo": "relieve",
+    "cx": 865,
+    "cy": 493,
+    "ancho": 320,
+    "alto": 70,
+    "eje": 867,
+    "raio": 204,
+    "tono": 0.75
+  }
+}
