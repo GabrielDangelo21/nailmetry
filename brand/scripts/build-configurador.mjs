@@ -204,7 +204,23 @@ async function construirBases(c, B) {
   const logoCx = (lx0 + lx1) / 2;
   console.log(`base: logo de ${lx0} a ${lx1} px (centro ${(logoCx - bx0).toFixed(0)} de ${bx1 - bx0} na foto)`);
 
-  const out = { alto: altura, furo_y: furos[0][1] - by0 };
+  // tom do gravado: brilho dos traços do logo ÷ brilho da face sem logo (o nome da cliente é desenhado com o mesmo tom)
+  let tom = 0, nt = 0;
+  for (let y = ly0; y <= ly1; y++) for (let x = lx0; x <= lx1; x++) if (mk[y * W + x] > 0.8 && ref[y]) { tom += lum(px, (y * W + x) * 4) / ref[y]; nt++; }
+  const out = { alto: altura, furo_y: furos[0][1] - by0,
+    grabado: { cy: (ly0 + ly1) / 2 - by0, alto: ly1 - ly0, ancho: lx1 - lx0, cara_y0: f0 - by0, cara_y1: f1 - by0, tono: nt ? tom / nt : 0.6 } };
+  // face da frente vista: do degrau logo abaixo dos furos (maior subida de brilho) até o fundo da peça.
+  // O nome ou o logo da cliente fica centrado nela (o logo da Nailmetry da foto fica um pouco abaixo do meio)
+  {
+    const perfil = []; for (let y = by0; y <= by1; y++) {
+      const v = []; for (let j = 0; j < 5; j++) { const x = Math.round((furos[j][0] + furos[j + 1][0]) / 2); const i = (y * W + x) * 4; if (px[i + 3] > 200) v.push(lum(px, i)); }
+      v.sort((a, b) => a - b); perfil.push(v.length ? v[v.length >> 1] : 0);
+    }
+    let topo = 0, melhor = -1;
+    for (let y = Math.round(furos[0][1] - by0) + 4; y < perfil.length * 0.5; y++) { const d = (perfil[y + 2] || 0) - (perfil[y - 2] || 0); if (d > melhor) { melhor = d; topo = y; } }
+    let fim = perfil.length - 1; while (fim > topo && perfil[fim] < 60) fim--;      // última linha visível da peça
+    out.grabado.cara_cy = (topo + fim) / 2; out.grabado.cara_alto = fim - topo;
+  }
   for (const n of [6, 7, 8, 9]) {
     const capL = ini - bx0, capR = bx1 + 1 - fim, ancho = capL + n * (lim1 - lim0) + capR;
     // cada pedaço entra com O px a mais de cada lado e as junções são mescladas num degradê (sem emenda seca)
@@ -236,6 +252,7 @@ async function construirBases(c, B) {
     }
     // restos de sombra no canto de baixo: só vale o que está dentro da altura da peça nas pontas
     for (let x = 0; x < ancho; x++) { let a = 0; for (let y = 0; y < altura; y++) if (rgba[(y * ancho + x) * 4 + 3] > 128) a++; if (a < altura * 0.5) for (let y = 0; y < altura; y++) rgba[(y * ancho + x) * 4 + 3] = 0; }
+    const lisa = Buffer.from(rgba);    // a mesma base sem logo: o site escreve por cima o nome ou o logo da cliente
     // logo no centro da base nova, só os traços (por máscara)
     const dx0 = Math.round(ancho / 2 - (logoCx - lx0));
     for (let y = ly0 - 6; y <= ly1 + 6; y++) for (let x = lx0 - 6; x <= lx1 + 6; x++) {
@@ -243,7 +260,7 @@ async function construirBases(c, B) {
       const di = ((y - by0) * ancho + (dx0 + x - lx0)) * 4, si = (y * W + x) * 4;
       for (let k = 0; k < 3; k++) rgba[di + k] = Math.round(rgba[di + k] * (1 - a) + px[si + k] * a);
     }
-    out[n] = { ancho, rgba, furos_x: Array.from({ length: n }, (_, j) => capL + (j + 0.5) * (lim1 - lim0)) };
+    out[n] = { ancho, rgba, lisa, furos_x: Array.from({ length: n }, (_, j) => capL + (j + 0.5) * (lim1 - lim0)) };
   }
   return out;
 }
@@ -258,7 +275,9 @@ async function main() {
   const r = v => Math.round(v * k * 10) / 10;
   const geo = {
     escala_px_mm: +(PX_MM * k).toFixed(3),
-    base: { alto: r(bases.alto), furo_y: r(bases.furo_y), variantes: {} },
+    base: { alto: r(bases.alto), furo_y: r(bases.furo_y), variantes: {},
+      // onde fica o gravado (logo da Nailmetry, nome ou logo da cliente), em px do site, medido na foto
+      grabado: { cy: r(bases.grabado.cy), alto: r(bases.grabado.alto), ancho: r(bases.grabado.ancho), cara_y0: r(bases.grabado.cara_y0), cara_y1: r(bases.grabado.cara_y1), cara_cy: r(bases.grabado.cara_cy), cara_alto: r(bases.grabado.cara_alto), tono: +bases.grabado.tono.toFixed(3) } },
     fresas: {},
   };
   for (const n of [6, 7, 8, 9]) {
@@ -266,6 +285,9 @@ async function main() {
     await sharp(v.rgba, { raw: { width: v.ancho, height: bases.alto, channels: 4 } })
       .resize({ width: Math.round(v.ancho * k) }).webp({ quality: 84, alphaQuality: 90, smartSubsample: true })
       .toFile(path.join(OUT, `base-${n}.webp`));
+    await sharp(v.lisa, { raw: { width: v.ancho, height: bases.alto, channels: 4 } })
+      .resize({ width: Math.round(v.ancho * k) }).webp({ quality: 84, alphaQuality: 90, smartSubsample: true })
+      .toFile(path.join(OUT, `base-${n}-lisa.webp`));
     geo.base.variantes[n] = { ancho: r(v.ancho), furos_x: v.furos_x.map(r) };
   }
   // fresas: o contorno vem do STL (raio em cada altura), alinhado à foto pela haste e pela ponta de baixo

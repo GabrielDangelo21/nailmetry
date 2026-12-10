@@ -439,3 +439,16 @@ a { color: inherit; }
 }
 /* auditoria 09/12 (off-grid): no computador a foto encolhida encosta na borda esquerda da coluna, na linha do título e das bolinhas */
 @media (min-width: 900px) { .acc-foto .acc-pinta { margin-inline: 0; } }
+/* gravado do nome ou logo no suporte (10/12): Cinzel, a fonte do gravado real, servida pelo site */
+@font-face { font-family: "Cinzel Grabado"; src: url(/assets/fonts/cinzel-grabado.woff) format("woff"); font-weight: 700; font-display: swap; }
+.grabado-txt { font-family: "Cinzel Grabado", Georgia, serif; font-weight: 700; fill: #000; mix-blend-mode: multiply; }
+.grabado-logo { mix-blend-mode: multiply; }
+.grabado-vista { margin: var(--space-4) 0 0; }
+.grabado-vista svg { display: block; width: 100%; height: auto; }
+.grabado-vista figcaption { margin-top: 8px; font-size: var(--text-small); color: var(--fg-2); max-width: 34em; }
+.campo-archivo { font: inherit; font-size: 15px; color: var(--fg); max-width: 360px; min-height: var(--target-min); }
+.campo-archivo::file-selector-button { font: 600 15px/1 var(--font-body); min-height: var(--target-min); padding: 0 16px; margin-right: 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--btn-line); background: transparent; color: var(--fg); cursor: pointer; }
+.campo-archivo:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.enlace { all: unset; cursor: pointer; min-height: var(--target-min); display: inline-flex; align-items: center; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; color: var(--fg); justify-self: start; }
+.enlace:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.nota-campo.aviso:empty { display: none; }
