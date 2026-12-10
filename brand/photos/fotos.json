@@ -84,7 +84,7 @@
   },
   "encaixe_mm": 15,
   "_encaixe": "Quanto da haste entra no furo, em mm (o resto aparece acima da base).",
-  "modelos": "G:/Nailmetry/Arquivos e fotos/Arquivos para imprimir/Fresas y base/sem_AMS",
+  "modelos": "G:/Nailmetry/Arquivos e fotos/Arquivos para imprimir/Fresas y base/STL/brocas sem AMS (peça inteira)",
   "escala_px_mm": {
     "fresas": 19.1,
     "base": 13.64,

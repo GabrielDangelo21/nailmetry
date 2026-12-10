@@ -64,13 +64,58 @@
   // uma imagem inteira por tamanho de suporte (6 a 9 furos), com o logo centrado, como a peça real
   const variante = n => B.variantes[Math.min(9, Math.max(BASE, n))];
   let ultima = null;
+
+  // ---------- gravado no suporte: nome ou logo da cliente no lugar do logo da Nailmetry ----------
+  // A base «lisa» é a mesma foto sem o logo (build-configurador.mjs). O nome vai em Cinzel maiúscula, 5 mm de
+  // altura, centrado na face da frente, como no gravado real (pedido Sismy Essence: 63 × 5 mm); o logo, em uma
+  // cor, na caixa do logo da Nailmetry. O tom do gravado (B.grabado.tono) foi medido no logo da foto.
+  const G = B.grabado;
+  const CY = G ? (G.cara_cy ?? G.cy) : 0;      // centro da face da frente vista (o gravado da cliente vai centrado nela)
+  let logoPerso = null;                     // { url, w, h }: o logo da cliente já em uma cor (data: URL)
+  function grabadoActual() {
+    if (!G || !perso.checked) return null;
+    if (logoPerso) return { logo: logoPerso };
+    const t = persoNombre.value.trim().toLocaleUpperCase('es-ES');
+    return t ? { texto: t } : null;
+  }
+  function baseConGrabado(n, ancho, y0) {
+    const g = grabadoActual(), m = Math.min(9, n);
+    if (!g) return [img(`/assets/img/kit/base-${m}.webp`, 0, y0, ancho, B.alto)];
+    const out = [img(`/assets/img/kit/base-${m}-lisa.webp`, 0, y0, ancho, B.alto)];
+    if (g.texto) {
+      const t = document.createElementNS(NS, 'text'), fs = geo.escala_px_mm * 5 / 0.7;   // maiúscula da Cinzel = 0,7 em
+      t.setAttribute('class', 'grabado-txt'); t.setAttribute('x', ancho / 2); t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-size', fs); t.setAttribute('y', y0 + CY + fs * 0.35); t.dataset.y0 = y0;
+      t.setAttribute('opacity', (1 - G.tono).toFixed(2));
+      t.textContent = g.texto;
+      out.push(t);
+    } else {
+      // caixa do logo: a largura do logo da Nailmetry e até 60% da altura da face, com margem em cima e embaixo
+      const altoMax = Math.min(G.alto, (G.cara_alto || G.alto / 0.6) * 0.6);
+      const k = Math.min(G.ancho / g.logo.w, altoMax / g.logo.h), w = g.logo.w * k, h = g.logo.h * k;
+      const l = img(g.logo.url, ancho / 2 - w / 2, y0 + CY - h / 2, w, h, 'grabado-logo');
+      l.setAttribute('opacity', (1 - G.tono).toFixed(2));
+      out.push(l);
+    }
+    return out;
+  }
+  // nome comprido: encolhe para caber na face (até 130 mm), mantendo o centro
+  function ajustarGrabado(grupo, ancho) {
+    const t = grupo.querySelector('.grabado-txt'); if (!t) return;
+    const max = Math.min(geo.escala_px_mm * 130, ancho * 0.8), largo = t.getComputedTextLength();
+    if (largo > max) {
+      const fs = parseFloat(t.getAttribute('font-size')) * max / largo;
+      t.setAttribute('font-size', fs); t.setAttribute('y', +t.dataset.y0 + CY + fs * 0.35);
+    }
+  }
   function dibujar() {
     const n = Math.max(BASE, elegidas.length), v = variante(n);
     // largura fixa = suporte máximo, para a vista não mudar de tamanho a cada fresa
     const anchoMax = variante(MAX).ancho;
     const off = (Math.max(v.ancho, anchoMax) - v.ancho) / 2;
     svg.setAttribute('viewBox', `${-off} 0 ${Math.max(v.ancho, anchoMax)} ${yBase + B.alto}`);
-    gBase.replaceChildren(img(`/assets/img/kit/base-${Math.min(9, n)}.webp`, 0, yBase, v.ancho, B.alto));
+    gBase.replaceChildren(...baseConGrabado(n, v.ancho, yBase));
+    ajustarGrabado(gBase, v.ancho);
     const xs = v.furos_x;
     // furos livres: uma guia tracejada da altura de uma fresa média
     const guias = xs.slice(elegidas.length).map(x => {
@@ -169,10 +214,92 @@
   perso.addEventListener('change', () => { persoCampos.hidden = !perso.checked; if (perso.checked) persoNombre.focus(); actualizar(); });
   persoNombre.addEventListener('input', () => actualizar());
 
+  // prévia do suporte ao lado do campo (no passo 3 o suporte do passo 1 não está na tela)
+  const vistaG = $('#vista-grabado');
+  function dibujarGrabado() {
+    if (!vistaG) return;
+    const n = Math.max(BASE, elegidas.length), v = variante(n);
+    vistaG.setAttribute('viewBox', `0 0 ${v.ancho} ${B.alto}`);
+    vistaG.replaceChildren(...baseConGrabado(n, v.ancho, 0));
+    ajustarGrabado(vistaG, v.ancho);
+  }
+  // a Cinzel chega depois: com ela carregada, o nome é medido e desenhado de novo
+  document.fonts?.load('10px "Cinzel Grabado"').then(() => actualizar()).catch(() => {});
+
+  // logo da cliente: fica só no navegador dela; vira uma silhueta de uma cor, como sai gravado
+  const persoLogo = $('#perso-logo'), logoQuitar = $('#perso-logo-quitar'), logoAviso = $('#perso-logo-aviso');
+  function leerImagen(file) {
+    return new Promise((ok, err) => {
+      const r = new FileReader();
+      r.onload = () => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = r.result; };
+      r.onerror = err; r.readAsDataURL(file);
+    });
+  }
+  function silueta(im) {
+    const k = Math.min(1, 800 / Math.max(im.naturalWidth || im.width, im.naturalHeight || im.height));
+    const w = Math.max(1, Math.round((im.naturalWidth || im.width) * k)), h = Math.max(1, Math.round((im.naturalHeight || im.height) * k));
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(im, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h), p = d.data, n = w * h;
+    // com transparência, a tinta é o que não é transparente; sem, separa claro e escuro (Otsu) e a tinta é a parte menor
+    let transp = 0; for (let i = 3; i < p.length; i += 4) if (p[i] < 200) transp++;
+    const tinta = new Uint8Array(n);
+    if (transp > n * 0.05) for (let j = 0; j < n; j++) tinta[j] = p[j * 4 + 3] > 128 ? 1 : 0;
+    else {
+      const L = j => 0.2126 * p[j * 4] + 0.7152 * p[j * 4 + 1] + 0.0722 * p[j * 4 + 2], hist = new Array(256).fill(0);
+      for (let j = 0; j < n; j++) hist[Math.round(L(j))]++;
+      let tot = 0; for (let v = 0; v < 256; v++) tot += v * hist[v];
+      let wB = 0, sB = 0, melhor = 0, corte = 128;
+      for (let v = 0; v < 256; v++) { wB += hist[v]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += v * hist[v]; const mB = sB / wB, mF = (tot - sB) / wF, s = wB * wF * (mB - mF) ** 2; if (s > melhor) { melhor = s; corte = v; } }
+      let escuros = 0; for (let j = 0; j < n; j++) if (L(j) <= corte) { tinta[j] = 1; escuros++; }
+      if (escuros > n / 2) for (let j = 0; j < n; j++) tinta[j] ^= 1;   // logo claro em fundo escuro
+    }
+    // logo de várias cores (ex.: letra escura dentro de um quadrado colorido): onde duas cores diferentes da tinta
+    // se encostam, fica uma linha sem gravar; assim a letra aparece como contorno e não some no bloco cheio
+    const R = Math.max(1, Math.round(Math.max(w, h) / 300));
+    const cor = j => [p[j * 4], p[j * 4 + 1], p[j * 4 + 2]];
+    const corte2 = new Uint8Array(n);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const j = y * w + x; if (!tinta[j]) continue;
+      const [r, g, b] = cor(j);
+      for (let dy = -R; dy <= R && !corte2[j]; dy++) for (let dx = -R; dx <= R; dx++) {
+        const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+        const k = yy * w + xx; if (!tinta[k]) continue;
+        const [r2, g2, b2] = cor(k);
+        // só a cor mais clara do par vira linha: a mais escura (a letra) continua inteira
+        if ((r - r2) ** 2 + (g - g2) ** 2 + (b - b2) ** 2 > 70 ** 2 && r + g + b > r2 + g2 + b2) { corte2[j] = 1; break; }
+      }
+    }
+    for (let j = 0; j < n; j++) if (corte2[j]) tinta[j] = 0;
+    // recorta na tinta
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (tinta[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return null;
+    const cw = x1 - x0 + 1, ch = y1 - y0 + 1, o = Object.assign(document.createElement('canvas'), { width: cw, height: ch });
+    const od = o.getContext('2d').createImageData(cw, ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (tinta[(y + y0) * w + x + x0]) od.data[(y * cw + x) * 4 + 3] = 255;
+    o.getContext('2d').putImageData(od, 0, 0);
+    return { url: o.toDataURL('image/png'), w: cw, h: ch };
+  }
+  persoLogo?.addEventListener('change', async () => {
+    const f = persoLogo.files[0];
+    logoAviso.textContent = '';
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) { logoAviso.textContent = 'La imagen pesa demasiado (máximo 10 MB).'; persoLogo.value = ''; return; }
+    try {
+      const s = silueta(await leerImagen(f));
+      if (!s) { logoAviso.textContent = 'No hemos encontrado el dibujo en la imagen. Prueba con otra, mejor con fondo blanco o transparente.'; persoLogo.value = ''; return; }
+      logoPerso = s; logoQuitar.hidden = false;
+    } catch { logoAviso.textContent = 'No hemos podido abrir esta imagen. Prueba con un PNG o un JPG.'; persoLogo.value = ''; return; }
+    actualizar();
+  });
+  logoQuitar?.addEventListener('click', () => { logoPerso = null; persoLogo.value = ''; logoQuitar.hidden = true; actualizar(); persoLogo.focus(); });
+
   // ---------- resumo, preço e WhatsApp ----------
   const enviar = $('#enviar'), WA = enviar.getAttribute('href').split('?')[0];
   function actualizar() {
     dibujar();
+    dibujarGrabado();
     pintarUnas();
     botones.forEach(b => {
       const i = elegidas.indexOf(b.dataset.id);
@@ -198,7 +325,7 @@
     // personalização
     const nombrePerso = persoNombre.value.trim();
     $('[data-resumen="perso"]').textContent = perso.checked
-      ? (nombrePerso ? `Sí, con «${nombrePerso}»` : 'Sí (falta el nombre)')
+      ? (nombrePerso ? `Sí, con «${nombrePerso}»` : 'Sí (falta el nombre)') + (logoPerso ? ' y tu logotipo en el soporte' : '')
       : 'No';
 
     // acessórios (seção «Accesorios», accesorios.js): entram no resumo, no total e na mensagem
@@ -238,7 +365,7 @@
       ...unas.map((id, i) => `${i + 1}. ${nomUna(id)} en ${(colores[id] || 'blanco').toLowerCase()}`),
       ...(nu && nu < UNAS_KIT ? [`Me faltan ${NUM[UNAS_KIT - nu]} por elegir.`] : []),
       perso.checked
-        ? `Personalización: sí, con el nombre «${nombrePerso || '(te lo digo por aquí)'}». Si quiero el logotipo en el soporte, te lo envío por aquí.`
+        ? `Personalización: sí, con el nombre «${nombrePerso || '(te lo digo por aquí)'}». ${logoPerso ? 'Quiero mi logotipo en el soporte (lo he probado en la web): te lo envío por aquí.' : 'Si quiero el logotipo en el soporte, te lo envío por aquí.'}`
         : 'Personalización: no',
       ...(acc.lista.length ? [`Accesorios: ${acc.texto}`] : []),
       ...(acc.conLogo ? ['Para los accesorios te envío el logotipo o el nombre de mi academia por aquí.'] : []),
