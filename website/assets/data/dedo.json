@@ -1,0 +1,14 @@
+{
+  "_nota": "Gerado por brand/scripts/build-dedo.mjs. Px da imagem de 1000 de largura. cx/cy = centro do logo da Nailmetry na foto de exemplo; caja = tamanho dele; dedo_cx/raio = eixo e meia largura do dedo liso nessa altura; tono = brilho do gravado ÷ pele.",
+  "ancho": 1000,
+  "alto": 1250,
+  "cx": 515,
+  "cy": 934,
+  "caja": {
+    "ancho": 322,
+    "alto": 163
+  },
+  "dedo_cx": 520,
+  "raio": 334,
+  "tono": 0.71
+}

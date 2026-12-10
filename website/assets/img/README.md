@@ -28,3 +28,4 @@ porque os scripts usam a largura real de cada foto e a escala das fresas vem do 
 `brand/photos/fotos.json` → `accesorios`. O fundo quase preto vai para o azul da marca com um tratamento próprio
 (o `grade()` das fresas deixava manchas nestas fotos). Miniaturas atuais: `mini-soporte-fresas`, `mini-portapinceles`, `mini-portaalgodon`.
 Máscaras do seletor de cores: `accesorios/<id>-mascara.webp` (vermelho = corpo, verde = detalhes), geradas pelo mesmo script.
+Dedo liso (prévia do gravado no dedo): `node brand/scripts/build-dedo.mjs` gera `dedo-liso-600/1000.webp` a partir de `Photos/Dedo/Dedo.JPEG`, no enquadramento de `dedo-grabado-*.webp`, e `assets/data/dedo.json`.
