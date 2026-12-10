@@ -326,7 +326,6 @@
               <button class="acc-opcion" type="button" aria-pressed="false" data-acc-set="set_sin_logo" data-nombre="Set de escritorio Nailmetry sin logotipo"><span class="acc-precio" data-precio-acc="set_sin_logo"></span><span class="acc-op-nom">Sin logotipo</span><span class="acc-op-det">La punta de la bandeja lisa, solo con el contorno azul</span></button>
               <button class="acc-opcion" type="button" aria-pressed="false" data-acc-set="set_con_logo" data-nombre="Set de escritorio Nailmetry con el nombre o logotipo de mi academia"><span class="acc-precio" data-precio-acc="set_con_logo"></span><span class="acc-op-nom">Con el nombre o el logotipo de tu academia</span><span class="acc-op-det">En azul, en la punta de la bandeja, siempre que se pueda imprimir. Te lo confirmamos antes de prepararlo</span></button>
             </div>
-            <p class="acc-nota acc-nota-item" data-acc-logo="set" hidden>Envíanos el nombre o el logotipo por WhatsApp junto con el pedido; el logotipo, mejor en SVG o en PNG de alta resolución. Antes de prepararlo te confirmamos si se puede imprimir: tiene que ser de un color y sin trazos muy finos.</p>
           </li>
           <li class="acc-item" data-foto="grande-portapinceles" data-alt="Portapinceles y limas: bote ovalado con dos compartimentos y el cuello con el logotipo de Nailmetry en relieve, en los colores elegidos">
             <img class="mini" data-pintar="mini-portapinceles" src="/assets/img/accesorios/mini-portapinceles-480.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
@@ -358,7 +357,20 @@
             <button class="acc-sel" type="button" aria-pressed="false" data-acc="soporte_fresas" data-nombre="Soporte para fresas"><span class="acc-precio" data-precio-acc="soporte_fresas"></span><span class="acc-accion">Añadir</span><span class="sr-only"> el soporte para fresas</span></button>
           </li>
         </ul>
-        <p class="acc-nota" data-acc-logo="piezas" hidden>Envíanos el logotipo o el nombre por WhatsApp junto con el pedido; el logotipo, mejor en SVG o en PNG de alta resolución. Antes de prepararlo te confirmamos si se puede imprimir: tiene que ser de un color y sin trazos muy finos. En las fotos, las piezas llevan nuestro logotipo como ejemplo.</p>
+        <div class="acc-perso-bloque" data-acc-grabado hidden>
+          <h3 id="acc-grabado-t">Tu nombre o tu logotipo</h3>
+          <p class="acc-color-ayuda">Va en la punta de la bandeja del set, en el color de los detalles, y en el cuello del portapinceles y del portaalgodón, en relieve. Toca la pieza para verla en la foto grande.</p>
+          <label class="campo-label" for="acc-nombre">Nombre de tu academia</label>
+          <input class="campo" id="acc-nombre" type="text" maxlength="16" autocomplete="organization" placeholder="Tu academia">
+          <label class="campo-label" for="acc-logo">Tu logotipo (opcional)</label>
+          <input class="campo-archivo" id="acc-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-describedby="acc-logo-nota acc-logo-aviso">
+          <p class="nota-campo" id="acc-logo-nota">Lo verás en un solo color. La imagen no sale de tu móvil: envíanosla por WhatsApp con tu pedido y te confirmamos si se puede imprimir: tiene que ser de un color y sin trazos muy finos.</p>
+          <p class="nota-campo aviso" id="acc-logo-aviso" role="status"></p>
+          <button class="enlace" type="button" id="acc-logo-quitar" hidden>Quitar el logotipo</button>
+          <fieldset class="perso-donde" data-acc-donde>
+            <legend class="campo-label">Qué va en cada pieza</legend>
+          </fieldset>
+        </div>
         <p class="acc-nota">La bandeja, el vaso y el bote solo se venden juntos, en el set. Las medidas son las del modelo 3D: la pieza impresa puede variar unas décimas de milímetro.</p>
       </div>
 
