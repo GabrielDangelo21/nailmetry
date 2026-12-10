@@ -241,12 +241,26 @@
         <div class="perso-campos" hidden>
           <label class="campo-label" for="perso-nombre">Nombre para grabar</label>
           <input class="campo" id="perso-nombre" type="text" maxlength="16" autocomplete="organization" placeholder="Tu academia" aria-describedby="perso-nota">
-          <p class="nota-campo" id="perso-nota">Hasta 16 caracteres. Va en mayúsculas en las fresas y en el soporte.</p>
-          <label class="campo-label" for="perso-logo">Tu logotipo en el soporte (opcional)</label>
+          <p class="nota-campo" id="perso-nota">Hasta 16 caracteres. Va en mayúsculas en las fresas y, si lo eliges, en el soporte y en el dedo.</p>
+          <label class="campo-label" for="perso-logo">Tu logotipo (opcional)</label>
           <input class="campo-archivo" id="perso-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-describedby="perso-logo-nota perso-logo-aviso">
-          <p class="nota-campo" id="perso-logo-nota">Mira cómo quedaría grabado, en un solo color. La imagen no sale de tu móvil: envíanosla por WhatsApp con tu elección y te confirmamos si se puede grabar con nitidez, también en el dedo.</p>
+          <p class="nota-campo" id="perso-logo-nota">Mira cómo quedaría grabado, en un solo color, en el soporte o en el dedo. La imagen no sale de tu móvil: envíanosla por WhatsApp con tu elección y te confirmamos si se puede grabar con nitidez.</p>
           <p class="nota-campo aviso" id="perso-logo-aviso" role="status"></p>
           <button class="enlace" type="button" id="perso-logo-quitar" hidden>Quitar el logotipo</button>
+          <fieldset class="perso-donde">
+            <legend class="campo-label">Qué va en cada pieza</legend>
+            <div class="perso-fila" role="radiogroup" aria-label="Soporte">
+              <span class="perso-pieza">Soporte</span>
+              <label class="opcion"><input type="radio" name="donde-soporte" value="nombre" checked><span>Nombre</span></label>
+              <label class="opcion"><input type="radio" name="donde-soporte" value="logo" disabled><span>Logotipo</span></label>
+            </div>
+            <div class="perso-fila" role="radiogroup" aria-label="Dedo">
+              <span class="perso-pieza">Dedo</span>
+              <label class="opcion"><input type="radio" name="donde-dedo" value="nombre" checked><span>Nombre</span></label>
+              <label class="opcion"><input type="radio" name="donde-dedo" value="logo" disabled><span>Logotipo</span></label>
+            </div>
+            <p class="nota-campo">Las fresas llevan siempre el nombre. Para poner el logotipo, primero elige la imagen.</p>
+          </fieldset>
           <figure class="grabado-vista">
             <svg id="vista-grabado" role="img" aria-label="Vista previa del soporte con el grabado"></svg>
             <figcaption>Así quedaría en el soporte. Vista aproximada: el grabado real es en bajo relieve, del mismo color que la pieza.</figcaption>

@@ -72,14 +72,16 @@
   const G = B.grabado;
   const CY = G ? (G.cara_cy ?? G.cy) : 0;      // centro da face da frente vista (o gravado da cliente vai centrado nela)
   let logoPerso = null;                     // { url, w, h }: o logo da cliente já em uma cor (data: URL)
-  function grabadoActual() {
+  // o que vai em cada peça: suporte e dedo são personalizações separadas (nome ou logo); as fresas levam sempre o nome
+  const destino = { soporte: 'nombre', dedo: 'nombre' };
+  function grabadoActual(pieza) {
     if (!G || !perso.checked) return null;
-    if (logoPerso) return { logo: logoPerso };
+    if (logoPerso && destino[pieza] === 'logo') return { logo: logoPerso };
     const t = persoNombre.value.trim().toLocaleUpperCase('es-ES');
     return t ? { texto: t } : null;
   }
   function baseConGrabado(n, ancho, y0) {
-    const g = grabadoActual(), m = Math.min(9, n);
+    const g = grabadoActual('soporte'), m = Math.min(9, n);
     if (!g) return [img(`/assets/img/kit/base-${m}.webp`, 0, y0, ancho, B.alto)];
     const out = [img(`/assets/img/kit/base-${m}-lisa.webp`, 0, y0, ancho, B.alto)];
     if (g.texto) {
@@ -222,6 +224,75 @@
     vistaG.setAttribute('viewBox', `0 0 ${v.ancho} ${B.alto}`);
     vistaG.replaceChildren(...baseConGrabado(n, v.ancho, 0));
     ajustarGrabado(vistaG, v.ancho);
+    pintarDedo();
+  }
+
+  // ---------- gravado no dedo: o mesmo nome ou logo, «enrolado» no cilindro do dedo ----------
+  // Foto lisa dedo-liso-1000.webp no enquadramento da foto de exemplo; /assets/data/dedo.json diz onde fica o
+  // gravado (centro e caixa do logo da Nailmetry na foto de exemplo), o eixo e o raio do dedo nessa altura e o
+  // tom. O nome ou logo é desenhado plano e depois mapeado no cilindro: perto da borda as letras se comprimem e
+  // clareiam, como na peça. Sem nome nem logo, volta a foto de exemplo (dedo com o logo da Nailmetry).
+  const figDedo = document.querySelector('.paso.perso .grabado'), fotoDedo = figDedo?.querySelector('img');
+  const capDedo = figDedo?.querySelector('figcaption'), capOrig = capDedo?.textContent, altOrig = fotoDedo?.alt;
+  const srcOrig = fotoDedo?.getAttribute('src'), srcsetOrig = fotoDedo?.getAttribute('srcset');
+  let dedoGeo = null, dedoBase = null, lienzo = null, vezDedo = 0;
+  const cargarImg = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
+  if (figDedo) {
+    // a foto vai para dentro de um <span> com o canvas por cima (como nos acessórios)
+    const wrap = document.createElement('span'); wrap.className = 'grabado-dedo';
+    fotoDedo.replaceWith(wrap); wrap.append(fotoDedo);
+    lienzo = document.createElement('canvas'); lienzo.setAttribute('aria-hidden', 'true'); lienzo.hidden = true; wrap.append(lienzo);
+  }
+  async function pintarDedo() {
+    if (!figDedo) return;
+    const g = grabadoActual('dedo'), minha = ++vezDedo;
+    if (!g) {
+      lienzo.hidden = true;
+      if (fotoDedo.getAttribute('src') !== srcOrig) { fotoDedo.setAttribute('srcset', srcsetOrig); fotoDedo.setAttribute('src', srcOrig); }
+      fotoDedo.alt = altOrig; capDedo.textContent = capOrig;
+      return;
+    }
+    try {
+      dedoGeo ||= await fetch('/assets/data/dedo.json').then(r => r.json());
+      dedoBase ||= await cargarImg('/assets/img/dedo-liso-1000.webp');
+      const logoImg = g.logo ? await cargarImg(g.logo.url) : null;
+      if (minha !== vezDedo) return;                                   // outra mudança chegou no meio
+      const D = dedoGeo, W = D.ancho, H = D.alto;
+      // 1) plano: texto (Cinzel, a altura da maiúscula do NAILMETRY da foto) ou logo na caixa do logo da Nailmetry
+      const plano = Object.assign(document.createElement('canvas'), { width: W, height: H }), p = plano.getContext('2d');
+      p.fillStyle = '#000'; p.textAlign = 'center'; p.textBaseline = 'alphabetic';
+      if (g.texto) {
+        let fs = 54;                                                     // maiúscula = 0,7 em ≈ 38 px
+        p.font = `700 ${fs}px "Cinzel Grabado", Georgia, serif`;
+        const max = D.raio * 1.35, larg = p.measureText(g.texto).width;   // cabe na frente do dedo
+        if (larg > max) { fs *= max / larg; p.font = `700 ${fs}px "Cinzel Grabado", Georgia, serif`; }
+        p.fillText(g.texto, D.dedo_cx, D.cy + fs * 0.35);
+      } else {
+        const k = Math.min(D.caja.ancho / logoImg.width, D.caja.alto / logoImg.height), w = logoImg.width * k, h = logoImg.height * k;
+        p.drawImage(logoImg, D.dedo_cx - w / 2, D.cy - h / 2, w, h);
+      }
+      const tinta = p.getImageData(0, 0, W, H).data;
+      // 2) dedo liso + tinta enrolada no cilindro: coluna x da foto ← coluna do plano no arco correspondente
+      const out = Object.assign(document.createElement('canvas'), { width: W, height: H }), o = out.getContext('2d');
+      o.drawImage(dedoBase, 0, 0, W, H);
+      const img = o.getImageData(0, 0, W, H), d = img.data, R = D.raio, escuro = 1 - D.tono;
+      for (let x = Math.max(0, D.dedo_cx - R + 1); x < Math.min(W, D.dedo_cx + R); x++) {
+        const s = (x - D.dedo_cx) / R, th = Math.asin(s), sx = Math.round(D.dedo_cx + th * R);
+        if (sx < 0 || sx >= W) continue;
+        const luz = Math.sqrt(Math.cos(th));                              // perto da borda o gravado some na curva
+        for (let y = Math.round(D.cy - D.caja.alto); y < D.cy + D.caja.alto; y++) {
+          const a = tinta[(y * W + sx) * 4 + 3] / 255; if (!a) continue;
+          const i = (y * W + x) * 4, f = 1 - a * escuro * luz;
+          d[i] *= f; d[i + 1] *= f; d[i + 2] *= f;
+        }
+      }
+      if (minha !== vezDedo) return;
+      lienzo.width = W; lienzo.height = H;
+      lienzo.getContext('2d').putImageData(img, 0, 0);
+      lienzo.hidden = false;
+      fotoDedo.alt = g.texto ? `Dedo de demostración con «${g.texto}» grabado por debajo de la uña (vista aproximada)` : 'Dedo de demostración con tu logotipo grabado por debajo de la uña (vista aproximada)';
+      capDedo.textContent = 'Así quedaría en el dedo. Vista aproximada: el grabado real es en bajo relieve, del mismo color que la pieza.';
+    } catch { lienzo.hidden = true; }                                    // sem os dados do dedo: fica a foto de exemplo
   }
   // a Cinzel chega depois: com ela carregada, o nome é medido e desenhado de novo
   document.fonts?.load('10px "Cinzel Grabado"').then(() => actualizar()).catch(() => {});
@@ -289,15 +360,28 @@
     try {
       const s = silueta(await leerImagen(f));
       if (!s) { logoAviso.textContent = 'No hemos encontrado el dibujo en la imagen. Prueba con otra, mejor con fondo blanco o transparente.'; persoLogo.value = ''; return; }
+      // com o logo novo, as duas peças passam a mostrá-lo; a cliente pode voltar uma delas para o nome
+      if (!logoPerso) { destino.soporte = destino.dedo = 'logo'; }
       logoPerso = s; logoQuitar.hidden = false;
     } catch { logoAviso.textContent = 'No hemos podido abrir esta imagen. Prueba con un PNG o un JPG.'; persoLogo.value = ''; return; }
     actualizar();
   });
-  logoQuitar?.addEventListener('click', () => { logoPerso = null; persoLogo.value = ''; logoQuitar.hidden = true; actualizar(); persoLogo.focus(); });
+  logoQuitar?.addEventListener('click', () => { logoPerso = null; destino.soporte = destino.dedo = 'nombre'; persoLogo.value = ''; logoQuitar.hidden = true; actualizar(); persoLogo.focus(); });
+  // escolha por peça: «Nombre» ou «Logotipo» (sem logo carregado, «Logotipo» fica desativado)
+  const radiosDestino = $$('input[name="donde-soporte"], input[name="donde-dedo"]');
+  radiosDestino.forEach(r => r.addEventListener('change', () => { destino[r.name.slice(6)] = r.value; actualizar(); }));
+  function pintarDestino() {
+    radiosDestino.forEach(r => {
+      if (r.value === 'logo') r.disabled = !logoPerso;
+      r.checked = destino[r.name.slice(6)] === r.value;
+    });
+  }
+  const txtDestino = pieza => (logoPerso && destino[pieza] === 'logo') ? 'logotipo' : 'nombre';
 
   // ---------- resumo, preço e WhatsApp ----------
   const enviar = $('#enviar'), WA = enviar.getAttribute('href').split('?')[0];
   function actualizar() {
+    pintarDestino();
     dibujar();
     dibujarGrabado();
     pintarUnas();
@@ -325,7 +409,7 @@
     // personalização
     const nombrePerso = persoNombre.value.trim();
     $('[data-resumen="perso"]').textContent = perso.checked
-      ? (nombrePerso ? `Sí, con «${nombrePerso}»` : 'Sí (falta el nombre)') + (logoPerso ? ' y tu logotipo en el soporte' : '')
+      ? (nombrePerso ? `Sí, con «${nombrePerso}»` : 'Sí (falta el nombre)') + `. Soporte: ${txtDestino('soporte')}; dedo: ${txtDestino('dedo')}`
       : 'No';
 
     // acessórios (seção «Accesorios», accesorios.js): entram no resumo, no total e na mensagem
@@ -365,7 +449,7 @@
       ...unas.map((id, i) => `${i + 1}. ${nomUna(id)} en ${(colores[id] || 'blanco').toLowerCase()}`),
       ...(nu && nu < UNAS_KIT ? [`Me faltan ${NUM[UNAS_KIT - nu]} por elegir.`] : []),
       perso.checked
-        ? `Personalización: sí, con el nombre «${nombrePerso || '(te lo digo por aquí)'}». ${logoPerso ? 'Quiero mi logotipo en el soporte (lo he probado en la web): te lo envío por aquí.' : 'Si quiero el logotipo en el soporte, te lo envío por aquí.'}`
+        ? `Personalización: sí, con el nombre «${nombrePerso || '(te lo digo por aquí)'}» en las fresas. Soporte: con mi ${txtDestino('soporte')}. Dedo: con mi ${txtDestino('dedo')}.${logoPerso && (destino.soporte === 'logo' || destino.dedo === 'logo') ? ' Te envío el logotipo por aquí (lo he probado en la web).' : ''}`
         : 'Personalización: no',
       ...(acc.lista.length ? [`Accesorios: ${acc.texto}`] : []),
       ...(acc.conLogo ? ['Para los accesorios te envío el logotipo o el nombre de mi academia por aquí.'] : []),
