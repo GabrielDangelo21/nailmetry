@@ -14,7 +14,10 @@ import sharp from 'sharp';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'brand/photos/fotos.json'), 'utf8'));
-const OUT = path.join(ROOT, 'website/assets/img/kit');
+// LISAS=1: só as fresas, a partir das fotos de haste lisa (foto_lisa em fotos.json, as do kit sem logo do DM Atelier),
+// gravadas em brand/photos/_fresas-lisas/ para o build-fresas-lisas.mjs; nada do site é sobrescrito
+const LISAS = !!process.env.LISAS;
+const OUT = path.join(ROOT, LISAS ? 'brand/photos/_fresas-lisas' : 'website/assets/img/kit');
 const DATA = path.join(ROOT, 'website/assets/data');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nailmetry-config-'));
 const PX_MM = 13.65;          // px por mm nas fotos originais (base e fresas)
@@ -282,10 +285,10 @@ async function main() {
   };
   for (const n of [6, 7, 8, 9]) {
     const v = bases[n];
-    await sharp(v.rgba, { raw: { width: v.ancho, height: bases.alto, channels: 4 } })
+    if (!LISAS) await sharp(v.rgba, { raw: { width: v.ancho, height: bases.alto, channels: 4 } })
       .resize({ width: Math.round(v.ancho * k) }).webp({ quality: 84, alphaQuality: 90, smartSubsample: true })
       .toFile(path.join(OUT, `base-${n}.webp`));
-    await sharp(v.lisa, { raw: { width: v.ancho, height: bases.alto, channels: 4 } })
+    if (!LISAS) await sharp(v.lisa, { raw: { width: v.ancho, height: bases.alto, channels: 4 } })
       .resize({ width: Math.round(v.ancho * k) }).webp({ quality: 84, alphaQuality: 90, smartSubsample: true })
       .toFile(path.join(OUT, `base-${n}-lisa.webp`));
     geo.base.variantes[n] = { ancho: r(v.ancho), furos_x: v.furos_x.map(r) };
@@ -297,7 +300,8 @@ async function main() {
       const m = prof, l = profile(path.join(CFG.modelos, f.stl_luva)), off = m.alto - l.alto;
       prof = { alto: m.alto, rmax: Math.max(m.rmax, l.rmax), r: z => Math.max(m.r(z), l.r(z - off)) };
     }
-    const file = decode(f.foto);
+    if (LISAS && !f.foto_lisa) continue;
+    const file = decode(LISAS ? f.foto_lisa : f.foto);
     const { cx, top, bottom } = await locate(file);
     const { width: w, height: h } = await sharp(file).metadata();
     // escala desta foto: comprimento na foto ÷ altura do STL (cada foto pode ter outra distância ou resolução)
@@ -330,7 +334,7 @@ async function main() {
     geo.fresas[f.id] = { ancho: +(area.width * kf).toFixed(1), alto: +(area.height * kf).toFixed(1) };
     console.log(`${f.id.padEnd(34)} ${prof.alto.toFixed(0)} mm, ${(area.height / SF).toFixed(0)} mm acima do furo`);
   }
-  fs.writeFileSync(path.join(DATA, 'configurador.json'), JSON.stringify(geo, null, 2) + '\n');
+  if (!LISAS) fs.writeFileSync(path.join(DATA, 'configurador.json'), JSON.stringify(geo, null, 2) + '\n');
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log('base:', geo.base);
 }

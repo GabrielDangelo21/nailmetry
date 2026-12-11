@@ -141,7 +141,9 @@
     });
     gFresas.replaceChildren(...guias, ...elegidas.map((id, i) => {
       const f = geo.fresas[id];
-      const el = img(`/assets/img/kit/${id}.webp`, xs[i] - f.ancho / 2, alturaFresas - f.alto, f.ancho, f.alto, id === ultima ? 'entra' : '');
+      // com o nome da cliente, a foto da fresa com a haste lisa (sem o NAILMETRY gravado), para o nome dela ficar sozinho
+      const lisa = perso.checked && persoNombre.value.trim() ? '-lisa' : '';
+      const el = img(`/assets/img/kit/${id}${lisa}.webp`, xs[i] - f.ancho / 2, alturaFresas - f.alto, f.ancho, f.alto, id === ultima ? 'entra' : '');
       const t = document.createElementNS(NS, 'title'); t.textContent = nombre(id); el.append(t);
       return el;
     }));

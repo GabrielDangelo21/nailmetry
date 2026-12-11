@@ -30,3 +30,4 @@ porque os scripts usam a largura real de cada foto e a escala das fresas vem do 
 Máscaras do seletor de cores: `accesorios/<id>-mascara.webp` (vermelho = corpo, verde = detalhes), geradas pelo mesmo script.
 Dedo liso (prévia do gravado no dedo): `node brand/scripts/build-dedo.mjs` gera `dedo-liso-600/1000.webp` a partir de `Photos/Dedo/Dedo.JPEG`, no enquadramento de `dedo-grabado-*.webp`, e `assets/data/dedo.json`.
 Acessórios sem o logo da Nailmetry (prévia do nome ou logo da cliente): `node brand/scripts/build-accesorios-liso.mjs` gera `accesorios/<id>-liso-600/1200.webp`, `<id>-liso-mascara.webp` e `assets/data/accesorios-grabado.json` (rodar depois do `build-accesorios.mjs`).
+Fresas com a haste lisa (prévia do nome nas hastes): `LISAS=1 node brand/scripts/build-configurador.mjs` e depois `node brand/scripts/build-fresas-lisas.mjs` geram `kit/<id>-lisa.webp` a partir das fotos das fresas do kit sem logo (DM Atelier).
