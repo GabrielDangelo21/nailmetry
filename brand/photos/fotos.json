@@ -6,56 +6,64 @@
       "nombre": "Llama",
       "foto": "01_chama_inteira",
       "detalle": "01_chama_detalhe",
-      "stl": "01_chama_Nailmetry.stl"
+      "stl": "01_chama_Nailmetry.stl",
+      "foto_lisa": "01_olive_diamant_entier"
     },
     {
       "id": "02-llama-fina",
       "nombre": "Llama fina",
       "foto": "02_chama_fina_inteira",
       "detalle": "02_chama_fina_detalhe",
-      "stl": "02_chama_fina_Nailmetry.stl"
+      "stl": "02_chama_fina_Nailmetry.stl",
+      "foto_lisa": "02_flamme_diamant_fine_entier"
     },
     {
       "id": "07-llama-puntiaguda",
       "nombre": "Llama puntiaguda",
       "foto": "07_chama_pontuda_inteira",
       "detalle": "07_chama_pontuda_detalhe",
-      "stl": "07_chama_pontuda_Nailmetry.stl"
+      "stl": "07_chama_pontuda_Nailmetry.stl",
+      "foto_lisa": "07_flamme_diamant_pointue_entier"
     },
     {
       "id": "08-llama-diamantada",
       "nombre": "Llama diamantada",
       "foto": "08_chama_diamantada_inteira",
       "detalle": "08_chama_diamantada_detalhe",
-      "stl": "08_chama_diamantada_Nailmetry.stl"
+      "stl": "08_chama_diamantada_Nailmetry.stl",
+      "foto_lisa": "08_flamme_diamant_courte_entier"
     },
     {
       "id": "09-llama-carburo-corte-cruzado",
       "nombre": "Llama de carburo, corte cruzado",
       "foto": "09_carbide_corte_cruzado_inteira",
       "detalle": "09_carbide_corte_cruzado_detalhe",
-      "stl": "09_chama_carbide_corte_cruzado_Nailmetry.stl"
+      "stl": "09_chama_carbide_corte_cruzado_Nailmetry.stl",
+      "foto_lisa": "09_tonneau_carbure_coupe_croisee_entier"
     },
     {
       "id": "04-mazorca",
       "nombre": "Mazorca",
       "foto": "04_chama_carbide_inteira",
       "detalle": "04_chama_carbide_detalhe",
-      "stl": "04b_chama_carbide_cabeca_corn_Nailmetry.stl"
+      "stl": "04b_chama_carbide_cabeca_corn_Nailmetry.stl",
+      "foto_lisa": "04_flamme_carbure_entier"
     },
     {
       "id": "06-pino",
       "nombre": "Pino",
       "foto": "06_pinheiro_inteira",
       "detalle": "06_pinheiro_detalhe",
-      "stl": "06_pinheiro_Nailmetry.stl"
+      "stl": "06_pinheiro_Nailmetry.stl",
+      "foto_lisa": "06_sapin_carbure_entier"
     },
     {
       "id": "03-bola",
       "nombre": "Bola",
       "foto": "03_bola_inteira",
       "detalle": "03_bola_detalhe",
-      "stl": "03_bola_Nailmetry.stl"
+      "stl": "03_bola_Nailmetry.stl",
+      "foto_lisa": "03_boule_diamant_entier"
     },
     {
       "id": "05-mandril-lija",
@@ -64,7 +72,8 @@
       "detalle": "05_mandril_reto_detalhe",
       "stl": "05_mandril_reto_Nailmetry.stl",
       "stl_luva": "05_lixa_luva_43mm_original.stl",
-      "_nota": "Foto JPEG reduzida (1536 × 2048). A banda de lija (43 mm) fica no topo do mandril."
+      "_nota": "Foto JPEG reduzida (1536 × 2048). A banda de lija (43 mm) fica no topo do mandril.",
+      "foto_lisa": "05_mandrin_droit_entier"
     }
   ],
   "base": {
@@ -95,7 +104,8 @@
     "G:/Nailmetry/Arquivos e fotos/Photos/Fresas y base",
     "G:/Nailmetry/Arquivos e fotos/Photos/Dedo",
     "G:/Nailmetry/Arquivos e fotos/Photos/Limas",
-    "G:/Nailmetry/Arquivos e fotos/Photos/Uñas"
+    "G:/Nailmetry/Arquivos e fotos/Photos/Uñas",
+    "G:/Programacao/DMAtelier/Arquivos e fotos/Photo/Embouts et support"
   ],
   "kit": {
     "id": "kit-montado",
@@ -200,5 +210,6 @@
       "G:/Nailmetry/Arquivos e fotos/Arquivos para imprimir/Estudio Nailmetry/Porta-algodão e cotonetes/Photo"
     ],
     "_grandes": "Fotos grandes de cada peça (09/12): aparecem na foto grande da seção quando a cliente toca na peça. Quadrado automático completado em 4:5 com o fundo."
-  }
+  },
+  "_foto_lisa": "foto_lisa: a mesma fresa do kit sem logo (fotos do DM Atelier, haste lisa), para a prévia do nome nas hastes. Gerar com LISAS=1 node brand/scripts/build-configurador.mjs e depois node brand/scripts/build-fresas-lisas.mjs."
 }
