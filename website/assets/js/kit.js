@@ -145,7 +145,31 @@
       const t = document.createElementNS(NS, 'title'); t.textContent = nombre(id); el.append(t);
       return el;
     }));
+    nombreEnFresas(xs);
     ultima = null;
+  }
+  // nome nas hastes das fresas (as fresas levam sempre o nome quando o kit é personalizado): gravado cortado, em
+  // Cinzel maiúscula de 3,5 mm, lido de baixo para cima, começando 5 mm acima do suporte, até 44 mm de comprimento
+  // (como no pedido Sismy Essence)
+  function nombreEnFresas(xs) {
+    if (!perso.checked) return;
+    const texto = persoNombre.value.trim().toLocaleUpperCase('es-ES'); if (!texto) return;
+    const mm = geo.escala_px_mm, max = 44 * mm;
+    elegidas.forEach((id, i) => {
+      const t = document.createElementNS(NS, 'text');
+      let fs = 3.5 / 0.7 * mm;                                         // maiúscula da Cinzel = 0,7 em
+      t.setAttribute('class', 'grabado-txt'); t.setAttribute('opacity', (1 - (G?.tono ?? 0.5)).toFixed(2));
+      t.setAttribute('font-size', fs); t.setAttribute('text-anchor', 'start');
+      t.textContent = texto;
+      gFresas.append(t);
+      const largo = t.getComputedTextLength();
+      if (largo > max) { fs *= max / largo; t.setAttribute('font-size', fs); }
+      // o texto começa em (haste, y0) e é girado −90° em volta desse ponto: lê de baixo para cima, e o
+      // deslocamento de 0,35 em vira lateral, o que centra a maiúscula na haste
+      const y0 = alturaFresas - 5 * mm;                                // começo do nome, 5 mm acima do suporte
+      t.setAttribute('x', xs[i]); t.setAttribute('y', y0 + fs * 0.35);
+      t.setAttribute('transform', `rotate(-90 ${xs[i]} ${y0})`);
+    });
   }
 
   botones.forEach(b => b.addEventListener('click', () => {
