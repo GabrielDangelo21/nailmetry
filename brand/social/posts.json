@@ -632,6 +632,56 @@
       "tema": "Accesorios",
       "titulo": "Paleta para tips y gel",
       "texto": "Bote de gel, diez canales para las tips y apoyo para el pincel. Desde 12 €."
+    },
+    {
+      "id": "roteiro-20261215-soporte-para-torno",
+      "layout": "roteiro",
+      "titulo": "Soporte para torno",
+      "texto": "Gravar terça 15/12, publicar sexta 18/12 às 13:30",
+      "tomadas": [
+        [
+          "1",
+          "Mão gira o soporte até ficar de frente",
+          "4 s",
+          "de frente, um pouco de cima",
+          "Hecho para tu torno"
+        ],
+        [
+          "2",
+          "Dedo desce pela cuna inclinada",
+          "4 s",
+          "bem perto, de lado",
+          "La unidad va de pie"
+        ],
+        [
+          "3",
+          "Mão inclina e mostra o cabo por baixo",
+          "4 s",
+          "bem perto, de lado",
+          "El cable, por debajo"
+        ],
+        [
+          "4",
+          "Dedo passa pelo apoio da frente",
+          "4 s",
+          "bem perto, de frente",
+          "Aquí descansa la pieza"
+        ],
+        [
+          "5",
+          "4 fresas nos furos (ou furos vazios)",
+          "4 s",
+          "de cima",
+          "Cuatro huecos para fresas"
+        ],
+        [
+          "6",
+          "Soporte parado, logo de frente (capa)",
+          "4 s",
+          "de frente",
+          "Soporte para torno / Enlace en la bio"
+        ]
+      ]
     }
   ]
 }
