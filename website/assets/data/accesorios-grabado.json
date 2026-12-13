@@ -29,5 +29,25 @@
     "eje": 867,
     "raio": 204,
     "tono": 0.75
+  },
+  "grande-soporte-torno": {
+    "tipo": "color",
+    "cx": 599,
+    "cy": 1176,
+    "ancho": 600,
+    "alto": 82,
+    "eje": 603,
+    "raio": 466,
+    "tono": 0.8
+  },
+  "grande-paleta-tips": {
+    "tipo": "color",
+    "cx": 411,
+    "cy": 862,
+    "ancho": 353,
+    "alto": 66,
+    "eje": 616,
+    "raio": 520,
+    "tono": 0.8
   }
 }

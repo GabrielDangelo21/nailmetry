@@ -80,7 +80,21 @@ async function processa(id, tipo, zona, caixa, modo = 'liga') {
   let tom = 0, nt = 0;
   // (no relevo o tom fica fixo: escurecer 25% dá a sombra do relevo da foto)
   if (tipo === 'relieve') { tom = 0.75; nt = 1; }
-  if (tipo === 'color') await preencher(data, W, H, alvo, valido);
+  if (tipo === 'color' && modo === 'linha') {
+    // faixa lisa na horizontal (frente do suporte do torno): cada linha é refeita ligando a cor à esquerda e à
+    // direita do logo; assim a sombra da borda de cima, que corta o logo, continua no lugar
+    const F = 14, xa = x0 - 10, xb = x1 + 10;
+    const med = (xi, xf, y) => { const v = [0, 0, 0]; let k = 0; for (let x = xi; x <= xf; x++) { const j = y * W + x; if (!valido[j]) continue; for (let c = 0; c < 3; c++) v[c] += data[j * 3 + c]; k++; } return k ? v.map(t => t / k) : null; };
+    for (let y = y0 - 8; y <= y1 + 8; y++) {
+      let esq = med(xa - F, xa - 1, y), dir = med(xb + 1, xb + F, y);
+      if (!esq && !dir) continue; esq ||= dir; dir ||= esq;
+      for (let x = xa; x <= xb; x++) {
+        const j = y * W + x; if (!alvo[j]) continue;
+        const t = (x - xa) / (xb - xa);
+        for (let c = 0; c < 3; c++) data[j * 3 + c] = Math.round(esq[c] * (1 - t) + dir[c] * t);
+      }
+    }
+  } else if (tipo === 'color') await preencher(data, W, H, alvo, valido);
   else {
     // gola: cada coluna da caixa é refeita ligando a cor logo acima e logo abaixo do logo (a gola é lisa na vertical);
     // nas laterais, mistura de 10 px com a foto
@@ -121,5 +135,9 @@ async function processa(id, tipo, zona, caixa, modo = 'liga') {
 await processa('set', 'color', [0.31, 0.71, 0.75, 0.785]);
 await processa('grande-portapinceles', 'relieve', [0, 0, 1, 1], [480, 518, 745, 572]);
 await processa('grande-portaalgodon', 'relieve', [0, 0, 1, 1], [705, 458, 1025, 528], 'mediana');
+// soporte para torno e paleta para tips (13/12): logo impresso na cor dos detalhes, como no set
+// (na paleta, a zona para antes do «E» e depois do apoio do pincel: as letras D e E ficam)
+await processa('grande-soporte-torno', 'color', [0.2, 0.74, 0.8, 0.82], null, 'linha');
+await processa('grande-paleta-tips', 'color', [0.18, 0.535, 0.505, 0.6]);
 fs.writeFileSync(path.join(ROOT, 'website/assets/data/accesorios-grabado.json'), JSON.stringify(GEO, null, 2) + '\n');
 console.log('ok');
