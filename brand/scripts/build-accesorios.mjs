@@ -4,6 +4,8 @@
 // de uma foto do conjunto (ainda não há foto de cada peça sozinha). O fundo vai para o azul da marca (grade).
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -42,8 +44,17 @@ async function fundo(file) {
 }
 // procura a foto em origen e depois em origens (as fotos de cada peça ficam na pasta de impressão dela)
 const PASTAS = [CFG.origen, ...(CFG.origens || [])];
+// HEIC (original do iPhone): convertido uma vez pelo ffmpeg para um JPEG temporário (o sharp não lê HEIC)
+const TMP = path.join(os.tmpdir(), 'nailmetry-accesorios');
 const src = name => {
-  for (const dir of PASTAS) for (const ext of ['.JPEG', '.jpeg', '.JPG', '.jpg']) { const f = path.join(dir, name + ext); if (fs.existsSync(f)) return f; }
+  for (const dir of PASTAS) for (const ext of ['.JPEG', '.jpeg', '.JPG', '.jpg', '.HEIC', '.heic']) {
+    const f = path.join(dir, name + ext); if (!fs.existsSync(f)) continue;
+    if (!/\.heic$/i.test(f)) return f;
+    fs.mkdirSync(TMP, { recursive: true });
+    const jpg = path.join(TMP, `${name}.jpg`);
+    if (!fs.existsSync(jpg)) execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', f, '-frames:v', '1', '-q:v', '1', jpg]);
+    return jpg;
+  }
   throw new Error(`Foto ${name} não encontrada em ${PASTAS.join(', ')}`);
 };
 // suaviza as linhas de camada da impressão 3D só nas superfícies lisas: onde a foto difere pouco da versão

@@ -25,13 +25,13 @@
   $$('[data-precio-perso]').forEach(el => { el.textContent = extra != null ? ` (+${eur(extra)})` : ''; });
 
   // ---------- nome ou logo da cliente nos acessórios (bloco próprio; vem preenchido do kit) ----------
-  // peças personalizáveis: set com logo (ponta da bandeja) e as peças com a casinha marcada (gola)
-  const FOTO = { set: 'set', portapinceles: 'grande-portapinceles', portaalgodon: 'grande-portaalgodon' };
-  const NOME_PECA = { set: 'Set', portapinceles: 'Portapinceles', portaalgodon: 'Portaalgodón' };
-  const grabado = { nombre: '', logo: null, destino: { set: 'nombre', portapinceles: 'nombre', portaalgodon: 'nombre' } };
+  // peças personalizáveis: set com logo (ponta da bandeja) e as peças com a casinha marcada (gola, frente do suporte do torno, ao lado do pote da paleta)
+  const FOTO = { set: 'set', portapinceles: 'grande-portapinceles', portaalgodon: 'grande-portaalgodon', soporte_torno: 'grande-soporte-torno', paleta_tips: 'grande-paleta-tips' };
+  const NOME_PECA = { set: 'Set', portapinceles: 'Portapinceles', portaalgodon: 'Portaalgodón', soporte_torno: 'Soporte para torno', paleta_tips: 'Paleta' };
+  const grabado = { nombre: '', logo: null, destino: { set: 'nombre', portapinceles: 'nombre', portaalgodon: 'nombre', soporte_torno: 'nombre', paleta_tips: 'nombre' } };
   const usaLogo = id => !!grabado.logo && grabado.destino[id] === 'logo';
   const bloque = $('[data-acc-grabado]'), inNombre = $('#acc-nombre'), inLogo = $('#acc-logo'), quitar = $('#acc-logo-quitar'), aviso = $('#acc-logo-aviso'), donde = $('[data-acc-donde]');
-  const activos = () => [...(set === 'set_con_logo' ? ['set'] : []), ...['portapinceles', 'portaalgodon'].filter(id => elegidas.has(id) && persoDe(id)?.checked)];
+  const activos = () => [...(set === 'set_con_logo' ? ['set'] : []), ...['portapinceles', 'portaalgodon', 'soporte_torno', 'paleta_tips'].filter(id => elegidas.has(id) && persoDe(id)?.checked)];
   function pintarGrabado() {
     const ids = activos();
     const abrir = ids.length && bloque.hidden;

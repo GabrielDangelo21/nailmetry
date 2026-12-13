@@ -7,10 +7,12 @@
   "personalizacion": 15,
   "max_fresas": 9,
   "accesorios": {
-    "_nota": "Línea Estudio Nailmetry (sección Accesorios), precios finales sin IVA según docs/estudio-nailmetry-para-o-site.md (07/12/2026). Set = bandeja con soporte para fresas, vaso y bote impresos en una sola pieza (tapa suelta), sin logotipo o con el de la academia; el vaso, el bote y la bandeja no se venden sueltos. Piezas sueltas: soporte para fresas, portapinceles y portaalgodón. personalizacion_pieza = nombre o logotipo de la academia en el cuello del portapinceles o del portaalgodón, por pieza.",
+    "_nota": "Línea Estudio Nailmetry (sección Accesorios), precios finales sin IVA según docs/estudio-nailmetry-para-o-site.md (07/12/2026). Set = bandeja con soporte para fresas, vaso y bote impresos en una sola pieza (tapa suelta), sin logotipo o con el de la academia; el vaso, el bote y la bandeja no se venden sueltos. Piezas sueltas: soporte para fresas, portapinceles, portaalgodón y, desde el 13/12/2026, soporte para torno y paleta para tips. personalizacion_pieza = nombre o logotipo de la academia en el cuello del portapinceles o del portaalgodón, delante del soporte para torno o junto al bote de la paleta, por pieza.",
     "soporte_fresas": 12,
     "portapinceles": 15,
     "portaalgodon": 12,
+    "soporte_torno": 20,
+    "paleta_tips": 12,
     "personalizacion_pieza": 3,
     "set_sin_logo": 35,
     "set_con_logo": 40

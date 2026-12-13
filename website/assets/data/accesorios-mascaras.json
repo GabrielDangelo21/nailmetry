@@ -16,6 +16,14 @@
     "cuerpo": 182,
     "detalle": 36
   },
+  "grande-soporte-torno": {
+    "cuerpo": 145,
+    "detalle": 39
+  },
+  "grande-paleta-tips": {
+    "cuerpo": 159,
+    "detalle": 45
+  },
   "mini-set": {
     "cuerpo": 160,
     "detalle": 36
@@ -31,5 +39,13 @@
   "mini-portaalgodon": {
     "cuerpo": 156,
     "detalle": 34
+  },
+  "mini-soporte-torno": {
+    "cuerpo": 145,
+    "detalle": 39
+  },
+  "mini-paleta-tips": {
+    "cuerpo": 159,
+    "detalle": 44
   }
 }
