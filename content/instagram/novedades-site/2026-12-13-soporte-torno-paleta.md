@@ -21,7 +21,7 @@ Medidas: 150 × 147 mm, 131 mm de alto.
 **Paleta para tips y gel**: 12 €, ou 15 € com o nome ou logo da academia («Con el nombre o el logotipo de tu
 academia junto al bote (+3 €)»).
 «Una placa para trabajar a mano: un hueco con escalón para el bote de gel, de hasta 67 mm de base, diez canales
-abiertos para las tips, cinco por mano, y dos apoyos para dejar el pincel. Junto al bote lleva nuestro logotipo
+abiertos para las tips, cinco por mano, marcados con D (derecha) e I (izquierda), y dos apoyos para dejar el pincel. Junto al bote lleva nuestro logotipo
 en azul.»
 Medidas: 192 × 99 mm, 28 mm de alto.
 
@@ -33,8 +33,9 @@ Texto de abertura da seção agora termina com «…y además un soporte para el
   próprio torno escondido sob o apoio; 4 furos para fresas; 10 calhas para tips; apoio do pincel; qualquer
   uma das 15 cores ao mesmo preço; nome ou logo da academia por +3 €.
 - Não dizer que serve para outros tornos (pedir para escrever antes), nem prazo, peso, limpeza ou resistência.
-- Na paleta, as calhas têm as letras **D** e **E** (direita/esquerda em português). Em espanhol a esquerda é
-  «izquierda»: não explicar o E no post enquanto o dono não decidir se troca para «I» nas próximas impressões.
+- Na paleta, as calhas têm **D** e **I** (derecha, izquierda) desde 13/12; o site diz «marcados con D (derecha) e I
+  (izquierda)». As fotos do site foram retocadas (E → I). As fotos originais ainda mostram a impressão antiga com
+  D e E: nos posts, usar as do site ou uma foto nova, nunca as originais com o E de perto.
 
 ## Fotos reais
 
