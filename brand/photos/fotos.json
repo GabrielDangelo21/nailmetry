@@ -7,7 +7,8 @@
       "foto": "01_chama_inteira",
       "detalle": "01_chama_detalhe",
       "stl": "01_chama_Nailmetry.stl",
-      "foto_lisa": "01_olive_diamant_entier"
+      "foto_lisa": "01_olive_diamant_entier",
+      "largo_mm": 139
     },
     {
       "id": "02-llama-fina",
@@ -15,7 +16,8 @@
       "foto": "02_chama_fina_inteira",
       "detalle": "02_chama_fina_detalhe",
       "stl": "02_chama_fina_Nailmetry.stl",
-      "foto_lisa": "02_flamme_diamant_fine_entier"
+      "foto_lisa": "02_flamme_diamant_fine_entier",
+      "largo_mm": 153
     },
     {
       "id": "07-llama-puntiaguda",
@@ -23,7 +25,8 @@
       "foto": "07_chama_pontuda_inteira",
       "detalle": "07_chama_pontuda_detalhe",
       "stl": "07_chama_pontuda_Nailmetry.stl",
-      "foto_lisa": "07_flamme_diamant_pointue_entier"
+      "foto_lisa": "07_flamme_diamant_pointue_entier",
+      "largo_mm": 156
     },
     {
       "id": "08-llama-diamantada",
@@ -31,7 +34,8 @@
       "foto": "08_chama_diamantada_inteira",
       "detalle": "08_chama_diamantada_detalhe",
       "stl": "08_chama_diamantada_Nailmetry.stl",
-      "foto_lisa": "08_flamme_diamant_courte_entier"
+      "foto_lisa": "08_flamme_diamant_courte_entier",
+      "largo_mm": 141
     },
     {
       "id": "09-llama-carburo-corte-cruzado",
@@ -39,7 +43,8 @@
       "foto": "09_carbide_corte_cruzado_inteira",
       "detalle": "09_carbide_corte_cruzado_detalhe",
       "stl": "09_chama_carbide_corte_cruzado_Nailmetry.stl",
-      "foto_lisa": "09_tonneau_carbure_coupe_croisee_entier"
+      "foto_lisa": "09_tonneau_carbure_coupe_croisee_entier",
+      "largo_mm": 172
     },
     {
       "id": "04-mazorca",
@@ -47,7 +52,8 @@
       "foto": "04_chama_carbide_inteira",
       "detalle": "04_chama_carbide_detalhe",
       "stl": "04b_chama_carbide_cabeca_corn_Nailmetry.stl",
-      "foto_lisa": "04_flamme_carbure_entier"
+      "foto_lisa": "04_flamme_carbure_entier",
+      "largo_mm": 144
     },
     {
       "id": "06-pino",
@@ -55,7 +61,8 @@
       "foto": "06_pinheiro_inteira",
       "detalle": "06_pinheiro_detalhe",
       "stl": "06_pinheiro_Nailmetry.stl",
-      "foto_lisa": "06_sapin_carbure_entier"
+      "foto_lisa": "06_sapin_carbure_entier",
+      "largo_mm": 157
     },
     {
       "id": "03-bola",
@@ -63,7 +70,8 @@
       "foto": "03_bola_inteira",
       "detalle": "03_bola_detalhe",
       "stl": "03_bola_Nailmetry.stl",
-      "foto_lisa": "03_boule_diamant_entier"
+      "foto_lisa": "03_boule_diamant_entier",
+      "largo_mm": 118
     },
     {
       "id": "05-mandril-lija",
@@ -73,7 +81,8 @@
       "stl": "05_mandril_reto_Nailmetry.stl",
       "stl_luva": "05_lixa_luva_43mm_original.stl",
       "_nota": "Foto JPEG reduzida (1536 × 2048). A banda de lija (43 mm) fica no topo do mandril.",
-      "foto_lisa": "05_mandrin_droit_entier"
+      "foto_lisa": "05_mandrin_droit_entier",
+      "largo_mm": 127
     }
   ],
   "base": {

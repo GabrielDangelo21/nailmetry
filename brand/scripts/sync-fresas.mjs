@@ -13,7 +13,8 @@ const html = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const items = CFG.fresas.map(f => `          <li><button type="button" class="fresa" data-id="${f.id}" data-nombre="${esc(f.nombre)}" aria-pressed="false">
             <img src="/assets/img/fresas/${f.id}-detalle-600.webp" width="600" height="600" loading="eager" decoding="async" alt="">
-            <span class="fresa-name">${esc(f.nombre)}</span>
+            <span class="fresa-name">${esc(f.nombre)}</span>${f.largo_mm ? `
+            <span class="fresa-medida">${f.largo_mm}&nbsp;mm</span>` : ''}
           </button></li>`).join('\n');
 
 const re = /(<ul class="fresas-grid"[^>]*>)[\s\S]*?<\/ul>/;
