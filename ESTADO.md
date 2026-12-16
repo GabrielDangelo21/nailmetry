@@ -1,18 +1,20 @@
 # Estado do projeto Nailmetry
 
-Atualizado em 10/12/2026. Resumo curto; o histórico completo está em `docs/DECISIONS.md`.
+Atualizado em 16/12/2026. Resumo curto; o histórico completo está em `docs/DECISIONS.md`.
 
 ## Feito
 - Identidade da marca aprovada (logotipo A; navy, champagne, marfim; Montserrat + Manrope).
-- Site no ar em https://nailmetry.netlify.app (último commit publicado: f77436b, 10/12):
+- Site no ar em https://nailmetry.netlify.app (último commit publicado: 798ccca, 13/12):
   - configurador «Monta tu kit»: 6 a 9 fresas, 4 a 6 unhas com cor, nome gravado, resumo e WhatsApp;
   - preços: kit 50 €, fresa ou unha extra 5 €, cores 10 €, personalização 15 €;
   - Accesorios (08/12): set 35/40 €, soporte para fresas 12 €, portapinceles 15/18 €,
     portaalgodón 12/15 €;
   - seletor de cores dos acessórios (09/12): 15 cores PLA Matte, corpo e detalhes, foto grande da
     peça tocada;
-  - prévia do gravado (10 e 11/12): nome em Cinzel ou logo da cliente em uma cor, no suporte e no dedo (cortado), escolhendo nome ou logo para cada peça; nome também nas hastes das fresas;
+  - prévia do gravado (10 e 11/12): nome em Cinzel ou logo da cliente em uma cor, no suporte e no dedo (cortado), escolhendo nome ou logo para cada peça; nome também nas hastes das fresas, que trocam para a foto de haste lisa (fotos do kit sem logo do DM Atelier) quando há nome;
+  - soporte para torno 20/23 € e paleta para tips 12/15 € (13/12), com cores e prévia do nome;
   - prévia do nome ou logo nos acessórios (10/12): Lora Bold; set na cor dos detalhes (ou ponta lisa com «Sin logotipo»), golas em alto relevo;
+  - medidas de cada peça do kit, de cada fresa e dos acessórios (16/12, tabela em `docs/medidas-produtos.md`);
   - Aviso legal e Privacidad com titular Kleitiane, país España.
 - PayPal Business funcionando de ponta a ponta: fatura, pagamento e retirada para o ING
   (taxa real: 0,35 € + 2,9%).
@@ -28,7 +30,8 @@ Atualizado em 10/12/2026. Resumo curto; o histórico completo está em `docs/DEC
 - Reels «Tu academia» (pronto) e «Del diseño a la pieza» ainda não postados.
 - Impressão de uma unha natural inteira para confirmar que não solta mais do dedo.
 - Teste dos furos do porta-fresas com fresas reais.
-- Sem commit na pasta: `.claude/launch.json`, `docs/DECISIONS.md` (seção do seletor),
+- Sem commit na pasta: `.claude/launch.json`, `docs/DECISIONS.md` (hashes das últimas publicações),
+  `brand/photos/_fresas-lisas/` (intermediários das fresas lisas, gerados por script),
   `content/instagram/novedades-site/`, `docs/cores-acessorios/` e
   `docs/estudio-nailmetry-para-o-site.md` (tem custos internos: não versionar como está).
 
@@ -42,7 +45,8 @@ Atualizado em 10/12/2026. Resumo curto; o histórico completo está em `docs/DEC
 - Confirmar o limite de 16 caracteres do nome gravado e o nome «cuadrada afilada».
 - Planilha de custos: pintura, personalização (com o dedo gravado) e embalagem.
 - Registro da atividade (BCE) antes de pensar em Stripe ou IVA.
-- Acessórios sem foto ainda: bandeja de ferramentas, suporte do torno e paleta de tips.
+- Acessórios sem foto ainda: bandeja de ferramentas.
+- Paleta de tips: calhas D e I (13/12) nos arquivos de impressão e no site (fotos retocadas; as originais ainda têm o E).
 - Trocar o desenho da primeira tela do site por foto; dar nome às fotos IMG_6136 a 6139 do dedo.
 - Carrosséis 04 e 06 do lançamento sem texto alternativo (corrigir pelo celular).
 
