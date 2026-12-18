@@ -286,3 +286,11 @@ Preços definidos pelo dono, em `website/assets/data/precios.json`:
 - Configurador: comprimento de cada fresa embaixo do nome (`largo_mm` em `brand/photos/fotos.json`, escrito por `sync-fresas.mjs`).
 - Accesorios corrigidos pelos arquivos atuais: set 109 de alto (era 106), soporte para fresas 57 × 87 × 23 (era 56 × 87 × 22), paleta 193 × 100 (era 192 × 99).
 - As limas: o modelo tem 280 × 44 mm, mas o `Lixas.3mf` reduz a 70,7%: a lima impressa tem 198 × 31. Espessura não publicada (conferir na peça pronta).
+
+## Fresas numeradas no configurador (publicado em 18/12/2026, commit ec706a2; pedido do dono)
+
+- Pedido do dono: numerar as fresas de «Monta tu kit» para facilitar a escolha pelas clientes (ex.: «la 1, la 4 y la 6»).
+- Número fixo na ordem da grade, antes do nome: 1. Llama, 2. Llama fina, 3. Llama puntiaguda, 4. Llama diamantada, 5. Llama de carburo, corte cruzado, 6. Mazorca, 7. Pino, 8. Bola, 9. Mandril con banda de lija. Gerado por `brand/scripts/sync-fresas.mjs` (atributo `data-num`).
+- A mensagem do WhatsApp lista as fresas com esse número (antes numerava pela ordem no suporte).
+- O selo no canto da fresa escolhida passou a ser um visto (✓) em vez da ordem no suporte, para não haver dois números diferentes na mesma fresa.
+- Nota para o Instagram: `content/instagram/novedades-site/2026-12-18-fresas-numeradas.md`.
