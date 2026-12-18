@@ -492,7 +492,7 @@
     const lineas = [
       'Hola, quiero el kit didáctico de Nailmetry con esta elección:',
       `Fresas (${n}):${n ? '' : ' aún no las he elegido'}`,
-      ...elegidas.map((id, i) => `${i + 1}. ${nombre(id)}`),
+      ...elegidas.map(id => `${botones.find(b => b.dataset.id === id)?.dataset.num || '-'}. ${nombre(id)}`),
       ...(n && n < BASE ? [`Me faltan ${NUM[BASE - n]} por elegir.`] : []),
       `Soporte: ${huecos} huecos`,
       `Uñas (${nu}):${nu ? '' : ' aún no las he elegido'}`,
