@@ -138,7 +138,7 @@ a { color: inherit; }
 .fresa-medida { display: block; margin-top: 2px; color: var(--fg-2); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
 .fresa:hover img { border-color: var(--line-strong); }
 .fresa[aria-pressed="true"] img { border: 2px solid var(--accent); }
-.fresa[aria-pressed="true"]::after { content: attr(data-pos); position: absolute; top: 10px; right: 10px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; background: var(--accent); color: var(--brand-navy); font: 600 14px/28px var(--font-body); text-align: center; }
+.fresa[aria-pressed="true"]::after { content: ""; position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 14px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8 14.5l4 4 8-9' fill='none' stroke='%23151F2B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 28px no-repeat; }
 .fresa:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 .config-vista { margin: 0; }
