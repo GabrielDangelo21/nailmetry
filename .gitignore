@@ -3,3 +3,8 @@ node_modules/
 brand/.chrome-*/
 privado/
 Arquivos e fotos/
+
+# catálogo: gerados pelo build-catalogo.mjs
+brand/catalogo/img/
+brand/catalogo/paginas/
+brand/catalogo/catalogo.html

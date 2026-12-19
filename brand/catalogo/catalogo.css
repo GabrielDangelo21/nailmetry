@@ -1,0 +1,131 @@
+/* Catálogo Nailmetry: páginas de 600 × 900 px (2:3), fundo azul da marca, para ler no celular. */
+@page { size: 600px 900px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: var(--brand-navy); }
+body { font-family: var(--font-body); font-size: 17px; line-height: 1.45; color: var(--brand-ivory); }
+
+.page {
+  position: relative; width: 600px; height: 900px; overflow: hidden;
+  padding: 44px 40px 64px; background: var(--brand-navy);
+  break-after: page; display: flex; flex-direction: column;
+}
+.page:last-child { break-after: auto; }
+
+h1, h2, h3, .wordmark, .eyebrow { font-family: var(--font-display); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-champagne); margin-bottom: 10px; }
+h1 { font-size: 38px; line-height: 1.12; font-weight: 600; letter-spacing: -.01em; }
+h2 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; margin-bottom: 10px; }
+h2 .h2-sub { font-size: 19px; font-weight: 500; color: var(--brand-slate); margin-left: 6px; }
+h3 { font-size: 20px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
+.intro { color: var(--brand-ivory); margin-bottom: 20px; }
+.sec { color: var(--brand-slate); }
+.nota { font-size: 14px; color: var(--brand-slate); margin-top: auto; }
+b { font-weight: 700; }
+
+.pie {
+  position: absolute; left: 40px; right: 40px; bottom: 24px;
+  display: flex; justify-content: space-between; font-size: 12px; color: var(--brand-slate);
+  border-top: 1px solid rgb(155 166 178 / .25); padding-top: 10px;
+}
+
+/* logotipo */
+.logo { display: flex; align-items: center; gap: 2px; }
+.logo svg { width: 46px; height: 46px; }
+.wordmark { font-size: 17px; font-weight: 600; letter-spacing: .3em; color: var(--brand-ivory); }
+
+/* portada */
+.portada { padding-bottom: 32px; }
+.portada .titulo { margin-top: 34px; }
+.portada .lead { margin-top: 14px; font-size: 18px; color: var(--brand-slate); max-width: 470px; }
+.portada-foto { width: calc(100% + 80px); margin: auto -40px 0; display: block; }
+.portada-pie { font-size: 13px; color: var(--brand-slate); text-align: center; margin-top: 8px; }
+
+/* kit básico */
+.kit { display: grid; grid-template-columns: 1fr 200px; gap: 22px; margin-top: 14px; }
+.partes > div { padding: 9px 0; border-bottom: 1px solid rgb(155 166 178 / .22); }
+.partes > div:first-child { padding-top: 0; }
+.partes dt { font-weight: 700; display: flex; align-items: baseline; gap: 10px; }
+.partes dd { color: var(--brand-slate); font-size: 15px; padding-left: 32px; }
+.qty { font-family: var(--font-display); color: var(--brand-champagne); font-weight: 600; width: 22px; text-align: right; }
+.kit-foto { width: 200px; border-radius: 10px; align-self: start; }
+.extras { margin-top: 22px; background: rgb(244 241 235 / .06); border: 1px solid rgb(201 170 131 / .35); border-radius: 12px; padding: 16px 18px; }
+.extras-t { font-family: var(--font-display); font-weight: 600; color: var(--brand-champagne); margin-bottom: 6px; }
+.extras li { list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-size: 16px; }
+.extras li b { color: var(--brand-champagne); white-space: nowrap; }
+
+/* fresas e unhas */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
+.grid3-solo { margin-top: 6px; }
+figure img { display: block; width: 100%; border-radius: 10px; background: #0E1620; }
+.fresa img { aspect-ratio: 460 / 690; object-fit: cover; }
+.una img { aspect-ratio: 460 / 570; object-fit: cover; }
+figcaption { display: flex; flex-direction: column; margin-top: 8px; font-size: 14px; line-height: 1.35; }
+figcaption b { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; line-height: 1.25; margin-bottom: 2px; }
+figcaption .num { color: var(--brand-champagne); }
+figcaption .sec { font-size: 13px; }
+
+/* soporte */
+.soporte { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgb(155 166 178 / .25); }
+.soporte table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 16px; }
+.soporte th { text-align: left; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-champagne); font-family: var(--font-display); font-weight: 600; padding: 6px 0; }
+.soporte td { padding: 6px 0; border-top: 1px solid rgb(155 166 178 / .2); }
+.soporte th:last-child, .soporte td:last-child { text-align: right; }
+.soporte .sec { font-size: 15px; }
+
+/* cores */
+.colores { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; margin-top: 6px; }
+.colores li { display: flex; align-items: center; gap: 10px; font-size: 15.5px; }
+.muestra { width: 40px; height: 40px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); }
+
+/* dedo e limas */
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+.dos img { aspect-ratio: 1; object-fit: cover; }
+.dos figcaption span { font-size: 14.5px; }
+.perso { margin-top: 26px; padding: 18px 20px; border: 1px solid rgb(201 170 131 / .35); border-radius: 12px; background: rgb(244 241 235 / .06); }
+.perso h3 { display: flex; justify-content: space-between; gap: 12px; }
+.perso h3 b { color: var(--brand-champagne); white-space: nowrap; font-weight: 600; }
+.perso p { font-size: 15.5px; color: var(--brand-ivory); }
+
+/* fecho */
+.cierre h2 { font-size: 28px; margin-bottom: 22px; }
+.pasos { list-style: none; counter-reset: p; margin-bottom: 28px; }
+.pasos li { counter-increment: p; position: relative; padding: 0 0 16px 46px; }
+.pasos li::before {
+  content: counter(p); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+  border: 1.5px solid var(--brand-champagne); color: var(--brand-champagne);
+  font-family: var(--font-display); font-weight: 600; font-size: 15px; display: grid; place-items: center;
+}
+.btn {
+  display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 600; font-size: 17px; text-decoration: none; margin-bottom: 12px;
+}
+.btn-claro { background: var(--brand-ivory); color: var(--brand-navy); }
+.btn-wa { border: 1.5px solid var(--brand-champagne); color: var(--brand-champagne); }
+.tel { text-align: center; color: var(--brand-slate); font-size: 15px; }
+.cierre .nota { margin-top: 26px; }
+.logo-pie { margin-top: auto; justify-content: center; padding-top: 18px; }
+
+/* ajustes da 2.ª versão */
+.fresa img { aspect-ratio: 840 / 1200; }
+.una img { aspect-ratio: 3 / 4; }
+.kit-foto img { border-radius: 10px; }
+.kit-foto figcaption { font-size: 13px; }
+.colores { gap: 12px 12px; }
+.muestra { width: 34px; height: 34px; }
+.colores li { font-size: 15px; line-height: 1.2; }
+.eyebrow-2 { margin-top: 30px; padding-top: 22px; border-top: 1px solid rgb(155 166 178 / .25); }
+.dos img { aspect-ratio: 4 / 3; }
+.cierre .perso { margin: 0 0 30px; }
+.cierre h2 { font-size: 26px; margin-bottom: 18px; }
+.pasos { margin-bottom: 20px; }
+.pasos li { padding-bottom: 12px; font-size: 16px; }
+.cierre .nota { margin-top: 18px; }
+.dos img { aspect-ratio: 5 / 4; object-fit: contain; background: transparent; border-radius: 0; }
+.colores { gap: 10px 12px; }
+.pasos li { padding-bottom: 16px; }
+.nuevas { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgb(155 166 178 / .25); }
+.nuevas .intro { font-size: 15px; margin-bottom: 14px; }
+.nuevas figure img { background: #EEE; }
+.nuevas { margin-top: 14px; padding-top: 14px; }
+.nuevas .eyebrow { margin-bottom: 4px; }
+.nuevas .intro { margin-bottom: 10px; }

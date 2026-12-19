@@ -1,0 +1,211 @@
+{
+  "_nota": "Medidas do catálogo, em mm, tiradas de docs/medidas-produtos.md (modelos 3D, 16/12/2026). O comprimento das fresas e os preços vêm de brand/photos/fotos.json e website/assets/data/precios.json. As cores das unhas são as do configurador (website/index.html). Atualizar aqui quando mudar no site e rodar node brand/scripts/build-catalogo.mjs --png.",
+  "fresas": {
+    "01-llama": {
+      "detalle": "Cabeza de Ø 17,4 mm"
+    },
+    "02-llama-fina": {
+      "detalle": "Cabeza de Ø 13,6 mm"
+    },
+    "07-llama-puntiaguda": {
+      "detalle": "Cabeza de Ø 13,1 mm"
+    },
+    "08-llama-diamantada": {
+      "detalle": "Cabeza de Ø 13,2 mm"
+    },
+    "09-llama-carburo-corte-cruzado": {
+      "detalle": "Cabeza de Ø 26 mm",
+      "original": {
+        "foto": "09_carbide_corte_cruzado_inteira.jpg",
+        "corte": [
+          0.189,
+          0.1,
+          0.622,
+          0.667
+        ],
+        "_nota": "A foto do site corta a ponta da cabeça (19/12)."
+      }
+    },
+    "04-mazorca": {
+      "detalle": "Cabeza de Ø 12,7 mm"
+    },
+    "06-pino": {
+      "detalle": "Cabeza de Ø 24,9 mm"
+    },
+    "03-bola": {
+      "detalle": "Cabeza de Ø 21 mm"
+    },
+    "05-mandril-lija": {
+      "detalle": "Banda de lija de 43 mm, Ø 18,7 mm"
+    }
+  },
+  "unas": [
+    {
+      "id": "stiletto",
+      "nombre": "Stiletto",
+      "largo": 253,
+      "ancho": 91,
+      "foto": "06_stiletto_vermelha.jpg"
+    },
+    {
+      "id": "cuadrada-afilada",
+      "nombre": "Cuadrada afilada",
+      "largo": 221,
+      "ancho": 96,
+      "foto": "02_cuadrada_afilada_lilas.jpg"
+    },
+    {
+      "id": "almendra",
+      "nombre": "Almendra",
+      "largo": 219,
+      "ancho": 95,
+      "foto": "01_almond_rosa.jpg"
+    },
+    {
+      "id": "cuadrada-corta",
+      "nombre": "Cuadrada corta",
+      "largo": 151,
+      "ancho": 96,
+      "foto": "05_cuadrada_corta_branca.jpg"
+    },
+    {
+      "id": "natural",
+      "nombre": "Natural",
+      "largo": 145,
+      "ancho": 93,
+      "foto": "03_natural_laranja.jpg"
+    },
+    {
+      "id": "squoval",
+      "nombre": "Squoval",
+      "largo": 131,
+      "ancho": 96,
+      "foto": "04_squoval_azul.jpg"
+    }
+  ],
+  "soporte": {
+    "ancho": {
+      "6": 166,
+      "7": 192,
+      "8": 218,
+      "9": 244
+    },
+    "fondo": 44,
+    "alto": 24,
+    "_nota": "A tabela de 6 a 9 saiu do catálogo em 19/12 (lugar das fresas novas); a página 2 mostra 6 e 9."
+  },
+  "dedo": {
+    "ancho": 122,
+    "fondo": 144,
+    "alto": 199
+  },
+  "limas": {
+    "largo": 198,
+    "ancho": 31,
+    "_espesor": "Ainda não medido: não pôr no catálogo."
+  },
+  "colores": [
+    {
+      "nombre": "Blanco",
+      "hex": "#F4F1EB"
+    },
+    {
+      "nombre": "Blanco nacarado",
+      "hex": "#EDE8DC"
+    },
+    {
+      "nombre": "Champán",
+      "hex": "#F3CFB2"
+    },
+    {
+      "nombre": "Rosa pálido",
+      "hex": "#F6D3D3"
+    },
+    {
+      "nombre": "Rosa",
+      "hex": "#F7ADA6"
+    },
+    {
+      "nombre": "Oro rosa",
+      "hex": "#BA9594"
+    },
+    {
+      "nombre": "Fucsia",
+      "hex": "#D42FA3"
+    },
+    {
+      "nombre": "Burdeos",
+      "hex": "#A51C26"
+    },
+    {
+      "nombre": "Naranja",
+      "hex": "#F57C34"
+    },
+    {
+      "nombre": "Amarillo",
+      "hex": "#FDC62C"
+    },
+    {
+      "nombre": "Verde",
+      "hex": "#55623D"
+    },
+    {
+      "nombre": "Azul bebé",
+      "hex": "#A8C6EE"
+    },
+    {
+      "nombre": "Azul",
+      "hex": "#1F47B0"
+    },
+    {
+      "nombre": "Violeta",
+      "hex": "#7656B8"
+    },
+    {
+      "nombre": "Marrón",
+      "hex": "#6B4A3A"
+    }
+  ],
+  "_fresas_nuevas": "Brocas 10 a 12 (MakerWorld, 16-17/12/2026). Nomes sugeridos e aprovados pelo Gabriel em 19/12, ainda não confirmados por manicure. Comprimento e diâmetro medidos nos STL de nossas_brocas/sem_AMS. Só no catálogo (fora do configurador do site). Trocar imagen pela foto real quando houver.",
+  "fresas_nuevas": [
+    {
+      "num": 10,
+      "nombre": "Cilindro diamantado",
+      "largo": 141,
+      "detalle": "Cabeza de Ø 17,2 mm",
+      "imagen": "G:/MakerWorld/modelos/todas_brocas/previas_novas/broca_10.png",
+      "corte": [
+        0.0033333333333333335,
+        0.2230769230769231,
+        0.32666666666666666,
+        0.4307692307692308
+      ]
+    },
+    {
+      "num": 11,
+      "nombre": "Cono de carburo, corte cruzado",
+      "largo": 156,
+      "detalle": "Cabeza de Ø 12 mm",
+      "imagen": "G:/MakerWorld/modelos/todas_brocas/previas_novas/broca_11.png",
+      "corte": [
+        0.0033333333333333335,
+        0.2230769230769231,
+        0.32666666666666666,
+        0.4307692307692308
+      ]
+    },
+    {
+      "num": 12,
+      "nombre": "Bala estriada",
+      "largo": 152,
+      "detalle": "Cabeza de Ø 9,6 mm",
+      "imagen": "G:/MakerWorld/modelos/todas_brocas/previas_novas/broca_12.png",
+      "corte": [
+        0.0033333333333333335,
+        0.2230769230769231,
+        0.32666666666666666,
+        0.4307692307692308
+      ]
+    }
+  ]
+}
