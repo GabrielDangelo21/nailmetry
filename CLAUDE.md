@@ -43,6 +43,9 @@ e me avise que posso arquivar.
 - Sem Google Fonts nem scripts externos (a CSP bloqueia). Contraste AA, foco visível, toque 44 px.
 - Fotos reais das peças; nada de cara de IA (degradê neon, emojis em títulos, cards iguais).
 - Ao modelar peça ou montar 3MF: pergunte o filamento e a cor de cada parte antes.
+- Placa com broca (uma ou várias): cada camada precisa de pelo menos 12 s para esfriar. Use camada mínima 15 s e
+  velocidade mínima 2 mm/s (`gravar_nome\resfriamento.py`; o `montar.py` e o `montar_juntas.py` já aplicam) e,
+  depois de fatiar, confira com `python resfriamento.py arquivo_fatiado.3mf`. Regra do Gabriel, 20/12/2026.
 
 ## Novidade no site → nota para os posts do Instagram
 Sempre que algo novo entrar no site (seção, produto, preço, foto ou texto que a cliente vê), escreva
