@@ -4,7 +4,7 @@ Atualizado em 22/12/2026. Resumo curto; o histórico completo está em `docs/DEC
 
 ## Feito
 - Identidade da marca aprovada (logotipo A; navy, champagne, marfim; Montserrat + Manrope).
-- Site no ar em https://nailmetry.netlify.app (último commit publicado: ec706a2, 18/12):
+- Site no ar em https://nailmetry.netlify.app (último commit publicado: 76f2ad4, 18/12):
   - configurador «Monta tu kit»: 6 a 9 fresas, 4 a 6 unhas com cor, nome gravado, resumo e WhatsApp;
   - preços: kit 50 €, fresa ou unha extra 5 €, cores 10 €, personalização 15 €;
   - Accesorios (08/12): set 35/40 €, soporte para fresas 12 €, portapinceles 15/18 €,
@@ -15,9 +15,9 @@ Atualizado em 22/12/2026. Resumo curto; o histórico completo está em `docs/DEC
   - soporte para torno 20/23 € e paleta para tips 12/15 € (13/12), com cores e prévia do nome;
   - prévia do nome ou logo nos acessórios (10/12): Lora Bold; set na cor dos detalhes (ou ponta lisa com «Sin logotipo»), golas em alto relevo;
   - medidas de cada peça do kit, de cada fresa e dos acessórios (16/12, tabela em `docs/medidas-produtos.md`);
-  - fresas numeradas de 1 a 9 no configurador e na mensagem do WhatsApp, com visto (✓) na escolhida (18/12, commit ec706a2);
+  - fresas numeradas de 1 a 9 no configurador e na mensagem do WhatsApp, com visto (✓) na escolhida (18/12, commit 76f2ad4);
   - Aviso legal e Privacidad com titular Kleitiane, país España.
-- Catálogo do kit em PDF para o WhatsApp (19/12, commit ac4f788): `brand/catalogo/Nailmetry-catalogo.pdf`, gerado por
+- Catálogo do kit em PDF para o WhatsApp (19/12, commit cd550bb): `brand/catalogo/Nailmetry-catalogo.pdf`, gerado por
   `brand/scripts/build-catalogo.mjs`.
 - PayPal Business funcionando de ponta a ponta: fatura, pagamento e retirada para o ING
   (taxa real: 0,35 € + 2,9%).
@@ -31,7 +31,7 @@ Atualizado em 22/12/2026. Resumo curto; o histórico completo está em `docs/DEC
 - Posts dos acessórios aprovados e commitados: um por peça (08 a 13/12) e o carrossel (15/12), já
   com «Elige tus colores en la web».
 - Reels do kit didáctico (18/12) e «Tu nombre en el soporte» (19/12) publicados com os stories e conferidos na web.
-- Catálogo em PDF para mandar pelo WhatsApp (aprovado em 19/12, commit ac4f788): `brand/catalogo/Nailmetry-catalogo.pdf`,
+- Catálogo em PDF para mandar pelo WhatsApp (aprovado em 19/12, commit cd550bb): `brand/catalogo/Nailmetry-catalogo.pdf`,
   7 páginas para celular, com as fresas 1 a 12 e as unhas. Refazer com `node brand/scripts/build-catalogo.mjs --png` (ver o README da pasta).
 - Unha natural do kit alargada (versão D, 03/12) no arquivo de venda.
 

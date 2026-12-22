@@ -1,6 +1,6 @@
 # 18/12/2026: fresas numeradas no «Monta tu kit»
 
-No ar desde 18/12/2026 (commit ec706a2).
+No ar desde 18/12/2026 (commit 76f2ad4).
 Link: https://nailmetry.netlify.app/#fresas (passo «1. Las fresas»).
 
 ## O que é
