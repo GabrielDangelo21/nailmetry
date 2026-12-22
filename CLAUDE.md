@@ -2,6 +2,8 @@
 
 No início, leia o `ESTADO.md`. Quando eu disser "fechar", atualize o `ESTADO.md` de forma resumida
 e me avise que posso arquivar.
+O repositório é público: a situação dos pedidos (nomes, preços, pagamentos) fica só em
+`Arquivos e fotos/Pedidos/ESTADO-PEDIDOS.md`, fora do Git. Leia e atualize esse arquivo junto com o `ESTADO.md`.
 
 ## O projeto
 - Marca de kits didáticos impressos em 3D (fresas de demonstração, soporte, dedo, unhas, limas) para
